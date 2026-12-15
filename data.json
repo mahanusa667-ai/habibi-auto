@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797338882406,
+  "_updatedAt": 1797338886248,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -54,9 +54,8 @@
       "id": "lib_1797338882406",
       "name": "سورن پارس",
       "keywords": "سورن",
-      "imagePath": "images/lib_1797338878760.webp",
+      "imagePath": "images/lib_1797338880470.webp",
       "images": [
-        "images/lib_1797338878760.webp",
         "images/lib_1797338880470.webp"
       ]
     }
