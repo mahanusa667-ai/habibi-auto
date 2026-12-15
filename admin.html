@@ -3,38 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>پنل مدیریت نمایشگاه خودرو خانم حبیبی</title>
+  <title>پنل مدیریت دفتر فروش خودرو خانم حبیبی</title>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d10;
-      --card: #141820;
-      --border: rgba(255, 255, 255, 0.1);
-      --gold: #e5b94c;
+      --bg: #080b10;
+      --card: #111620;
+      --border: rgba(255, 255, 255, 0.09);
+      --gold: #d4af37;
+      --gold-light: #f3d266;
       --green: #10b981;
-      --blue: #229ed9;
+      --blue: #24a1de;
       --red: #ef4444;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
-    .wrap { max-width: 1100px; margin: 0 auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
 
     .login-card {
-      max-width: 440px;
+      max-width: 450px;
       margin: 60px auto;
       background: var(--card);
-      border: 1px solid rgba(229, 185, 76, 0.35);
-      border-radius: 20px;
-      padding: 28px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 22px;
+      padding: 30px;
     }
-    .login-card h2 { color: var(--gold); margin-bottom: 8px; text-align: center; }
+    .login-card h2 { color: var(--gold-light); margin-bottom: 8px; text-align: center; }
     .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 18px; text-align: center; line-height: 1.7; }
 
     input[type="text"], input[type="password"], input[type="file"], textarea, select {
       width: 100%;
-      background: #0d1015;
+      background: #0b0f16;
       border: 1px solid var(--border);
       color: #fff;
       padding: 10px 14px;
@@ -56,12 +57,12 @@
 
     .btn {
       background: var(--gold);
-      color: #000;
+      color: #06080b;
       border: none;
       padding: 10px 18px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -74,7 +75,7 @@
     .btn-green { background: var(--green); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-red { background: var(--red); color: #fff; }
-    .btn-dark { background: #232934; color: #fff; border: 1px solid var(--border); }
+    .btn-dark { background: #1e2636; color: #fff; border: 1px solid var(--border); }
     .btn-sm { padding: 6px 12px; font-size: 12.5px; }
 
     .topbar {
@@ -89,11 +90,11 @@
       border-radius: 16px;
       margin-bottom: 18px;
     }
-    .topbar h1 { font-size: 18px; color: var(--gold); }
+    .topbar h1 { font-size: 18px; color: var(--gold-light); }
 
     .sync-banner {
-      background: linear-gradient(135deg, rgba(34, 158, 217, 0.16), rgba(16, 185, 129, 0.12));
-      border: 1px solid rgba(34, 158, 217, 0.45);
+      background: linear-gradient(135deg, rgba(36, 161, 222, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(36, 161, 222, 0.45);
       border-radius: 16px;
       padding: 18px 20px;
       margin-bottom: 20px;
@@ -104,7 +105,7 @@
       gap: 14px;
     }
     .sync-banner h3 { color: #7dd3fc; font-size: 16px; margin-bottom: 6px; }
-    .sync-banner p { color: #d1d5db; font-size: 13px; line-height: 1.7; }
+    .sync-banner p { color: #cbd5e1; font-size: 13px; line-height: 1.7; }
 
     .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
     .tab-btn {
@@ -117,9 +118,9 @@
       cursor: pointer;
     }
     .tab-btn.active {
-      background: rgba(229, 185, 76, 0.16);
+      background: rgba(212, 175, 55, 0.16);
       border-color: var(--gold);
-      color: var(--gold);
+      color: var(--gold-light);
     }
 
     .panel-box {
@@ -129,7 +130,7 @@
       padding: 22px;
       margin-bottom: 20px;
     }
-    .panel-box h3 { color: var(--gold); margin-bottom: 12px; font-size: 16px; }
+    .panel-box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 16px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
@@ -138,14 +139,14 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(229, 185, 76, 0.08);
-      border: 1px solid rgba(229, 185, 76, 0.3);
+      background: rgba(212, 175, 55, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       padding: 10px 14px;
       border-radius: 12px;
       margin-bottom: 14px;
       cursor: pointer;
     }
-    .check-row span { font-size: 13px; color: #f3f4f6; font-weight: 600; }
+    .check-row span { font-size: 13px; color: #f8fafc; font-weight: 600; }
 
     .item-row {
       display: flex;
@@ -153,14 +154,21 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      background: #0e1116;
+      background: #0c1018;
       border: 1px solid var(--border);
       padding: 14px;
       border-radius: 14px;
       margin-bottom: 12px;
     }
     .item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 240px; }
-    .item-thumb { width: 80px; height: 58px; border-radius: 10px; object-fit: cover; background: #1e242e; flex-shrink: 0; }
+    .item-thumb {
+      width: 84px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #171e2b;
+      flex-shrink: 0;
+    }
     .item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .toast {
@@ -225,7 +233,7 @@
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('cars', this)">📋 مدیریت آگهی‌های خودرو</button>
         <button class="tab-btn" onclick="switchTab('bulk', this)">📥 تطبیق / ورود دستی موجودی کانال</button>
-        <button class="tab-btn" onclick="switchTab('library', this)">🖼️ بانک عکس خودروها (هوشمند)</button>
+        <button class="tab-btn" onclick="switchTab('library', this)">🖼️ بانک عکس خودروها (پشتیبانی از همه فرمت‌ها)</button>
         <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ تغییر بخش‌های سایت</button>
       </div>
 
@@ -251,9 +259,15 @@
               <input type="text" id="new-car-phone" value="09961061800" />
             </div>
           </div>
-          <div>
-            <label>انتخاب عکس اختصاصی (اختیاری - اگر خالی باشد خودکار از بانک عکس برمی‌دارد)</label>
-            <input type="file" id="new-car-file" accept="image/*" />
+          <div class="grid-2">
+            <div>
+              <label>انتخاب هر نوع فایل عکس (PNG بدون پس‌زمینه، JPG، WebP، SVG)</label>
+              <input type="file" id="new-car-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" />
+            </div>
+            <div>
+              <label>یا وارد کردن لینک مستقیم عکس (اختیاری)</label>
+              <input type="text" id="new-car-url" class="ltr-input" placeholder="https://example.com/car.png" />
+            </div>
           </div>
           <button class="btn btn-green" onclick="addManualCar()">ثبت و انتشار در سایت</button>
         </div>
@@ -276,7 +290,7 @@
         <div class="panel-box">
           <h3>📥 تطبیق دقیق موجودی کانال (کپی و پیست لیست موجودی)</h3>
           <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.7;">
-            اگر کانال خصوصی است یا می‌خواهید کل موجودی فعلی را یکجا با سایت تطبیق دهید، پست‌های موجود در کانال را انتخاب و <b>کپی (Copy)</b> کنید و اینجا <b>پیست (Paste)</b> کنید:
+            پست‌های موجود در کانال را انتخاب و <b>کپی (Copy)</b> کنید و اینجا <b>پیست (Paste)</b> کنید:
           </p>
           <label class="check-row">
             <input type="checkbox" id="exact-reconcile-check" class="sync-checkbox" checked />
@@ -290,9 +304,9 @@
       <!-- TAB 3: PHOTO LIBRARY -->
       <div id="tab-library" style="display:none;">
         <div class="panel-box">
-          <h3>🖼️ افزودن عکس به بانک هوشمند خودروها</h3>
+          <h3>🖼️ افزودن عکس به بانک هوشمند خودروها (PNG شفاف، JPG، WebP، SVG)</h3>
           <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
-            هر عکسی اینجا اضافه کنید، هر زمان از تلگرام پستی با آن کلمات کلیدی دریافت شود، عکسش خودکار روی سایت نمایش داده می‌شود!
+            هر عکسی (حتی عکس‌های PNG دوربری‌شده بدون پس‌زمینه!) اینجا اضافه کنید، هر زمان از تلگرام پستی با آن کلمات کلیدی دریافت شود، عکسش با کیفیت اصلی روی سایت نمایش داده می‌شود!
           </p>
           <div class="grid-2">
             <div>
@@ -304,9 +318,15 @@
               <input type="text" id="lib-keywords" placeholder="مثلاً: اطلس, atlas" />
             </div>
           </div>
-          <div>
-            <label>انتخاب فایل عکس ماشین</label>
-            <input type="file" id="lib-file" accept="image/*" />
+          <div class="grid-2">
+            <div>
+              <label>انتخاب فایل عکس ماشین (تمام فرمت‌های تصویری مجاز است)</label>
+              <input type="file" id="lib-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" />
+            </div>
+            <div>
+              <label>یا وارد کردن لینک مستقیم عکس (اختیاری)</label>
+              <input type="text" id="lib-url" class="ltr-input" placeholder="https://example.com/atlas.png" />
+            </div>
           </div>
           <button class="btn btn-green" onclick="addLibraryImage()">آپلود و ذخیره در بانک عکس</button>
         </div>
@@ -320,7 +340,7 @@
       <!-- TAB 4: SETTINGS -->
       <div id="tab-settings" style="display:none;">
         <div class="panel-box">
-          <h3>⚙️ ویرایش بخش‌های مختلف سایت</h3>
+          <h3>⚙️ ویرایش بخش‌های مختلف سایت و شماره‌های تماس</h3>
           <div class="grid-2">
             <div>
               <label>عنوان اصلی بالای سایت</label>
@@ -331,15 +351,27 @@
               <input type="text" id="set-siteSubtitle" />
             </div>
             <div>
-              <label>شماره تماس اصلی (خانم حبیبی)</label>
+              <label>شماره اول مدیریت - خانم حبیبی</label>
               <input type="text" id="set-mainPhone" />
             </div>
             <div>
-              <label>شماره تماس دوم (خانم بیگی)</label>
+              <label>شماره دوم مدیریت - خانم حبیبی</label>
+              <input type="text" id="set-managerPhone2" />
+            </div>
+            <div>
+              <label>خط ثابت دفتر</label>
+              <input type="text" id="set-landlinePhone" />
+            </div>
+            <div>
+              <label>شماره کارشناس فروش - خانم بیگی</label>
               <input type="text" id="set-secondaryPhone" />
             </div>
             <div>
-              <label>لینک یا یوزرنیم کانال تلگرام (برای تطبیق خودکار مهم است)</label>
+              <label>شماره واحد اسناد و مدارک - خانم رزاقی</label>
+              <input type="text" id="set-docsPhone" />
+            </div>
+            <div>
+              <label>لینک یا یوزرنیم کانال تلگرام</label>
               <input type="text" id="set-telegramLink" class="ltr-input" placeholder="https://t.me/your_channel" />
             </div>
             <div>
@@ -349,10 +381,6 @@
             <div>
               <label>نشان طلایی نوار اطلاعیه</label>
               <input type="text" id="set-announcementBadge" />
-            </div>
-            <div>
-              <label>ساعت کاری نمایشگاه</label>
-              <input type="text" id="set-workingHours" />
             </div>
           </div>
 
@@ -364,12 +392,12 @@
           <label>توضیحات بخش کارشناسی خودرو</label>
           <textarea id="set-inspectionText" rows="3"></textarea>
 
-          <label>عنوان بخش درباره ما</label>
+          <label>عنوان بخش آدرس و درباره ما</label>
           <input type="text" id="set-aboutTitle" />
           <label>توضیحات بخش درباره ما</label>
           <textarea id="set-aboutText" rows="3"></textarea>
 
-          <label>آدرس دفتر فروش</label>
+          <label>آدرس دقیق دفتر فروش</label>
           <input type="text" id="set-address" />
 
           <button class="btn btn-green" onclick="saveSettings()">💾 ذخیره و انتشار تغییرات سایت</button>
@@ -469,10 +497,86 @@
       dataSha = out.content.sha;
     }
 
+    // Universal Image Processor: preserves PNG/WebP transparency, SVG, GIF, and resizes large photos cleanly
+    function processAnyImage(file) {
+      return new Promise((resolve, reject) => {
+        const mime = (file.type || '').toLowerCase();
+        const nameLower = (file.name || '').toLowerCase();
+
+        // 1. Direct passthrough for SVG, GIF, or reasonably sized PNG/WebP/JPG (< 650 KB)
+        if (
+          mime.includes('svg') || nameLower.endsWith('.svg') ||
+          mime.includes('gif') || nameLower.endsWith('.gif') ||
+          file.size <= 650 * 1024
+        ) {
+          let ext = 'jpg';
+          if (mime.includes('png') || nameLower.endsWith('.png')) ext = 'png';
+          else if (mime.includes('webp') || nameLower.endsWith('.webp')) ext = 'webp';
+          else if (mime.includes('svg') || nameLower.endsWith('.svg')) ext = 'svg';
+          else if (mime.includes('gif') || nameLower.endsWith('.gif')) ext = 'gif';
+
+          const reader = new FileReader();
+          reader.onload = e => {
+            const base64Clean = e.target.result.split(',')[1];
+            resolve({ base64Clean, ext });
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        // 2. Smart resize for large photos while keeping PNG transparent if source is PNG/WebP
+        const isTransparentCandidate =
+          mime.includes('png') || nameLower.endsWith('.png') ||
+          mime.includes('webp') || nameLower.endsWith('.webp');
+
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1280;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            if (isTransparentCandidate) {
+              const dataUrl = canvas.toDataURL('image/png');
+              resolve({ base64Clean: dataUrl.split(',')[1], ext: 'png' });
+            } else {
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              resolve({ base64Clean: dataUrl.split(',')[1], ext: 'jpg' });
+            }
+          };
+          img.onerror = () => {
+            // Fallback raw upload if browser cannot decode exotic image format (e.g. HEIC)
+            const rawReader = new FileReader();
+            rawReader.onload = ev => resolve({ base64Clean: ev.target.result.split(',')[1], ext: 'jpg' });
+            rawReader.onerror = reject;
+            rawReader.readAsDataURL(file);
+          };
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function uploadImageToGitHub(file, prefix = 'car') {
-      const dataUrl = await compressImage(file);
-      const base64Clean = dataUrl.split(',')[1];
-      const path = `images/${prefix}_${Date.now()}.jpg`;
+      const { base64Clean, ext } = await processAnyImage(file);
+      const path = `images/${prefix}_${Date.now()}.${ext}`;
       const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/${path}`;
 
       const res = await fetch(url, {
@@ -489,33 +593,6 @@
       });
       if (!res.ok) throw new Error('خطا در آپلود عکس به گیت‌هاب');
       return path;
-    }
-
-    function compressImage(file, maxWidth = 960, quality = 0.8) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = e => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
     }
 
     async function connectPanel() {
@@ -566,7 +643,6 @@
       const cleaned = raw.trim();
       if (cleaned.length < 4) return null;
 
-      // Ignore pinned announcement messages
       if (/کلیه خودرو\s*های این مجموعه به شرط کارشناسی/.test(cleaned)) return null;
 
       const shouldDelete = /(^|\s)#?(حذف|پاک\s*شد)(\s|$)/.test(cleaned);
@@ -582,6 +658,8 @@
         agentName = agentMatch[0].trim();
       } else if (phone === '09961061800') {
         agentName = 'خانم بیگی';
+      } else if (phone === '09962203006') {
+        agentName = 'خانم رزاقی';
       }
 
       const sold = /فروخته\s*شد/.test(cleaned);
@@ -623,7 +701,6 @@
       };
     }
 
-    // Core 3-Way Exact Reconciliation Engine (Add + Edit + Delete Missing)
     function applyThreeWaySync(incomingItems, deleteMissingMode = true) {
       let addedCount = 0;
       let editedCount = 0;
@@ -633,7 +710,6 @@
       const matchedOldIndices = new Set();
       const finalPosts = [];
 
-      // Find minimum tgMsgId in incoming if doing partial window sync from public web preview
       const incomingTgIds = incomingItems.filter(i => i.tgMsgId).map(i => i.tgMsgId);
       const minIncomingTgId = incomingTgIds.length ? Math.min(...incomingTgIds) : 0;
 
@@ -649,19 +725,16 @@
           continue;
         }
 
-        // 1. Match by Telegram Message ID (Exact)
         let matchIdx = -1;
         if (item.tgMsgId) {
           matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && (p.tgMsgId === item.tgMsgId || p.id === item.tgMsgId));
         }
 
-        // 2. Match by Exact Normalized Raw Text
         if (matchIdx === -1) {
           const normNew = normalizeFa(item.rawText);
           matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && normalizeFa(p.rawText) === normNew);
         }
 
-        // 3. Fuzzy Match for Edited Post (Same normalized Title + Phone)
         if (matchIdx === -1) {
           const normTitle = normalizeFa(item.title);
           matchIdx = oldPosts.findIndex((p, i) =>
@@ -677,7 +750,6 @@
         if (matchIdx !== -1) {
           matchedOldIndices.add(matchIdx);
           const existing = oldPosts[matchIdx];
-          // Check if text/details/sold status was edited
           const changed =
             normalizeFa(existing.rawText) !== normalizeFa(cleanItem.rawText) ||
             existing.sold !== cleanItem.sold;
@@ -702,12 +774,9 @@
         }
       }
 
-      // Handle unmatched old posts
       oldPosts.forEach((oldCar, idx) => {
         if (matchedOldIndices.has(idx)) return;
-
         if (deleteMissingMode) {
-          // If syncing via public web preview window, only delete posts inside that message ID range (or non-tg posts if full sync)
           if (minIncomingTgId > 0 && oldCar.tgMsgId && oldCar.tgMsgId < minIncomingTgId) {
             finalPosts.push(oldCar);
           } else {
@@ -768,7 +837,6 @@
         const textEl = el.querySelector('.tgme_widget_message_text');
         if (!textEl || !msgId) continue;
 
-        // Preserve line breaks from <br> tags
         textEl.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
         const rawText = textEl.textContent.trim();
         if (!rawText) continue;
@@ -785,7 +853,6 @@
         if (parsed) parsedList.push(parsed);
       }
 
-      // Return newest first
       return parsedList.reverse();
     }
 
@@ -823,7 +890,6 @@
         await fetchRepoData();
         const username = extractChannelUsername(state.settings.telegramLink);
 
-        // 1. Try full live channel inventory fetch if public username is available
         if (username) {
           const webPosts = await fetchPublicChannelWebPosts(username);
           if (webPosts && webPosts.length > 0) {
@@ -835,7 +901,6 @@
           }
         }
 
-        // 2. Fallback / Bot API getUpdates (for private channels or forwarded batches)
         await fetch(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`);
         const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post', 'message']));
         const res = await fetch(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?allowed_updates=${allowed}`);
@@ -874,7 +939,6 @@
         }
 
         const botItems = Array.from(botItemsMap.values()).reverse();
-        // If user forwarded a batch of >= 2 active posts to the bot, treat it as full inventory reconcile
         const deleteMissing = hasForwardedBatch && botItems.length >= 2;
         const { addedCount, editedCount, deletedCount } = applyThreeWaySync(botItems, deleteMissing);
 
@@ -987,7 +1051,7 @@
       if (countBadge) countBadge.textContent = state.posts.length;
 
       if (!state.posts.length) {
-        el.innerHTML = '<p style="color:#9ca3af;">هیچ خودرویی ثبت نشده است.</p>';
+        el.innerHTML = '<p style="color:#94a3b8;">هیچ خودرویی ثبت نشده است.</p>';
         return;
       }
       el.innerHTML = state.posts.map(car => `
@@ -1000,14 +1064,14 @@
             }
             <div>
               <strong>${car.title}</strong> ${car.sold ? '<span style="color:#ef4444;font-size:12px;">(فروخته شد)</span>' : ''}
-              <div style="font-size:12px;color:#9ca3af;margin-top:4px;">${car.details || ''}</div>
+              <div style="font-size:12px;color:#94a3b8;margin-top:4px;">${car.details || ''}</div>
               <div style="font-size:12px;color:#10b981;margin-top:2px;">${car.agentName || ''} - ${car.phone || ''}</div>
             </div>
           </div>
           <div class="item-actions">
             <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;">
               📷 تغییر عکس
-              <input type="file" accept="image/*" style="display:none;" onchange="changeCarPhoto(${car.id}, this)" />
+              <input type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" style="display:none;" onchange="changeCarPhoto(${car.id}, this)" />
             </label>
             <button class="btn btn-sm ${car.sold ? 'btn-green' : 'btn-dark'}" onclick="toggleSold(${car.id})">
               ${car.sold ? 'برگشت به موجود' : 'فروخته شد'}
@@ -1021,7 +1085,7 @@
     function renderLibraryList() {
       const el = document.getElementById('admin-library-list');
       if (!state.carLibrary.length) {
-        el.innerHTML = '<p style="color:#9ca3af;">هنوز عکسی در بانک خودروها اضافه نشده است.</p>';
+        el.innerHTML = '<p style="color:#94a3b8;">هنوز عکسی در بانک خودروها اضافه نشده است.</p>';
         return;
       }
       el.innerHTML = state.carLibrary.map(item => `
@@ -1030,7 +1094,7 @@
             <img src="${item.imagePath}" class="item-thumb" />
             <div>
               <strong>${item.name}</strong>
-              <div style="font-size:12px;color:#e5b94c;margin-top:4px;">کلمات کلیدی: ${item.keywords}</div>
+              <div style="font-size:12px;color:#d4af37;margin-top:4px;">کلمات کلیدی: ${item.keywords}</div>
             </div>
           </div>
           <div class="item-actions">
@@ -1043,9 +1107,10 @@
     function fillSettingsForm() {
       const s = state.settings || {};
       const fields = [
-        'siteTitle', 'siteSubtitle', 'mainPhone', 'secondaryPhone',
-        'telegramLink', 'telegramMembers', 'announcementBadge', 'workingHours',
-        'announcement', 'inspectionTitle', 'inspectionText', 'aboutTitle', 'aboutText', 'address'
+        'siteTitle', 'siteSubtitle', 'mainPhone', 'managerPhone2', 'landlinePhone',
+        'secondaryPhone', 'docsPhone', 'telegramLink', 'telegramMembers',
+        'announcementBadge', 'announcement', 'inspectionTitle', 'inspectionText',
+        'aboutTitle', 'aboutText', 'address'
       ];
       fields.forEach(f => {
         const input = document.getElementById('set-' + f);
@@ -1060,10 +1125,11 @@
       const agentName = document.getElementById('new-car-agent').value.trim();
       const phone = document.getElementById('new-car-phone').value.trim();
       const fileInput = document.getElementById('new-car-file');
+      const urlInput = document.getElementById('new-car-url').value.trim();
 
       try {
         await fetchRepoData();
-        let customImage = '';
+        let customImage = urlInput || '';
         if (fileInput.files && fileInput.files[0]) {
           showToast('در حال آپلود عکس خودرو...');
           customImage = await uploadImageToGitHub(fileInput.files[0], 'car');
@@ -1083,6 +1149,7 @@
         await saveRepoData(`Add car: ${title}`);
         document.getElementById('new-car-title').value = '';
         document.getElementById('new-car-details').value = '';
+        document.getElementById('new-car-url').value = '';
         fileInput.value = '';
         renderAll();
         showToast('✅ خودرو با موفقیت ثبت و منتشر شد!');
@@ -1141,13 +1208,18 @@
       const name = document.getElementById('lib-name').value.trim();
       const keywords = document.getElementById('lib-keywords').value.trim();
       const fileInput = document.getElementById('lib-file');
-      if (!name || !keywords || !fileInput.files[0]) {
-        return showToast('نام، کلمات کلیدی و فایل عکس را کامل کنید!', true);
+      const urlInput = document.getElementById('lib-url').value.trim();
+
+      if (!name || !keywords || (!fileInput.files[0] && !urlInput)) {
+        return showToast('نام، کلمات کلیدی و فایل یا لینک عکس را کامل کنید!', true);
       }
       try {
         await fetchRepoData();
-        showToast('در حال آپلود عکس در بانک خودروها...');
-        const imagePath = await uploadImageToGitHub(fileInput.files[0], 'lib');
+        let imagePath = urlInput;
+        if (fileInput.files && fileInput.files[0]) {
+          showToast('در حال آپلود عکس با کیفیت اصلی در بانک خودروها...');
+          imagePath = await uploadImageToGitHub(fileInput.files[0], 'lib');
+        }
         state.carLibrary.unshift({
           id: 'lib_' + Date.now(),
           name,
@@ -1157,6 +1229,7 @@
         await saveRepoData(`Add library photo: ${name}`);
         document.getElementById('lib-name').value = '';
         document.getElementById('lib-keywords').value = '';
+        document.getElementById('lib-url').value = '';
         fileInput.value = '';
         renderAll();
         showToast('✅ عکس به بانک هوشمند اضافه شد!');
@@ -1180,14 +1253,16 @@
 
     async function saveSettings() {
       const fields = [
-        'siteTitle', 'siteSubtitle', 'mainPhone', 'secondaryPhone',
-        'telegramLink', 'telegramMembers', 'announcementBadge', 'workingHours',
-        'announcement', 'inspectionTitle', 'inspectionText', 'aboutTitle', 'aboutText', 'address'
+        'siteTitle', 'siteSubtitle', 'mainPhone', 'managerPhone2', 'landlinePhone',
+        'secondaryPhone', 'docsPhone', 'telegramLink', 'telegramMembers',
+        'announcementBadge', 'announcement', 'inspectionTitle', 'inspectionText',
+        'aboutTitle', 'aboutText', 'address'
       ];
       try {
         await fetchRepoData();
         fields.forEach(f => {
-          state.settings[f] = document.getElementById('set-' + f).value.trim();
+          const el = document.getElementById('set-' + f);
+          if (el) state.settings[f] = el.value.trim();
         });
         await saveRepoData('Update site settings');
         renderAll();
