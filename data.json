@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797357716741,
+  "_updatedAt": 1797357966807,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -36,13 +36,13 @@
     "workingHours": "همه‌روزه از ساعت ۹ صبح تا ۸ شب",
     "footerNote": "ویترین آنلاین رسمی دفتر فروش خودرو خانم حبیبی",
     "theme": {
-      "mode": "dark",
-      "bgBase": "#060c18",
-      "bgCard": "#0f1a2e",
-      "accent": "#60a5fa",
-      "accentLight": "#93c5fd",
-      "primaryBtn": "#22c55e",
-      "textColor": "#f8fafc",
+      "mode": "light",
+      "bgBase": "#f1f5f9",
+      "bgCard": "#ffffff",
+      "accent": "#b48323",
+      "accentLight": "#d9a441",
+      "primaryBtn": "#059669",
+      "textColor": "#0f172a",
       "bgMode": "gradient",
       "bgImage": "",
       "bgOverlay": 76,
