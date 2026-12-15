@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797338820493,
+  "_updatedAt": 1797338857808,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -49,17 +49,7 @@
       "bgBlur": 4
     }
   },
-  "carLibrary": [
-    {
-      "id": "lib_1797338755288",
-      "name": "سورن پارس",
-      "keywords": "سورن",
-      "imagePath": "images/lib_1797338753686.webp",
-      "images": [
-        "images/lib_1797338753686.webp"
-      ]
-    }
-  ],
+  "carLibrary": [],
   "posts": [
     {
       "id": 129238,
