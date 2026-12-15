@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل مدیریت نمایشگاه خودرو خانم حبیبی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #141820;
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #e5b94c;
+      --green: #10b981;
+      --blue: #229ed9;
+      --red: #ef4444;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+
+    .login-card {
+      max-width: 440px;
+      margin: 60px auto;
+      background: var(--card);
+      border: 1px solid rgba(229, 185, 76, 0.35);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .login-card h2 { color: var(--gold); margin-bottom: 8px; text-align: center; }
+    .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 18px; text-align: center; line-height: 1.7; }
+
+    input, textarea, select {
+      width: 100%;
+      background: #0d1015;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--gold); }
+    .ltr-input { direction: ltr; text-align: left; }
+
+    .btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.2s;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-dark { background: #232934; color: #fff; border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    .topbar h1 { font-size: 18px; color: var(--gold); }
+
+    .sync-banner {
+      background: linear-gradient(135deg, rgba(34, 158, 217, 0.16), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(34, 158, 217, 0.45);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .sync-banner h3 { color: #7dd3fc; font-size: 16px; margin-bottom: 4px; }
+    .sync-banner p { color: #d1d5db; font-size: 13px; }
+
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(229, 185, 76, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .panel-box h3 { color: var(--gold); margin-bottom: 14px; font-size: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #0e1116;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 240px; }
+    .item-thumb { width: 80px; height: 58px; border-radius: 10px; object-fit: cover; background: #1e242e; flex-shrink: 0; }
+    .item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--green);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- LOGIN / CONNECTION SETUP -->
+    <div id="login-screen" class="login-card">
+      <h2>🔐 ورود به پنل مدیریت نمایشگاه</h2>
+      <p>فیلترشکن را روشن کنید و اطلاعات اتصال را یک بار وارد کنید (روی دستگاه شما ذخیره می‌شود).</p>
+
+      <label>نام کاربری گیت‌هاب (GitHub Username)</label>
+      <input type="text" id="cfg-gh-user" class="ltr-input" placeholder="مثلاً: mahanhabibi" />
+
+      <label>نام مخزن گیت‌هاب (Repository Name)</label>
+      <input type="text" id="cfg-gh-repo" class="ltr-input" placeholder="مثلاً: habibi-auto" />
+
+      <label>توکن دسترسی گیت‌هاب (GitHub Token)</label>
+      <input type="password" id="cfg-gh-token" class="ltr-input" placeholder="ghp_xxxxxxxxxxxx" />
+
+      <label>توکن ربات تلگرام (BotFather Token)</label>
+      <input type="password" id="cfg-tg-token" class="ltr-input" placeholder="123456789:AAFxxxxxxxxxxxx" />
+
+      <button class="btn" style="width:100%" id="connect-btn" onclick="connectPanel()">اتصال و ورود به پنل مدیریت</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard-screen" style="display:none;">
+      <div class="topbar">
+        <h1>🚘 پنل مدیریت ویترین نمایشگاه خانم حبیبی</h1>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="index.html" target="_blank" class="btn btn-dark btn-sm">👁️ مشاهده سایت</a>
+          <button class="btn btn-red btn-sm" onclick="logout()">خروج / تغییر توکن‌ها</button>
+        </div>
+      </div>
+
+      <!-- ONE-CLICK TELEGRAM SYNC -->
+      <div class="sync-banner">
+        <div>
+          <h3>✈️ همگام‌سازی مستقیم با کانال تلگرام</h3>
+          <p>مطمئن شوید فیلترشکن روشن است، سپس دکمه روبه‌رو را بزنید تا پست‌های جدید کانال خودکار روی سایت ثبت شوند.</p>
+        </div>
+        <button class="btn btn-blue" id="sync-tg-btn" onclick="syncFromTelegram()">🔄 دریافت پست‌های جدید از تلگرام</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('cars', this)">📋 مدیریت آگهی‌های خودرو</button>
+        <button class="tab-btn" onclick="switchTab('library', this)">🖼️ بانک عکس خودروها (هوشمند)</button>
+        <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ تغییر بخش‌های سایت</button>
+      </div>
+
+      <!-- TAB 1: CARS -->
+      <div id="tab-cars">
+        <div class="panel-box">
+          <h3>➕ ثبت دستی خودروی جدید در سایت</h3>
+          <div class="grid-2">
+            <div>
+              <label>نام و مدل خودرو (مثلاً: اطلس G سفید مشکی)</label>
+              <input type="text" id="new-car-title" placeholder="اطلس G سفید مشکی" />
+            </div>
+            <div>
+              <label>توضیحات و آپشن‌ها</label>
+              <input type="text" id="new-car-details" placeholder="بدون سانروف • رینگ و مانیتور • برج ۹ پلاک تهران" />
+            </div>
+            <div>
+              <label>نام کارشناس فروش</label>
+              <input type="text" id="new-car-agent" value="خانم بیگی" />
+            </div>
+            <div>
+              <label>شماره تماس کارشناس</label>
+              <input type="text" id="new-car-phone" value="09961061800" />
+            </div>
+          </div>
+          <div>
+            <label>انتخاب عکس اختصاصی (اختیاری - اگر خالی باشد خودکار از بانک عکس برمی‌دارد)</label>
+            <input type="file" id="new-car-file" accept="image/*" />
+          </div>
+          <button class="btn btn-green" onclick="addManualCar()">ثبت و انتشار در سایت</button>
+        </div>
+
+        <div class="panel-box">
+          <h3>لیست خودروهای فعلی سایت</h3>
+          <div id="admin-cars-list">در حال بارگذاری...</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PHOTO LIBRARY -->
+      <div id="tab-library" style="display:none;">
+        <div class="panel-box">
+          <h3>🖼️ افزودن عکس به بانک هوشمند خودروها</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+            هر عکسی اینجا اضافه کنید، هر زمان از تلگرام پست جدیدی با آن کلمات کلیدی دریافت شود، عکسش خودکار روی سایت نمایش داده می‌شود!
+          </p>
+          <div class="grid-2">
+            <div>
+              <label>نام خودرو (برای نمایش در پنل)</label>
+              <input type="text" id="lib-name" placeholder="مثلاً: اطلس سفید مشکی" />
+            </div>
+            <div>
+              <label>کلمات کلیدی در متن تلگرام (با ویرگول جدا کنید)</label>
+              <input type="text" id="lib-keywords" placeholder="مثلاً: اطلس, atlas" />
+            </div>
+          </div>
+          <div>
+            <label>انتخاب فایل عکس ماشین</label>
+            <input type="file" id="lib-file" accept="image/*" />
+          </div>
+          <button class="btn btn-green" onclick="addLibraryImage()">آپلود و ذخیره در بانک عکس</button>
+        </div>
+
+        <div class="panel-box">
+          <h3>عکس‌های ذخیره شده در بانک خودروها</h3>
+          <div id="admin-library-list">در حال بارگذاری...</div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SETTINGS -->
+      <div id="tab-settings" style="display:none;">
+        <div class="panel-box">
+          <h3>⚙️ ویرایش بخش‌های مختلف سایت</h3>
+          <div class="grid-2">
+            <div>
+              <label>عنوان اصلی بالای سایت</label>
+              <input type="text" id="set-siteTitle" />
+            </div>
+            <div>
+              <label>زیرعنوان بالای سایت</label>
+              <input type="text" id="set-siteSubtitle" />
+            </div>
+            <div>
+              <label>شماره تماس اصلی (خانم حبیبی)</label>
+              <input type="text" id="set-mainPhone" />
+            </div>
+            <div>
+              <label>شماره تماس دوم (خانم بیگی)</label>
+              <input type="text" id="set-secondaryPhone" />
+            </div>
+            <div>
+              <label>لینک کانال تلگرام</label>
+              <input type="text" id="set-telegramLink" placeholder="https://t.me/..." />
+            </div>
+            <div>
+              <label>تعداد اعضای نمایش داده شده کانال</label>
+              <input type="text" id="set-telegramMembers" placeholder="+۲,۳۳۰ عضو" />
+            </div>
+            <div>
+              <label>نشان طلایی نوار اطلاعیه</label>
+              <input type="text" id="set-announcementBadge" />
+            </div>
+            <div>
+              <label>ساعت کاری نمایشگاه</label>
+              <input type="text" id="set-workingHours" />
+            </div>
+          </div>
+
+          <label>متن نوار اطلاعیه بالای صفحه</label>
+          <textarea id="set-announcement" rows="2"></textarea>
+
+          <label>عنوان بخش کارشناسی خودرو</label>
+          <input type="text" id="set-inspectionTitle" />
+          <label>توضیحات بخش کارشناسی خودرو</label>
+          <textarea id="set-inspectionText" rows="3"></textarea>
+
+          <label>عنوان بخش درباره ما</label>
+          <input type="text" id="set-aboutTitle" />
+          <label>توضیحات بخش درباره ما</label>
+          <textarea id="set-aboutText" rows="3"></textarea>
+
+          <label>آدرس دفتر فروش</label>
+          <input type="text" id="set-address" />
+
+          <button class="btn btn-green" onclick="saveSettings()">💾 ذخیره و انتشار تغییرات سایت</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">انجام شد!</div>
+
+  <script>
+    let cfg = JSON.parse(localStorage.getItem('habibi_gh_cfg') || 'null');
+    let state = { settings: {}, carLibrary: [], posts: [] };
+    let dataSha = null;
+
+    function showToast(msg, isErr = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.background = isErr ? '#ef4444' : '#10b981';
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3600);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function toEnglishDigits(str) {
+      if (!str) return '';
+      return str
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    async function fetchRepoData() {
+      const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/data.json`;
+      const res = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${cfg.ghToken}`,
+          'Accept': 'application/vnd.github+json'
+        },
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error('اطلاعات گیت‌هاب اشتباه است یا فایل data.json پیدا نشد.');
+      const json = await res.json();
+      dataSha = json.sha;
+      state = JSON.parse(base64ToUtf8(json.content));
+      if (!state.posts) state.posts = [];
+      if (!state.carLibrary) state.carLibrary = [];
+      if (!state.settings) state.settings = {};
+    }
+
+    async function saveRepoData(commitMsg = 'Update showroom data') {
+      showToast('در حال ذخیره در گیت‌هاب...');
+      const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/data.json`;
+      const contentB64 = utf8ToBase64(JSON.stringify(state, null, 2));
+      const res = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${cfg.ghToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: commitMsg,
+          content: contentB64,
+          sha: dataSha
+        })
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || 'خطا در ذخیره فایل');
+      }
+      const out = await res.json();
+      dataSha = out.content.sha;
+    }
+
+    async function uploadImageToGitHub(file, prefix = 'car') {
+      const dataUrl = await compressImage(file);
+      const base64Clean = dataUrl.split(',')[1];
+      const path = `images/${prefix}_${Date.now()}.jpg`;
+      const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/${path}`;
+
+      const res = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${cfg.ghToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: `Upload ${path}`,
+          content: base64Clean
+        })
+      });
+      if (!res.ok) throw new Error('خطا در آپلود عکس به گیت‌هاب');
+      return path;
+    }
+
+    function compressImage(file, maxWidth = 960, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function connectPanel() {
+      const user = document.getElementById('cfg-gh-user').value.trim();
+      const repo = document.getElementById('cfg-gh-repo').value.trim();
+      const ghToken = document.getElementById('cfg-gh-token').value.trim();
+      const tgToken = document.getElementById('cfg-tg-token').value.trim();
+
+      if (!user || !repo || !ghToken || !tgToken) {
+        return showToast('لطفاً هر ۴ کادر را کامل پر کنید!', true);
+      }
+
+      const btn = document.getElementById('connect-btn');
+      btn.disabled = true;
+      btn.textContent = 'در حال بررسی اتصال...';
+
+      try {
+        cfg = { user, repo, ghToken, tgToken };
+        await fetchRepoData();
+        localStorage.setItem('habibi_gh_cfg', JSON.stringify(cfg));
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard-screen').style.display = 'block';
+        renderAll();
+        showToast('با موفقیت متصل شد!');
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'اتصال و ورود به پنل مدیریت';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('habibi_gh_cfg');
+      location.reload();
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-cars').style.display = name === 'cars' ? 'block' : 'none';
+      document.getElementById('tab-library').style.display = name === 'library' ? 'block' : 'none';
+      document.getElementById('tab-settings').style.display = name === 'settings' ? 'block' : 'none';
+    }
+
+    function parseTelegramPost(msg) {
+      const raw = (msg.text || msg.caption || '').trim();
+      if (!raw) return null;
+
+      const normalizedDigits = toEnglishDigits(raw);
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+      const phoneMatch = normalizedDigits.match(/09\d{9}/);
+      const phone = phoneMatch ? phoneMatch[0] : (state.settings.mainPhone || '09121461271');
+
+      let agentName = 'خانم حبیبی';
+      const agentMatch = raw.match(/(خانم|آقای)\s+[\u0600-\u06FF]+/);
+      if (agentMatch) {
+        agentName = agentMatch[0].trim();
+      } else if (phone === '09961061800') {
+        agentName = 'خانم بیگی';
+      }
+
+      const sold = /فروخته\s*شد/.test(raw);
+
+      const contentLines = lines.filter(line => {
+        const enLine = toEnglishDigits(line);
+        if (phone && enLine.includes(phone) && line.length < 35) return false;
+        return true;
+      });
+
+      let mainLine = (contentLines[0] || lines[0] || 'خودرو جدید').replace(/^[✓✔✅🔹🔸•\-]+\s*/, '').trim();
+      mainLine = mainLine.replace(/📞?\s*09\d{9}.*/, '').replace(/📞?\s*[۰-۹]{11}.*/, '').trim();
+
+      const words = mainLine.split(/\s+/);
+      let title = mainLine;
+      let details = contentLines.slice(1).join(' • ');
+
+      if (words.length > 4) {
+        title = words.slice(0, 4).join(' ');
+        const restFirstLine = words.slice(4).join(' ');
+        details = [restFirstLine, ...contentLines.slice(1)].filter(Boolean).join(' • ');
+      }
+
+      let telegramPostUrl = '';
+      if (msg.chat && msg.chat.username) {
+        telegramPostUrl = `https://t.me/${msg.chat.username}/${msg.message_id}`;
+      } else if (msg.chat && msg.chat.id) {
+        const cleanChatId = String(msg.chat.id).replace('-100', '');
+        telegramPostUrl = `https://t.me/c/${cleanChatId}/${msg.message_id}`;
+      }
+
+      let timeLabel = 'امروز';
+      if (msg.date) {
+        try {
+          timeLabel = new Date(msg.date * 1000).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {}
+      }
+
+      return {
+        id: msg.message_id,
+        title,
+        details,
+        rawText: raw,
+        agentName,
+        phone,
+        sold,
+        telegramPostUrl,
+        timeLabel
+      };
+    }
+
+    async function syncFromTelegram() {
+      const btn = document.getElementById('sync-tg-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ در حال اتصال به تلگرام...';
+
+      try {
+        // Ensure no webhook blocks getUpdates
+        await fetch(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`);
+
+        const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post']));
+        const res = await fetch(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?allowed_updates=${allowed}`);
+        const tgData = await res.json();
+
+        if (!tgData.ok) {
+          throw new Error('خطا از سمت تلگرام: توکن ربات را چک کنید یا فیلترشکن را روشن کنید.');
+        }
+
+        const updates = tgData.result || [];
+        if (!updates.length) {
+          showToast('پست جدیدی در صف تلگرام نبود (مطمئن شوید ربات در کانال ادمین است).');
+          return;
+        }
+
+        await fetchRepoData();
+        let addedCount = 0;
+        let maxUpdateId = 0;
+
+        for (const upd of updates) {
+          if (upd.update_id > maxUpdateId) maxUpdateId = upd.update_id;
+          const msg = upd.channel_post || upd.edited_channel_post;
+          if (!msg) continue;
+
+          if (msg.chat && msg.chat.username && state.settings.telegramLink === 'https://t.me/') {
+            state.settings.telegramLink = `https://t.me/${msg.chat.username}`;
+          }
+
+          const parsed = parseTelegramPost(msg);
+          if (!parsed) continue;
+
+          const existingIdx = state.posts.findIndex(p => p.id === parsed.id);
+          if (existingIdx !== -1) {
+            parsed.customImage = state.posts[existingIdx].customImage || '';
+            state.posts[existingIdx] = parsed;
+          } else {
+            parsed.customImage = '';
+            state.posts.unshift(parsed);
+            addedCount++;
+          }
+        }
+
+        state.posts = state.posts.slice(0, 60);
+        await saveRepoData(`Sync ${addedCount} posts from Telegram`);
+
+        if (maxUpdateId > 0) {
+          await fetch(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?offset=${maxUpdateId + 1}`);
+        }
+
+        renderAll();
+        showToast(`✅ عالی! ${addedCount} پست جدید دریافت و روی سایت منتشر شد (۳۰ ثانیه بعد روی سایت اصلی دیده می‌شود).`);
+      } catch (err) {
+        showToast(err.message || 'خطا در اتصال به تلگرام (فیلترشکن را چک کنید)', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 دریافت پست‌های جدید از تلگرام';
+      }
+    }
+
+    function renderAll() {
+      renderCarsList();
+      renderLibraryList();
+      fillSettingsForm();
+    }
+
+    function renderCarsList() {
+      const el = document.getElementById('admin-cars-list');
+      if (!state.posts.length) {
+        el.innerHTML = '<p style="color:#9ca3af;">هیچ خودرویی ثبت نشده است.</p>';
+        return;
+      }
+      el.innerHTML = state.posts.map(car => `
+        <div class="item-row">
+          <div class="item-left">
+            ${car.customImage
+              ? `<img src="${car.customImage}" class="item-thumb" />`
+              : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:22px;">🚘</div>`
+            }
+            <div>
+              <strong>${car.title}</strong> ${car.sold ? '<span style="color:#ef4444;font-size:12px;">(فروخته شد)</span>' : ''}
+              <div style="font-size:12px;color:#9ca3af;margin-top:4px;">${car.details || ''}</div>
+              <div style="font-size:12px;color:#10b981;margin-top:2px;">${car.agentName || ''} - ${car.phone || ''}</div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;">
+              📷 تغییر عکس
+              <input type="file" accept="image/*" style="display:none;" onchange="changeCarPhoto(${car.id}, this)" />
+            </label>
+            <button class="btn btn-sm ${car.sold ? 'btn-green' : 'btn-dark'}" onclick="toggleSold(${car.id})">
+              ${car.sold ? 'برگشت به موجود' : 'فروخته شد'}
+            </button>
+            <button class="btn btn-red btn-sm" onclick="deleteCar(${car.id})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderLibraryList() {
+      const el = document.getElementById('admin-library-list');
+      if (!state.carLibrary.length) {
+        el.innerHTML = '<p style="color:#9ca3af;">هنوز عکسی در بانک خودروها اضافه نشده است.</p>';
+        return;
+      }
+      el.innerHTML = state.carLibrary.map(item => `
+        <div class="item-row">
+          <div class="item-left">
+            <img src="${item.imagePath}" class="item-thumb" />
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size:12px;color:#e5b94c;margin-top:4px;">کلمات کلیدی: ${item.keywords}</div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-red btn-sm" onclick="deleteLibraryItem('${item.id}')">حذف از بانک</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function fillSettingsForm() {
+      const s = state.settings || {};
+      const fields = [
+        'siteTitle', 'siteSubtitle', 'mainPhone', 'secondaryPhone',
+        'telegramLink', 'telegramMembers', 'announcementBadge', 'workingHours',
+        'announcement', 'inspectionTitle', 'inspectionText', 'aboutTitle', 'aboutText', 'address'
+      ];
+      fields.forEach(f => {
+        const input = document.getElementById('set-' + f);
+        if (input) input.value = s[f] || '';
+      });
+    }
+
+    async function addManualCar() {
+      const title = document.getElementById('new-car-title').value.trim();
+      if (!title) return showToast('نام خودرو را بنویسید!', true);
+      const details = document.getElementById('new-car-details').value.trim();
+      const agentName = document.getElementById('new-car-agent').value.trim();
+      const phone = document.getElementById('new-car-phone').value.trim();
+      const fileInput = document.getElementById('new-car-file');
+
+      try {
+        await fetchRepoData();
+        let customImage = '';
+        if (fileInput.files && fileInput.files[0]) {
+          showToast('در حال آپلود عکس خودرو...');
+          customImage = await uploadImageToGitHub(fileInput.files[0], 'car');
+        }
+        state.posts.unshift({
+          id: Date.now(),
+          title,
+          details,
+          rawText: title + ' ' + details,
+          agentName: agentName || 'خانم حبیبی',
+          phone: phone || state.settings.mainPhone,
+          customImage,
+          sold: false,
+          telegramPostUrl: '',
+          timeLabel: 'جدید'
+        });
+        await saveRepoData(`Add car: ${title}`);
+        document.getElementById('new-car-title').value = '';
+        document.getElementById('new-car-details').value = '';
+        fileInput.value = '';
+        renderAll();
+        showToast('✅ خودرو با موفقیت ثبت و منتشر شد!');
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    async function changeCarPhoto(id, input) {
+      if (!input.files || !input.files[0]) return;
+      try {
+        await fetchRepoData();
+        showToast('در حال آپلود عکس جدید...');
+        const path = await uploadImageToGitHub(input.files[0], 'car');
+        const car = state.posts.find(p => p.id === id);
+        if (car) {
+          car.customImage = path;
+          await saveRepoData(`Update photo for car ${id}`);
+          renderAll();
+          showToast('✅ عکس این خودرو تغییر کرد!');
+        }
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    async function toggleSold(id) {
+      try {
+        await fetchRepoData();
+        const car = state.posts.find(p => p.id === id);
+        if (car) {
+          car.sold = !car.sold;
+          await saveRepoData(`Toggle sold for car ${id}`);
+          renderAll();
+          showToast('✅ وضعیت خودرو تغییر کرد!');
+        }
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    async function deleteCar(id) {
+      if (!confirm('این آگهی حذف شود؟')) return;
+      try {
+        await fetchRepoData();
+        state.posts = state.posts.filter(p => p.id !== id);
+        await saveRepoData(`Delete car ${id}`);
+        renderAll();
+        showToast('آگهی حذف شد.');
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    async function addLibraryImage() {
+      const name = document.getElementById('lib-name').value.trim();
+      const keywords = document.getElementById('lib-keywords').value.trim();
+      const fileInput = document.getElementById('lib-file');
+      if (!name || !keywords || !fileInput.files[0]) {
+        return showToast('نام، کلمات کلیدی و فایل عکس را کامل کنید!', true);
+      }
+      try {
+        await fetchRepoData();
+        showToast('در حال آپلود عکس در بانک خودروها...');
+        const imagePath = await uploadImageToGitHub(fileInput.files[0], 'lib');
+        state.carLibrary.unshift({
+          id: 'lib_' + Date.now(),
+          name,
+          keywords,
+          imagePath
+        });
+        await saveRepoData(`Add library photo: ${name}`);
+        document.getElementById('lib-name').value = '';
+        document.getElementById('lib-keywords').value = '';
+        fileInput.value = '';
+        renderAll();
+        showToast('✅ عکس به بانک هوشمند اضافه شد!');
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    async function deleteLibraryItem(id) {
+      if (!confirm('این عکس از بانک حذف شود؟')) return;
+      try {
+        await fetchRepoData();
+        state.carLibrary = state.carLibrary.filter(i => i.id !== id);
+        await saveRepoData(`Delete library item ${id}`);
+        renderAll();
+        showToast('از بانک عکس حذف شد.');
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    async function saveSettings() {
+      const fields = [
+        'siteTitle', 'siteSubtitle', 'mainPhone', 'secondaryPhone',
+        'telegramLink', 'telegramMembers', 'announcementBadge', 'workingHours',
+        'announcement', 'inspectionTitle', 'inspectionText', 'aboutTitle', 'aboutText', 'address'
+      ];
+      try {
+        await fetchRepoData();
+        fields.forEach(f => {
+          state.settings[f] = document.getElementById('set-' + f).value.trim();
+        });
+        await saveRepoData('Update site settings');
+        renderAll();
+        showToast('✅ تمام تنظیمات سایت ذخیره و منتشر شد!');
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    // Auto-login if already configured on this browser
+    if (cfg && cfg.user && cfg.repo && cfg.ghToken) {
+      fetchRepoData().then(() => {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('dashboard-screen').style.display = 'block';
+        renderAll();
+      }).catch(() => {
+        document.getElementById('cfg-gh-user').value = cfg.user || '';
+        document.getElementById('cfg-gh-repo').value = cfg.repo || '';
+        document.getElementById('cfg-gh-token').value = cfg.ghToken || '';
+        document.getElementById('cfg-tg-token').value = cfg.tgToken || '';
+      });
+    }
+  </script>
+</body>
+</html>
