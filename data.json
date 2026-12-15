@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1765796000000,
+  "_updatedAt": 1797333413858,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -24,7 +24,7 @@
     "docsRole": "اسناد و مدارک",
     "docsName": "خانم رزاقی",
     "docsPhone": "09962203006",
-    "telegramLink": "",
+    "telegramLink": "https://t.me/Gallerykhodro_HaBiBi",
     "telegramMembers": "+۲,۳۳۰ عضو",
     "inspectionTitle": "تضمین کارشناسی رنگ و فنی",
     "inspectionText": "تمامی خودروهای صفر و کارکرده مجموعه با تضمین اصالت مدارک، سلامت فنی و به شرط کارشناسی رنگ و آبرنگ تحویل خریداران گرامی می‌گردد.",
@@ -53,6 +53,58 @@
   },
   "carLibrary": [],
   "posts": [
+    {
+      "id": 129223,
+      "tgMsgId": 129223,
+      "title": "سورن پارس سفید",
+      "details": "۴۰۵ روز • تحویل عصر",
+      "rawText": "✓سورن پارس سفید ۴۰۵ روز |تحویل عصر\n09121461271📞خانم حبیبی",
+      "agentName": "خانم حبیبی",
+      "phone": "09121461271",
+      "sold": false,
+      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129223",
+      "timeLabel": "۱۳:۰۸",
+      "customImage": ""
+    },
+    {
+      "id": 129226,
+      "tgMsgId": 129226,
+      "title": "❌تمام برکت قزوین 🤝❌",
+      "details": "",
+      "rawText": "❌تمام برکت قزوین 🤝❌",
+      "agentName": "خانم بیگی",
+      "phone": "09961061800",
+      "sold": false,
+      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129226",
+      "timeLabel": "۱۴:۴۵",
+      "customImage": ""
+    },
+    {
+      "id": 129212,
+      "tgMsgId": 129212,
+      "title": "سورن پارس",
+      "details": "رینگ ‌شرکتی • سفید 405/8 قابل تحویل",
+      "rawText": "✓سورن پارس رینگ ‌شرکتی\nسفید 405/8 قابل تحویل\n09121461271📞خانم حبیبی",
+      "agentName": "خانم حبیبی",
+      "phone": "09121461271",
+      "sold": false,
+      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129212",
+      "timeLabel": "۱۱:۱۲",
+      "customImage": ""
+    },
+    {
+      "id": 129224,
+      "tgMsgId": 129224,
+      "title": "دنا ۶ سرعته",
+      "details": "رینگ شرکتی مشکی • 405 روز  با کفی",
+      "rawText": "✓دنا ۶ سرعته رینگ شرکتی مشکی 405 روز  با کفی\n09121461271📞 خانم حبیبی",
+      "agentName": "خانم حبیبی",
+      "phone": "09121461271",
+      "sold": false,
+      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129224",
+      "timeLabel": "۱۳:۱۱",
+      "customImage": ""
+    },
     {
       "id": 1001,
       "title": "اطلس G سفید مشکی (صفر)",
