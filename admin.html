@@ -15,6 +15,7 @@
       --gold-light: #f7e3a8;
       --green: #10b981;
       --amber: #f59e0b;
+      --orange: #f97316;
       --blue: #2aabee;
       --red: #f43f5e;
       --text: #f8fafc;
@@ -118,7 +119,7 @@
       gap: 14px;
     }
     .sync-banner h3 { color: #7dd3fc; font-size: 15.5px; margin-bottom: 5px; }
-    .sync-banner p { color: #cbd5e1; font-size: 12.5px; line-height: 1.7; }
+    .sync-banner p { color: #cbd5e1; font-size: 12.5px; line-height: 1.75; }
 
     .diag-box {
       display: none;
@@ -128,7 +129,7 @@
       padding: 14px 16px;
       margin-bottom: 16px;
       font-size: 13px;
-      line-height: 1.8;
+      line-height: 1.85;
     }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -171,7 +172,7 @@
     }
     .check-row span { font-size: 13px; color: #f8fafc; font-weight: 600; }
 
-    /* ==================== LIVE 3-WAY DIFF PREVIEW STUDIO ==================== */
+    /* ==================== LIVE 5-BUCKET DIFF PREVIEW STUDIO ==================== */
     .diff-studio {
       display: none;
       margin-top: 18px;
@@ -184,32 +185,21 @@
 
     .diff-summary-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
-    .diff-stat {
-      border-radius: 14px;
-      padding: 12px 14px;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-    .diff-stat strong { display: block; font-size: 22px; font-weight: 900; }
-    .diff-stat small { font-size: 11.5px; font-weight: 700; }
+    .diff-stat { border-radius: 14px; padding: 12px 10px; text-align: center; border: 1px solid var(--border); }
+    .diff-stat strong { display: block; font-size: 21px; font-weight: 900; }
+    .diff-stat small { font-size: 11px; font-weight: 700; }
 
     .stat-add { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .stat-sold { background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.5); color: #fb923c; }
     .stat-edit { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
     .stat-del { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.45); color: #fb7185; }
     .stat-same { background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.35); color: #cbd5e1; }
 
-    .diff-group-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      margin: 14px 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .diff-group-title { font-size: 13.5px; font-weight: 800; margin: 14px 0 8px; display: flex; align-items: center; gap: 8px; }
 
     .diff-row {
       display: flex;
@@ -223,21 +213,14 @@
       border: 1px solid var(--border);
     }
     .diff-row.is-add { border-right: 4px solid var(--green); }
+    .diff-row.is-sold { border-right: 4px solid var(--orange); background: rgba(249, 115, 22, 0.06); }
     .diff-row.is-edit { border-right: 4px solid var(--amber); }
     .diff-row.is-del { border-right: 4px solid var(--red); }
     .diff-row.is-same { border-right: 4px solid #64748b; opacity: 0.78; }
 
-    .diff-old-text {
-      font-size: 11.5px;
-      color: #f87171;
-      text-decoration: line-through;
-      margin-top: 4px;
-    }
-    .diff-new-text {
-      font-size: 12px;
-      color: #34d399;
-      margin-top: 2px;
-    }
+    .diff-old-text { font-size: 11.5px; color: #f87171; text-decoration: line-through; margin-top: 4px; }
+    .diff-new-text { font-size: 12px; color: #34d399; margin-top: 2px; }
+    .diff-sold-reason { font-size: 12px; color: #fdba74; font-weight: 700; margin-top: 4px; }
 
     /* Theme Presets */
     .presets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
@@ -277,7 +260,7 @@
 
     .toast { position: fixed; bottom: 20px; left: 20px; background: var(--green); color: #fff; padding: 13px 22px; border-radius: 12px; font-weight: 700; display: none; z-index: 999; max-width: 90vw; line-height: 1.6; box-shadow: 0 12px 28px rgba(0,0,0,0.6); }
 
-    @media (max-width: 720px) {
+    @media (max-width: 820px) {
       .diff-summary-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -310,20 +293,20 @@
       </div>
 
       <div class="alert-tg-missing" id="tg-missing-alert">
-        <span>⚠️ <b>لینک کانال تلگرام هنوز ثبت نشده!</b> لینک کانال (عمومی مثل <code>@id</code> یا خصوصی مثل <code>https://t.me/+...</code>) را ثبت کنید تا دکمه مشاهده در تلگرام باز شود.</span>
+        <span>⚠️ <b>لینک کانال تلگرام هنوز ثبت نشده!</b> لینک کانال (عمومی مثل <code>@id</code> یا خصوصی مثل <code>https://t.me/+...</code>) را ثبت کنید.</span>
         <button class="btn btn-sm" onclick="openSettingsForTg()">ثبت سریع لینک کانال</button>
       </div>
 
       <!-- SYNC BANNER -->
       <div class="sync-banner">
         <div style="max-width:650px;">
-          <h3>🎯 موتور تطبیق هوشمند سه‌جانبه (مقایسه دقیق با موجودی سایت)</h3>
+          <h3>🎯 موتور تطبیق پیشرفته تلگرام (تشخیص خودکار «تمام برکت / تمام» + ریپلای + چندماشین در یک پست)</h3>
           <p>
-            پست‌های تلگرام را با موجودی فعلی سایت مقایسه می‌کند: <b>جدیدها اضافه می‌شوند</b>، <b>ویرایش‌شده‌ها آپدیت می‌شوند (با حفظ عکس)</b>، و <b>حذف‌شده‌ها با تایید شما پاک می‌شوند</b>.
+            پست‌های ربات و کانال را هوشمند می‌خواند: اگر روی پستی ریپلای شده باشد <b>«تمام برکت»</b> یا <b>«تمام»</b> یا خط خورده باشد، خودکار همان خودرو را <b>«فروخته شد»</b> می‌زند، پست‌های دوتایی (مثل دو تا رسپکت در یک پیام) را جدا می‌کند و ساعت دقیق هر خودرو را ثبت می‌کند!
           </p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-blue" id="sync-tg-btn" onclick="smartSyncTelegram()">🔄 تطبیق مستقیم از تلگرام</button>
+          <button class="btn btn-blue" id="sync-tg-btn" onclick="smartSyncTelegram()">🔄 تطبیق مستقیم از ربات و تلگرام</button>
           <button class="btn btn-green btn-sm" onclick="openBulkTab()">📥 تطبیق هوشمند با کپی‌پیست</button>
           <button class="btn btn-dark btn-sm" id="diag-btn" onclick="runTelegramDiagnostic()">🩺 تست ربات</button>
         </div>
@@ -332,36 +315,36 @@
       <div class="diag-box" id="diag-box"></div>
 
       <div class="tabs">
-        <button class="tab-btn active" id="btn-tab-bulk" onclick="switchTab('bulk', this)">🎯 استودیوی تطبیق هوشمند (کپی‌پیست و تلگرام)</button>
+        <button class="tab-btn active" id="btn-tab-bulk" onclick="switchTab('bulk', this)">🎯 استودیوی تطبیق پیشرفته</button>
         <button class="tab-btn" id="btn-tab-cars" onclick="switchTab('cars', this)">📋 مدیریت خودروها (<span id="tab-cars-count">0</span>)</button>
         <button class="tab-btn" id="btn-tab-library" onclick="switchTab('library', this)">🖼️ بانک عکس (کلمات کلیدی)</button>
         <button class="tab-btn" id="btn-tab-theme" onclick="switchTab('theme', this)">🎨 تم، رنگ‌ها و پس‌زمینه</button>
         <button class="tab-btn" id="btn-tab-settings" onclick="switchTab('settings', this)">⚙️ تمام اطلاعات سایت</button>
       </div>
 
-      <!-- TAB 1 (FEATURED): SMART PASTE & LIVE 3-WAY DIFF STUDIO -->
+      <!-- TAB 1: SMART PASTE & LIVE 5-BUCKET DIFF STUDIO -->
       <div id="tab-bulk">
         <div class="panel-box">
-          <h3>🎯 استودیوی تشخیص خودکار و تطبیق دقیق موجودی کانال با سایت</h3>
+          <h3>🎯 استودیوی تشخیص پیشرفته (چند ماشین در یک خط + تشخیص تمام برکت / تمام + ساعت دقیق)</h3>
           <p class="panel-sub">
-            متن یک یا ۵۰ پست از کانال تلگرام را هر مدلی که هست (حتی با خطوط <code>ooooooooo</code>، ساعت، تعداد بازدید یا اسم کانال) اینجا <b>پیست (Paste)</b> کنید. سیستم همان لحظه هوشمندانه ماشین‌ها را جدا می‌کند، با موجودی فعلی سایت مقایسه می‌کند و قبل از ذخیره دقیقاً نشانتان می‌دهد <b>کدام جدید است، کدام ویرایش شده، و کدام دیگر در لیست نیست!</b>
+            پست‌های کانال تلگرام را هر مدلی که هست پیست کنید (مثلاً دو ماشین با <code>✓</code> در یک خط، یا ریپلای <code>❌ تمام برکت قزوین ❌</code> روی یک ماشین). سیستم بلافاصله تحلیل می‌کند و دقیقاً نشانتان می‌دهد کدام خودرو <b>جدید</b> است، کدام <b>فروخته شد (تمام برکت)</b>، کدام <b>ویرایش شده</b> و کدام <b>حذف</b> می‌شود:
           </p>
 
           <div class="grid-2" style="margin-bottom:10px;">
             <label class="check-row" style="margin:0;">
               <input type="radio" name="sync-mode" value="reconcile" checked onchange="recomputeLiveDiff()" />
-              <span>🎯 <b>تطبیق کامل موجودی:</b> جدیدها بیایند + ویرایش‌ها آپدیت شوند + مواردی که در لیست نیستند حذف شوند</span>
+              <span>🎯 <b>تطبیق کامل موجودی:</b> جدیدها بیایند + تمام برکت‌ها فروخته شوند + ویرایش‌ها آپدیت + بقیه حذف شوند</span>
             </label>
             <label class="check-row" style="margin:0;">
               <input type="radio" name="sync-mode" value="merge" onchange="recomputeLiveDiff()" />
-              <span>➕ <b>فقط افزودن و ویرایش:</b> جدیدها بیایند + ویرایش‌ها آپدیت شوند (قدیمی‌های سایت حذف نشوند)</span>
+              <span>➕ <b>افزودن، ویرایش و علامت تمام برکت:</b> بدون حذف خودروهای قبلی سایت</span>
             </label>
           </div>
 
-          <textarea id="bulk-paste-box" rows="9" placeholder="اینجا پست‌های کپی‌شده از کانال تلگرام را پیست کنید (Ctrl + V)... به محض پیست کردن، تحلیل دقیق پایین ظاهر می‌شود!" oninput="scheduleLiveDiff()"></textarea>
+          <textarea id="bulk-paste-box" rows="9" placeholder="پست‌های کپی‌شده از کانال تلگرام را اینجا پیست کنید (Ctrl + V)..." oninput="scheduleLiveDiff()"></textarea>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <button class="btn btn-amber" onclick="recomputeLiveDiff(true)">🔍 تحلیل و نمایش پیش‌نمایش تطبیق</button>
+            <button class="btn btn-amber" onclick="recomputeLiveDiff(true)">🔍 تحلیل پیشرفته و پیش‌نمایش تطبیق</button>
             <button class="btn btn-dark btn-sm" onclick="document.getElementById('bulk-paste-box').value=''; hideDiffStudio();">پاک کردن کادر</button>
           </div>
 
@@ -373,10 +356,11 @@
             </div>
 
             <div class="diff-summary-grid">
-              <div class="diff-stat stat-add"><strong id="cnt-add">0</strong><small>🟢 جدید (اضافه می‌شود)</small></div>
-              <div class="diff-stat stat-edit"><strong id="cnt-edit">0</strong><small>🟡 ویرایش‌شده (با حفظ عکس)</small></div>
+              <div class="diff-stat stat-add"><strong id="cnt-add">0</strong><small>🟢 جدید (اضافه)</small></div>
+              <div class="diff-stat stat-sold"><strong id="cnt-sold">0</strong><small>🟠 تمام برکت (فروخته شد)</small></div>
+              <div class="diff-stat stat-edit"><strong id="cnt-edit">0</strong><small>🟡 ویرایش (با حفظ عکس)</small></div>
               <div class="diff-stat stat-del"><strong id="cnt-del">0</strong><small>🔴 حذف از سایت</small></div>
-              <div class="diff-stat stat-same"><strong id="cnt-same">0</strong><small>⚪ ثابت و بدون تغییر</small></div>
+              <div class="diff-stat stat-same"><strong id="cnt-same">0</strong><small>⚪ بدون تغییر</small></div>
             </div>
 
             <div id="diff-lists-container"></div>
@@ -394,8 +378,8 @@
         <div class="panel-box">
           <h3>➕ ثبت دستی خودروی جدید</h3>
           <div class="grid-2">
-            <div><label>نام و مدل خودرو</label><input type="text" id="new-car-title" placeholder="اطلس G سفید مشکی" /></div>
-            <div><label>توضیحات و مشخصات (سال، برج، آپشن‌ها...)</label><input type="text" id="new-car-details" placeholder="بدون سانروف • رینگ و مانیتور • 405 برج 9 • پلاک تهران" /></div>
+            <div><label>نام و مدل خودرو</label><input type="text" id="new-car-title" placeholder="رسپکت سفید" /></div>
+            <div><label>توضیحات و مشخصات (سال، برج، آپشن‌ها...)</label><input type="text" id="new-car-details" placeholder="405 • برج 9 • فردایی" /></div>
             <div><label>نام کارشناس</label><input type="text" id="new-car-agent" value="خانم بیگی" /></div>
             <div><label>شماره تماس</label><input type="text" id="new-car-phone" value="09961061800" /></div>
           </div>
@@ -427,12 +411,12 @@
             هر عکسی اینجا اضافه کنید، هر زمان در متن آگهی آن کلمات کلیدی باشد، <b>همین عکس خودکار روی ماشین می‌نشیند</b> (مگر اینکه برای یک ماشین خاص «⭐ عکس استثناء» گذاشته باشید).
           </p>
           <div class="grid-2">
-            <div><label>نام خودرو (مثلاً: اطلس سفید مشکی)</label><input type="text" id="lib-name" placeholder="مثلاً: اطلس سفید مشکی" /></div>
-            <div><label>کلمات کلیدی در متن تلگرام (با ویرگول جدا کنید)</label><input type="text" id="lib-keywords" placeholder="مثلاً: اطلس, atlas" /></div>
+            <div><label>نام خودرو (مثلاً: رسپکت سفید)</label><input type="text" id="lib-name" placeholder="مثلاً: رسپکت سفید" /></div>
+            <div><label>کلمات کلیدی در متن تلگرام (با ویرگول جدا کنید)</label><input type="text" id="lib-keywords" placeholder="مثلاً: رسپکت سفید, رسپکت" /></div>
           </div>
           <div class="grid-2">
             <div><label>آپلود فایل عکس (PNG شفاف، JPG، WebP، SVG)</label><input type="file" id="lib-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" /></div>
-            <div><label>یا لینک مستقیم عکس (اختیاری)</label><input type="text" id="lib-url" class="ltr-input" placeholder="https://example.com/atlas.png" /></div>
+            <div><label>یا لینک مستقیم عکس (اختیاری)</label><input type="text" id="lib-url" class="ltr-input" placeholder="https://example.com/respect.png" /></div>
           </div>
           <button class="btn btn-green" onclick="addLibraryImage()">⚡ ذخیره در بانک عکس و اعمال خودکار</button>
         </div>
@@ -560,7 +544,7 @@
         </div>
 
         <div class="panel-box">
-          <h3>📍 نشانی، کارشناسی و لینک‌های مسیریابی</h3>
+          <h3>📍 نشانی، کارشناسی و لینک‌های مسیریابی (نشان و بلد)</h3>
           <div class="grid-2">
             <div><label>عنوان تضمین کارشناسی</label><input type="text" id="set-inspectionTitle" /></div>
             <div><label>عنوان کارت آدرس</label><input type="text" id="set-aboutTitle" /></div>
@@ -570,11 +554,10 @@
           <div class="grid-2">
             <div><label>آدرس دقیق دفتر</label><input type="text" id="set-address" /></div>
             <div><label>ساعت کاری</label><input type="text" id="set-workingHours" /></div>
-            <div><label>لینک گوگل مپ</label><input type="text" id="set-googleMapUrl" class="ltr-input" /></div>
-            <div><label>لینک نشان</label><input type="text" id="set-neshanMapUrl" class="ltr-input" /></div>
-            <div><label>لینک بلد</label><input type="text" id="set-baladMapUrl" class="ltr-input" /></div>
-            <div><label>متن فوتر</label><input type="text" id="set-footerNote" /></div>
+            <div><label>لینک مسیریاب نشان</label><input type="text" id="set-neshanMapUrl" class="ltr-input" placeholder="https://nshn.ir/Qbv8pQIxud9q" /></div>
+            <div><label>لینک مسیریاب بلد</label><input type="text" id="set-baladMapUrl" class="ltr-input" placeholder="https://balad.ir/location?latitude=35.675784&longitude=51.446885&zoom=16.500000" /></div>
           </div>
+          <label>متن فوتر</label><input type="text" id="set-footerNote" />
           <button class="btn btn-green" onclick="saveSettings()">⚡ ذخیره و انتشار آنی همه اطلاعات سایت</button>
         </div>
       </div>
@@ -592,9 +575,10 @@
       <div class="grid-2">
         <div><label>نام کارشناس</label><input type="text" id="edit-car-agent" /></div>
         <div><label>شماره تماس</label><input type="text" id="edit-car-phone" class="ltr-input" /></div>
-        <div><label>ساعت ثبت</label><input type="text" id="edit-car-time" /></div>
-        <div><label>لینک پست تلگرام</label><input type="text" id="edit-car-tg" class="ltr-input" /></div>
+        <div><label>ساعت ثبت (مثلاً ۱۴:۴۸)</label><input type="text" id="edit-car-time" /></div>
+        <div><label>یادداشت فروش / تمام برکت (اختیاری)</label><input type="text" id="edit-car-sold-note" placeholder="مثلاً: تمام برکت قزوین" /></div>
       </div>
+      <label>لینک پست تلگرام</label><input type="text" id="edit-car-tg" class="ltr-input" />
       <div class="exception-box">
         <label style="color:var(--gold-light);font-weight:800;margin-bottom:6px;">⭐ عکس استثناء اختصاصی همین خودرو</label>
         <div class="grid-2">
@@ -617,11 +601,12 @@
     let state = { _updatedAt: 0, settings: {}, carLibrary: [], posts: [] };
     let dataSha = null;
 
-    // Live Diff State
-    let pendingIncoming = [];
     let pendingDiffPlan = null;
     let pendingMaxTgUpdateId = 0;
     let liveDiffTimer = null;
+
+    const DEFAULT_NESHAN = 'https://nshn.ir/Qbv8pQIxud9q';
+    const DEFAULT_BALAD = 'https://balad.ir/location?latitude=35.675784&longitude=51.446885&zoom=16.500000';
 
     const THEME_PRESETS = {
       'obsidian-gold':     { mode: 'dark',  bgBase: '#05070a', bgCard: '#0f141e', accent: '#dfc070', accentLight: '#f7e3a8', primaryBtn: '#10b981', textColor: '#f8fafc' },
@@ -631,21 +616,12 @@
       'pearl-light':       { mode: 'light', bgBase: '#f1f5f9', bgCard: '#ffffff', accent: '#b48323', accentLight: '#d9a441', primaryBtn: '#059669', textColor: '#0f172a' }
     };
 
-    // Iranian & Market Car Dictionary for Smart Title Extraction
-    const CAR_MODEL_KEYWORDS = [
-      'اطلس', 'دنا پلاس', 'دنا', 'کوییک', 'ساینا', 'شاهین', 'تارا', 'سهند', 'ری را', 'ری‌را',
-      'پژو 207', '207', 'پژو 206', '206', 'پژو پارس', 'پارس', 'رانا پلاس', 'رانا', 'سورن پلاس', 'سورن', 'سمند',
-      'هایما', 'فیدلیتی', 'دیگنیتی', 'لاماری', 'فونیکس', 'تیگو', 'آریزو', 'ام وی ام', 'mvm', 'x22', 'x33', 'x55',
-      'جک', 'کی ام سی', 'kmc', 'چانگان', 'مزدا', 'تویوتا', 'کیا', 'هیوندای', 'نیسان', 'پراید', 'تیبا',
-      'بستیون', 'هونگچی', 'لوکانو', 'اکستریم', 'بک', 'آریسان', 'وانت', 'سانتافه', 'توسان', 'اسپورتیج', 'سوناتا', 'النترا', 'کرولا', 'لوین', 'کمری'
-    ];
-
     function showToast(msg, isErr = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.background = isErr ? '#f43f5e' : '#10b981';
       t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 5200);
+      setTimeout(() => t.style.display = 'none', 5400);
     }
 
     function utf8ToBase64(str) {
@@ -663,7 +639,12 @@
 
     function toEnglishDigits(str) {
       if (!str) return '';
-      return str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      return str.toString().replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function toPersianDigits(str) {
+      if (!str) return '';
+      return str.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
     }
 
     function normalizeFa(str) {
@@ -690,25 +671,21 @@
     }
 
     function resolveAdminCarVisual(car) {
-      if (car.customImage) {
-        return { src: resolveAdminImg(car.customImage), type: 'exception', label: '⭐ عکس استثناء (اختصاصی)' };
-      }
+      if (car.customImage) return { src: resolveAdminImg(car.customImage), type: 'exception', label: '⭐ عکس استثناء (اختصاصی)' };
       const hay = normalizeFa((car.title || '') + ' ' + (car.details || '') + ' ' + (car.rawText || ''));
       let bestItem = null, bestKw = '', bestLen = 0;
       for (const item of state.carLibrary) {
         const kws = (item.keywords || item.name || '').split(/[,،\n]+/);
         for (const rawKw of kws) {
           const kw = normalizeFa(rawKw);
-          if (kw.length >= 2 && hay.includes(kw) && kw.length > bestLen) {
-            bestLen = kw.length; bestItem = item; bestKw = rawKw.trim();
-          }
+          if (kw.length >= 2 && hay.includes(kw) && kw.length > bestLen) { bestLen = kw.length; bestItem = item; bestKw = rawKw.trim(); }
         }
       }
       if (bestItem) return { src: resolveAdminImg(bestItem.imagePath), type: 'keyword', label: `🖼️ بانک عکس (${bestKw})` };
       return { src: '', type: 'none', label: 'بدون عکس' };
     }
 
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 9000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try { return await fetch(url, { ...options, signal: controller.signal }); }
@@ -728,6 +705,8 @@
       if (!state.posts) state.posts = [];
       if (!state.carLibrary) state.carLibrary = [];
       if (!state.settings) state.settings = {};
+      if (!state.settings.neshanMapUrl || state.settings.neshanMapUrl.includes('neshan.org/maps/search')) state.settings.neshanMapUrl = DEFAULT_NESHAN;
+      if (!state.settings.baladMapUrl || state.settings.baladMapUrl.includes('balad.ir/search')) state.settings.baladMapUrl = DEFAULT_BALAD;
       if (!state.settings.theme) state.settings.theme = { ...THEME_PRESETS['obsidian-gold'], bgMode: 'gradient', bgImage: '', bgOverlay: 76, bgBlur: 4 };
     }
 
@@ -759,7 +738,7 @@
       }
       const out = await res.json();
       dataSha = out.content.sha;
-      try { localStorage.setItem('habibi_showroom_live_v4', JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem('habibi_showroom_live_v5', JSON.stringify(state)); } catch (e) {}
     }
 
     function processAnyImage(file) {
@@ -859,38 +838,76 @@
       window.open(link, '_blank', 'noopener,noreferrer');
     }
 
-    // ==================== NEXT-GEN PERSIAN TELEGRAM PARSER ====================
+    // ==================== SOLD ("تمام برکت" / "تمام") + CLOCK + MULTI-CAR ENGINE ====================
+    function isSoldPhrase(str) {
+      if (!str) return false;
+      const n = normalizeFa(str);
+      return /(?:تمام\s*برکت|فروخته\s*شد|برکت\s*شد|واگذار\s*شد|موجود\s*نیست|اتمام\s*موجودی|(?:^|[\s❌✖️🔴🤝•|\-])تمام(?:$|[\s❌✖️🔴🤝•|\-]))/.test(n);
+    }
+
+    function cleanSoldNote(str) {
+      if (!str) return 'تمام برکت';
+      const cleaned = str
+        .replace(/[❌✖️🔴🤝✅✓✔]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return cleaned.slice(0, 48) || 'تمام برکت';
+    }
+
+    function parseClockInfo(rawText, fallbackUnixSec = null) {
+      if (fallbackUnixSec && Number(fallbackUnixSec) > 1000000000) {
+        const ms = Number(fallbackUnixSec) * 1000;
+        try {
+          const label = new Date(ms).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false });
+          return { timeLabel: label, timestamp: ms };
+        } catch (e) {}
+      }
+      if (rawText) {
+        const en = toEnglishDigits(rawText).toUpperCase();
+        const m = en.match(/(\d{1,2})\s*:\s*(\d{2})\s*(AM|PM)?/);
+        if (m) {
+          let hh = parseInt(m[1], 10);
+          const mm = parseInt(m[2], 10);
+          const ap = m[3];
+          if (ap === 'PM' && hh < 12) hh += 12;
+          if (ap === 'AM' && hh === 12) hh = 0;
+          if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+            const now = new Date();
+            now.setHours(hh, mm, 0, 0);
+            const label = toPersianDigits(`${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`);
+            return { timeLabel: label, timestamp: now.getTime() };
+          }
+        }
+      }
+      const now = new Date();
+      const label = toPersianDigits(`${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`);
+      return { timeLabel: label, timestamp: now.getTime() };
+    }
+
     function isNoiseLine(line) {
       const t = line.trim();
       if (!t) return true;
-      // Decorative separator lines like ooooooooooooo, -------, =====, *****
       if (/^[oO0°•·.\-_=~*➖─═\s]{4,}$/.test(t)) return true;
-      // Bare view count numbers (e.g. 45, 36, 7)
       if (/^\d{1,5}(\.\d)?[kKmM]?$/.test(toEnglishDigits(t))) return true;
-      // Standalone Telegram author/time lines: "Miss. zahr..., 11:39 AM or 12:35 PM
       if (/^"?[a-zA-Z\s.@_-]+,?\s*\d{1,2}:\d{2}\s*(AM|PM)?$/i.test(t)) return true;
       if (/^\d{1,2}:\d{2}\s*(AM|PM)?$/i.test(t)) return true;
-      // Bare channel header lines
       if (/^فروش خودرو\s*["«(].*["»)]$/.test(t)) return true;
       if (/^Forwarded from/i.test(t) || /^Pinned message/i.test(t)) return true;
       return false;
     }
 
     function extractSmartTitleAndDetails(mainLine, extraLines) {
-      // Clean leading checkmarks & trailing phones
       let cleanMain = mainLine
         .replace(/^[✓✔✅🔹🔸•\-🚘🚗✨]+\s*/, '')
         .replace(/📞?\s*09\d{9}.*/, '')
         .replace(/📞?\s*[۰-۹]{11}.*/, '')
         .trim();
 
-      // Split on common spec keywords so title stays crisp (e.g. "اطلس g سفید مشکی") and specs go to details!
-      const splitTriggers = /\s+(?=(?:بدون\s*سانروف|با\s*سانروف|با\s*رینگ|رینگ|مانیتور|40[0-9]|140[0-9]|۴۰[۰-۹]|۱۴۰[۰-۹]|برج\s*\d|برج\s*[۰-۹]|پلاک|روز\s*تهران|سند\s*آماده|قابل\s*تحویل|تحویل|کاردکس|کارکرد|بی\s*رنگ|بدون\s*رنگ|قیمت|نقد|اقساط|\|))/;
+      const splitTriggers = /\s+(?=(?:بدون\s*سانروف|با\s*سانروف|با\s*رینگ|رینگ|مانیتور|40[0-9]|140[0-9]|۴۰[۰-۹]|۱۴۰[۰-۹]|برج\s*\d|برج\s*[۰-۹]|پلاک|روز\s*تهران|روز|فردایی|سند\s*آماده|قابل\s*تحویل|تحویل|کاردکس|کارکرد|بی\s*رنگ|بدون\s*رنگ|قیمت|نقد|اقساط|\|))/;
       const parts = cleanMain.split(splitTriggers).map(p => p.trim()).filter(Boolean);
 
       let title = cleanMain;
       let firstLineSpecs = '';
-
       if (parts.length >= 2 && parts[0].length >= 4 && parts[0].length <= 42) {
         title = parts[0];
         firstLineSpecs = parts.slice(1).join(' • ');
@@ -902,7 +919,6 @@
         }
       }
 
-      // Clean pipe characters inside details
       const allDetails = [firstLineSpecs, ...extraLines]
         .join(' • ')
         .replace(/\s*\|\s*/g, ' • ')
@@ -913,26 +929,71 @@
       return { title: title || 'خودرو جدید', details: allDetails };
     }
 
-    function parseSingleCarBlock(raw, customId = null, telegramPostUrl = '', timeLabel = 'امروز') {
-      if (!raw) return null;
+    // Parse ONE message/block which may contain:
+    //  - A single car
+    //  - MULTIPLE cars in one line/message separated by ✓ (e.g. "✓ رسپکت سفید 405 برج 9 فردایی  ✓ رسپکت مشکی 405 برج 9 فردایی")
+    //  - A pure SOLD reply ("❌ تمام برکت قزوین ❌")
+    function parseMessageToCarsAndSignals(raw, opts = {}) {
+      const {
+        tgMsgId = null,
+        telegramPostUrl = '',
+        unixDate = null,
+        isStrikethrough = false,
+        replyToMsgId = null,
+        replyToText = ''
+      } = opts;
+
+      if (!raw || !raw.trim()) return { cars: [], soldSignals: [] };
+
+      const clock = parseClockInfo(raw, unixDate);
       const rawLines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => !isNoiseLine(l));
-      if (!rawLines.length) return null;
+      if (!rawLines.length) return { cars: [], soldSignals: [] };
 
       const cleaned = rawLines.join('\n').trim();
-      if (cleaned.length < 4) return null;
-      if (/کلیه خودرو\s*های این مجموعه به شرط کارشناسی/.test(cleaned)) return null;
-      if (/مدیریت و امور مالی\s*:/.test(cleaned) && /اسناد و مدارک\s*:/.test(cleaned)) return null;
+      if (/کلیه خودرو\s*های این مجموعه به شرط کارشناسی/.test(cleaned)) return { cars: [], soldSignals: [] };
+      if (/مدیریت و امور مالی\s*:/.test(cleaned) && /اسناد و مدارک\s*:/.test(cleaned)) return { cars: [], soldSignals: [] };
+
+      // CASE 1: Explicit Telegram Reply marking target car as SOLD ("تمام برکت" / "تمام" / "فروخته شد")
+      if ((replyToMsgId || replyToText) && isSoldPhrase(cleaned)) {
+        return {
+          cars: [],
+          soldSignals: [{
+            targetMsgId: replyToMsgId ? Number(replyToMsgId) : null,
+            targetText: (replyToText || '').trim(),
+            soldNote: cleanSoldNote(cleaned),
+            timeLabel: clock.timeLabel,
+            timestamp: clock.timestamp
+          }]
+        };
+      }
+
+      // CASE 2: Pasted Reply Block (line 1 = quoted car, line 2 = "❌ تمام برکت قزوین ❌" or "❌ یک دستگاه تمام برکت پل آهنگ ❌")
+      const soldLineIdx = rawLines.findIndex(l => isSoldPhrase(l) && !/09\d{9}/.test(toEnglishDigits(l)));
+      if (soldLineIdx > 0) {
+        const quoteLines = rawLines.slice(0, soldLineIdx).join(' ').replace(/\.{2,}$|…$/g, '').trim();
+        const soldTextLine = rawLines.slice(soldLineIdx).join(' ').trim();
+        if (quoteLines.length >= 5) {
+          return {
+            cars: [],
+            soldSignals: [{
+              targetMsgId: null,
+              targetText: quoteLines,
+              soldNote: cleanSoldNote(soldTextLine),
+              timeLabel: clock.timeLabel,
+              timestamp: clock.timestamp
+            }]
+          };
+        }
+      }
+
+      // If the entire short block is JUST "تمام برکت قزوین" with no car info, skip creating a fake car
+      const hasCarDigitsOrSpecs = /(?:40[0-9]|140[0-9]|برج|سفید|مشکی|رینگ|دنا|اطلس|کوییک|سورن|رسپکت|پژو|207|206|پارس|تارا|شاهین|ساینا|رانا|هایما|فیدلیتی|تیگو|جک|کی\s*ام\s*سی|چانگان)/.test(normalizeFa(cleaned));
+      if (isSoldPhrase(cleaned) && !hasCarDigitsOrSpecs) {
+        return { cars: [], soldSignals: [] };
+      }
 
       const shouldDelete = /(^|\s)#?(حذف|پاک\s*شد)(\s|$)/.test(cleaned);
       const normalizedDigits = toEnglishDigits(cleaned);
-
-      // Extract time if present in raw header
-      let detectedTime = timeLabel;
-      const timeHit = raw.match(/(\d{1,2}:\d{2})\s*(AM|PM)?/i);
-      if (timeHit && timeLabel === 'امروز') {
-        detectedTime = timeHit[1];
-      }
-
       const phoneMatch = normalizedDigits.match(/09\d{9}/);
       const phone = phoneMatch ? phoneMatch[0] : (state.settings.secondaryPhone || '09961061800');
 
@@ -942,106 +1003,158 @@
       else if (phone === state.settings.mainPhone || phone === state.settings.managerPhone2) agentName = state.settings.managerName || 'خانم حبیبی';
       else if (phone === state.settings.docsPhone) agentName = state.settings.docsName || 'خانم رزاقی';
 
-      const sold = /فروخته\s*شد/.test(cleaned);
+      const sold = isStrikethrough || isSoldPhrase(cleaned);
+      const soldNote = sold ? (isSoldPhrase(cleaned) ? cleanSoldNote(rawLines.find(isSoldPhrase) || 'تمام برکت') : 'تمام برکت (خط‌خورده)') : '';
 
+      // Filter out phone/agent signature lines
       const contentLines = rawLines.filter(line => {
         const enLine = toEnglishDigits(line);
-        if (phone && enLine.includes(phone) && line.length < 42) return false;
-        if (/^فروخته\s*شد$/.test(line)) return false;
+        if (phone && enLine.includes(phone) && line.length < 44) return false;
+        if (isSoldPhrase(line) && line.length < 36 && contentLinesCountCheck(rawLines) > 1) return false;
         return true;
       });
+      if (!contentLines.length && !shouldDelete) return { cars: [], soldSignals: [] };
 
-      if (!contentLines.length && !shouldDelete) return null;
-      const { title, details } = extractSmartTitleAndDetails(contentLines[0] || rawLines[0], contentLines.slice(1));
+      // MULTI-CAR SPLIT: Check if content contains multiple ✓ / ✔ / ✅ entries (even on the SAME line!)
+      const joinedContent = contentLines.join('\n');
+      const checkmarkSegments = joinedContent
+        .split(/(?=[✓✔✅])/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 6);
 
-      return {
-        id: customId || (Date.now() + Math.floor(Math.random() * 100000)),
-        tgMsgId: customId ? Number(customId) : null,
-        title,
-        details,
-        rawText: cleaned,
-        agentName,
-        phone,
-        sold,
-        shouldDelete,
-        telegramPostUrl,
-        timeLabel: detectedTime
-      };
+      const segmentsToBuild = checkmarkSegments.length >= 2 ? checkmarkSegments : [joinedContent];
+
+      const cars = [];
+      segmentsToBuild.forEach((seg, subIdx) => {
+        const segLines = seg.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (!segLines.length) return;
+        const { title, details } = extractSmartTitleAndDetails(segLines[0], segLines.slice(1));
+
+        // Stable unique ID for single vs multi-car message
+        let id = Date.now() + Math.floor(Math.random() * 100000) + subIdx;
+        let msgKey = tgMsgId ? Number(tgMsgId) : null;
+        if (msgKey && segmentsToBuild.length > 1) {
+          id = msgKey * 100 + (subIdx + 1);
+          msgKey = id;
+        } else if (msgKey) {
+          id = msgKey;
+        }
+
+        cars.push({
+          id,
+          tgMsgId: msgKey,
+          parentTgMsgId: tgMsgId ? Number(tgMsgId) : null,
+          title,
+          details,
+          rawText: seg + (phone ? `\n${agentName} ${phone}` : ''),
+          agentName,
+          phone,
+          sold,
+          soldNote,
+          shouldDelete,
+          telegramPostUrl,
+          timeLabel: clock.timeLabel,
+          timestamp: clock.timestamp - subIdx
+        });
+      });
+
+      return { cars, soldSignals: [] };
     }
 
-    function smartSplitTelegramDump(text) {
-      if (!text || !text.trim()) return [];
+    function contentLinesCountCheck(lines) {
+      return lines.filter(l => l.trim().length > 3).length;
+    }
+
+    // Smart Pasted Telegram Dump Splitter (handles multi-car lines + reply blocks + timestamps!)
+    function parsePastedDump(text) {
+      if (!text || !text.trim()) return { cars: [], soldSignals: [] };
       const lines = text.split(/\r?\n/);
-      const blocks = [];
+      const rawBlocks = [];
       let current = [];
 
       const flush = () => {
         if (current.length) {
           const joined = current.join('\n').trim();
-          if (joined) blocks.push(joined);
+          if (joined) rawBlocks.push(joined);
           current = [];
         }
       };
 
       for (let i = 0; i < lines.length; i++) {
-        const rawLine = lines[i];
-        const t = rawLine.trim();
+        const t = lines[i].trim();
 
-        // 1. Explicit separator lines (ooooooooo, -----, =====)
+        // Separator line (oooooooo, ----)
         if (/^[oO0°•·.\-_=~*➖─═\s]{4,}$/.test(t)) {
           flush();
           continue;
         }
 
-        // 2. Telegram Desktop copy header: فروش خودرو"(خانم حبیبی)", [12/15/2026 11:48 AM]
-        if (/\[.*?\d{1,2}:\d{2}.*\]/.test(t) || /^فروش خودرو\s*["«(]/.test(t)) {
+        // Telegram Desktop export header
+        if (/\[.*?\d{1,2}:\d{2}.*\]/.test(t)) {
           flush();
+          // Keep timestamp hint inside next block
+          const tm = t.match(/(\d{1,2}:\d{2}\s*(?:AM|PM)?)/i);
+          if (tm) current.push(tm[1]);
           continue;
         }
 
-        // 3. Blank line when current block already has a phone number or >= 2 content lines
+        // Channel title repeat starts a new message (unless right inside a reply quote)
+        if (/^فروش خودرو\s*["«(]/.test(t)) {
+          if (current.length > 0 && !/^فروش خودرو/.test(current[current.length - 1])) {
+            // Check if previous line already had full car/phone or sold text
+            const prevJoined = current.join(' ');
+            if (/09\d{9}/.test(toEnglishDigits(prevJoined)) || isSoldPhrase(prevJoined)) {
+              flush();
+            }
+          }
+          continue;
+        }
+
         if (!t) {
-          const currentJoined = toEnglishDigits(current.join(' '));
-          if (/09\d{9}/.test(currentJoined) || current.length >= 2) {
-            flush();
-          }
+          const curStr = current.join(' ');
+          if (/09\d{9}/.test(toEnglishDigits(curStr)) || isSoldPhrase(curStr)) flush();
           continue;
         }
 
-        // 4. New checkmark car entry while current already has content
-        if (/^[✓✔✅🚘🚗]/.test(t) && current.length > 0) {
-          flush();
-        }
+        current.push(t);
 
-        if (!isNoiseLine(t)) {
-          current.push(t);
-          // 5. Line ends with a phone number (usually end of a post in this channel!)
-          if (/09\d{9}/.test(toEnglishDigits(t)) && current.length >= 2) {
-            flush();
+        // If this line ends with a sold phrase like "❌ تمام برکت قزوین ❌" or a phone number, flush right after!
+        if (isSoldPhrase(t) && current.length >= 2) {
+          flush();
+        } else if (/09\d{9}/.test(toEnglishDigits(t)) && current.length >= 2) {
+          // Look ahead 1 line for a clock time like "2:48 PM"
+          if (i + 1 < lines.length && /\d{1,2}:\d{2}\s*(AM|PM)?/i.test(lines[i + 1])) {
+            current.push(lines[i + 1].trim());
+            i++;
           }
+          flush();
         }
       }
       flush();
 
-      // Deduplicate identical blocks inside the same paste
-      const seen = new Set();
-      const parsed = [];
-      blocks.forEach((b, idx) => {
-        const item = parseSingleCarBlock(b, null, '', 'امروز');
-        if (!item) return;
-        const key = normalizeFa(item.rawText);
-        if (!seen.has(key)) {
-          seen.add(key);
-          item.id = Date.now() + idx;
-          parsed.push(item);
-        }
+      const allCars = [];
+      const allSoldSignals = [];
+      const seenCars = new Set();
+
+      rawBlocks.forEach((blk, idx) => {
+        const res = parseMessageToCarsAndSignals(blk, {});
+        res.soldSignals.forEach(s => allSoldSignals.push(s));
+        res.cars.forEach(c => {
+          const key = normalizeFa(c.title + ' ' + c.details);
+          if (!seenCars.has(key)) {
+            seenCars.add(key);
+            c.id = Date.now() + idx * 10 + allCars.length;
+            allCars.push(c);
+          }
+        });
       });
-      return parsed;
+
+      return { cars: allCars, soldSignals: allSoldSignals };
     }
 
-    // ==================== 4-TIER DIFF PLANNER (NON-DESTRUCTIVE PREVIEW!) ====================
+    // ==================== 4-TIER SIMILARITY + SOLD-SIGNAL DIFF ENGINE ====================
     function tokenizePersian(str) {
-      const stop = new Set(['با', 'بدون', 'و', 'در', 'به', 'از', 'مدل', 'برج', 'پلاک', 'تهران', 'قابل', 'تحویل', 'سند', 'آماده', 'روز', 'صفر', 'فوری', 'خانم', 'آقای']);
+      const stop = new Set(['با', 'بدون', 'و', 'در', 'به', 'از', 'مدل', 'برج', 'پلاک', 'تهران', 'قابل', 'تحویل', 'سند', 'آماده', 'روز', 'صفر', 'فوری', 'خانم', 'آقای', 'فروش', 'خودرو', 'حبیبی']);
       return normalizeFa(str)
         .replace(/[^\u0600-\u06FFa-z0-9\s]/g, ' ')
         .split(/\s+/)
@@ -1055,66 +1168,91 @@
       const bSet = new Set(bTokens);
       let overlap = 0;
       for (const t of aTokens) if (bSet.has(t)) overlap++;
-      return overlap / Math.max(aTokens.length, bTokens.length);
+      // Use min denominator when one side is a truncated Telegram reply quote (like "سورن پارس رینگ شرکتی سفید 405/8 قا...")
+      const denom = Math.min(aTokens.length, bTokens.length);
+      return overlap / Math.max(1, denom);
     }
 
-    function buildDiffPlan(incomingItems, mode = 'reconcile') {
+    function findMatchingCarIndex(pool, queryMsgId, queryText, queryTitle = '', queryPhone = '', excludeSet = new Set()) {
+      // Tier 1: Exact Telegram Message ID or parentTgMsgId
+      if (queryMsgId) {
+        const idx = pool.findIndex((p, i) => !excludeSet.has(i) && (p.tgMsgId === queryMsgId || p.parentTgMsgId === queryMsgId || p.id === queryMsgId));
+        if (idx !== -1) return idx;
+      }
+      // Tier 2: Exact normalized text
+      if (queryText) {
+        const normQ = normalizeFa(queryText).replace(/\.{2,}$|…$/g, '').trim();
+        const idx = pool.findIndex((p, i) => !excludeSet.has(i) && (normalizeFa(p.rawText) === normQ || (normQ.length >= 10 && normalizeFa(p.rawText).includes(normQ))));
+        if (idx !== -1) return idx;
+      }
+      // Tier 3: Title + Phone
+      if (queryTitle) {
+        const normT = normalizeFa(queryTitle);
+        const idx = pool.findIndex((p, i) => !excludeSet.has(i) && normalizeFa(p.title) === normT && (!queryPhone || p.phone === queryPhone));
+        if (idx !== -1) return idx;
+      }
+      // Tier 4: Smart Token Overlap (ideal for truncated reply quotes like "سورن پارس سفید ۴۰۵ روز | تحویل عصر...")
+      const basis = queryText || queryTitle;
+      if (basis) {
+        let bestIdx = -1, bestScore = 0;
+        pool.forEach((p, i) => {
+          if (excludeSet.has(i)) return;
+          const score = computeSimilarity(basis, p.title + ' ' + p.details + ' ' + p.rawText);
+          if (score >= 0.65 && score > bestScore) {
+            bestScore = score;
+            bestIdx = i;
+          }
+        });
+        return bestIdx;
+      }
+      return -1;
+    }
+
+    function buildDiffPlan(incomingCars, soldSignals = [], mode = 'reconcile') {
+      // First apply any sold signals that match incomingCars in the SAME batch
+      const remainingSignals = [];
+      for (const sig of soldSignals) {
+        const inIdx = findMatchingCarIndex(incomingCars, sig.targetMsgId, sig.targetText);
+        if (inIdx !== -1) {
+          incomingCars[inIdx].sold = true;
+          incomingCars[inIdx].soldNote = sig.soldNote;
+        } else {
+          remainingSignals.push(sig);
+        }
+      }
+
       const oldPosts = [...state.posts];
       const matchedOldIndices = new Set();
 
       const added = [];
+      const soldMarked = [];
       const edited = [];
       const unchanged = [];
       const deleted = [];
 
-      const incomingTgIds = incomingItems.filter(i => i.tgMsgId).map(i => i.tgMsgId);
+      const incomingTgIds = incomingCars.filter(i => i.tgMsgId).map(i => i.tgMsgId);
       const minIncomingTgId = incomingTgIds.length ? Math.min(...incomingTgIds) : 0;
 
-      for (const item of incomingItems) {
+      // 1. Match incoming cars against existing site posts
+      for (const item of incomingCars) {
         if (item.shouldDelete) {
-          if (item.tgMsgId) {
-            const idx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && (p.tgMsgId === item.tgMsgId || p.id === item.tgMsgId));
-            if (idx !== -1) { matchedOldIndices.add(idx); deleted.push({ oldCar: oldPosts[idx], checked: true }); }
-          }
+          const idx = findMatchingCarIndex(oldPosts, item.tgMsgId, item.rawText, item.title, item.phone, matchedOldIndices);
+          if (idx !== -1) { matchedOldIndices.add(idx); deleted.push({ oldCar: oldPosts[idx], checked: true }); }
           continue;
         }
 
-        let matchIdx = -1;
-        if (item.tgMsgId) {
-          matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && (p.tgMsgId === item.tgMsgId || p.id === item.tgMsgId));
-        }
-        if (matchIdx === -1) {
-          const normNew = normalizeFa(item.rawText);
-          matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && normalizeFa(p.rawText) === normNew);
-        }
-        if (matchIdx === -1) {
-          const normTitle = normalizeFa(item.title);
-          matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && normalizeFa(p.title) === normTitle && p.phone === item.phone);
-        }
-        if (matchIdx === -1) {
-          let bestScore = 0;
-          oldPosts.forEach((p, i) => {
-            if (matchedOldIndices.has(i)) return;
-            const score = computeSimilarity(p.title + ' ' + p.details, item.title + ' ' + item.details);
-            const bonus = (p.phone === item.phone) ? 0.14 : 0;
-            if (score + bonus >= 0.58 && score + bonus > bestScore) {
-              bestScore = score + bonus;
-              matchIdx = i;
-            }
-          });
-        }
-
+        const matchIdx = findMatchingCarIndex(oldPosts, item.tgMsgId, item.rawText, item.title, item.phone, matchedOldIndices);
         const cleanItem = { ...item };
         delete cleanItem.shouldDelete;
 
         if (matchIdx !== -1) {
           matchedOldIndices.add(matchIdx);
           const existing = oldPosts[matchIdx];
-          const changed =
+          const becameSold = !existing.sold && cleanItem.sold;
+          const textChanged =
             normalizeFa(existing.title) !== normalizeFa(cleanItem.title) ||
             normalizeFa(existing.details) !== normalizeFa(cleanItem.details) ||
-            existing.phone !== cleanItem.phone ||
-            existing.sold !== cleanItem.sold;
+            existing.phone !== cleanItem.phone;
 
           const mergedCar = {
             ...existing,
@@ -1123,33 +1261,62 @@
             rawText: cleanItem.rawText,
             agentName: cleanItem.agentName,
             phone: cleanItem.phone,
-            sold: cleanItem.sold,
+            sold: existing.sold || cleanItem.sold,
+            soldNote: cleanItem.soldNote || existing.soldNote || '',
             customImage: existing.customImage || '',
             tgMsgId: cleanItem.tgMsgId || existing.tgMsgId || null,
+            parentTgMsgId: cleanItem.parentTgMsgId || existing.parentTgMsgId || null,
             telegramPostUrl: cleanItem.telegramPostUrl || existing.telegramPostUrl || '',
-            timeLabel: cleanItem.timeLabel || existing.timeLabel
+            timeLabel: cleanItem.timeLabel || existing.timeLabel,
+            timestamp: Math.max(Number(existing.timestamp || 0), Number(cleanItem.timestamp || 0))
           };
 
-          if (changed) edited.push({ oldCar: existing, newCar: mergedCar, checked: true });
-          else unchanged.push({ car: mergedCar });
+          if (becameSold) {
+            soldMarked.push({ oldCar: existing, newCar: mergedCar, reason: mergedCar.soldNote || 'تمام برکت / خط‌خورده', checked: true });
+          } else if (textChanged) {
+            edited.push({ oldCar: existing, newCar: mergedCar, checked: true });
+          } else {
+            unchanged.push({ car: mergedCar });
+          }
         } else {
           cleanItem.customImage = '';
           added.push({ newCar: cleanItem, checked: true });
         }
       }
 
-      // Unmatched old cars currently on site
+      // 2. Apply remaining SOLD reply signals ("❌ تمام برکت قزوین ❌") against existing site posts!
+      for (const sig of remainingSignals) {
+        const idx = findMatchingCarIndex(oldPosts, sig.targetMsgId, sig.targetText, '', '', matchedOldIndices);
+        if (idx !== -1) {
+          matchedOldIndices.add(idx);
+          const existing = oldPosts[idx];
+          const updatedCar = { ...existing, sold: true, soldNote: sig.soldNote };
+          if (!existing.sold || existing.soldNote !== sig.soldNote) {
+            soldMarked.push({
+              oldCar: existing,
+              newCar: updatedCar,
+              reason: `ریپلای تلگرام: «${sig.soldNote}» روی «${(sig.targetText || existing.title).slice(0, 40)}»`,
+              checked: true
+            });
+          } else {
+            unchanged.push({ car: updatedCar });
+          }
+        }
+      }
+
+      // 3. Handle unmatched old posts
       oldPosts.forEach((oldCar, idx) => {
         if (matchedOldIndices.has(idx)) return;
         const isOutsideTgWindow = minIncomingTgId > 0 && oldCar.tgMsgId && oldCar.tgMsgId < minIncomingTgId;
-        if (mode === 'reconcile' && !isOutsideTgWindow) {
+        // Only delete in reconcile mode when we actually received a car inventory list (not just sold replies!)
+        if (mode === 'reconcile' && incomingCars.length > 0 && !isOutsideTgWindow) {
           deleted.push({ oldCar, checked: true });
         } else {
           unchanged.push({ car: oldCar });
         }
       });
 
-      return { added, edited, deleted, unchanged, mode };
+      return { added, soldMarked, edited, deleted, unchanged, mode };
     }
 
     function getSelectedSyncMode() {
@@ -1159,7 +1326,7 @@
 
     function scheduleLiveDiff() {
       if (liveDiffTimer) clearTimeout(liveDiffTimer);
-      liveDiffTimer = setTimeout(() => recomputeLiveDiff(false), 300);
+      liveDiffTimer = setTimeout(() => recomputeLiveDiff(false), 320);
     }
 
     function recomputeLiveDiff(showEmptyAlert = false) {
@@ -1170,18 +1337,18 @@
         return;
       }
       pendingMaxTgUpdateId = 0;
-      pendingIncoming = smartSplitTelegramDump(text);
-      if (!pendingIncoming.length) {
-        if (showEmptyAlert) showToast('هیچ خودروی معتبری در متن پیست‌شده تشخیص داده نشد.', true);
+      const { cars, soldSignals } = parsePastedDump(text);
+      if (!cars.length && !soldSignals.length) {
+        if (showEmptyAlert) showToast('هیچ خودرو یا پیام «تمام برکت» معتبری در متن تشخیص داده نشد.', true);
         hideDiffStudio();
         return;
       }
-      openDiffPreview(pendingIncoming, getSelectedSyncMode(), '📊 نتیجه تشخیص خودکار متن پیست‌شده و مقایسه با سایت');
+      const mode = cars.length === 0 ? 'merge' : getSelectedSyncMode();
+      openDiffPreview(cars, soldSignals, mode, '📊 نتیجه تشخیص پیشرفته متن پیست‌شده و مقایسه با سایت');
     }
 
-    function openDiffPreview(incomingItems, mode, headingTitle) {
-      pendingIncoming = incomingItems;
-      pendingDiffPlan = buildDiffPlan(incomingItems, mode);
+    function openDiffPreview(incomingCars, soldSignals, mode, headingTitle) {
+      pendingDiffPlan = buildDiffPlan(incomingCars, soldSignals, mode);
       document.getElementById('diff-studio-title').textContent = headingTitle;
       renderDiffStudio();
       document.getElementById('diff-studio').classList.add('visible');
@@ -1194,14 +1361,30 @@
 
     function renderDiffStudio() {
       if (!pendingDiffPlan) return;
-      const { added, edited, deleted, unchanged } = pendingDiffPlan;
+      const { added, soldMarked, edited, deleted, unchanged } = pendingDiffPlan;
 
       document.getElementById('cnt-add').textContent = added.length;
+      document.getElementById('cnt-sold').textContent = soldMarked.length;
       document.getElementById('cnt-edit').textContent = edited.length;
       document.getElementById('cnt-del').textContent = deleted.length;
       document.getElementById('cnt-same').textContent = unchanged.length;
 
       let html = '';
+
+      if (soldMarked.length) {
+        html += `<div class="diff-group-title" style="color:#fb923c;">🟠 تشخیص «تمام برکت / فروخته شد» از تلگرام (${soldMarked.length} مورد)</div>`;
+        html += soldMarked.map((entry, idx) => `
+          <div class="diff-row is-sold">
+            <div style="display:flex;gap:10px;align-items:flex-start;flex:1;">
+              <input type="checkbox" class="car-checkbox" ${entry.checked ? 'checked' : ''} onchange="pendingDiffPlan.soldMarked[${idx}].checked = this.checked" />
+              <div>
+                <strong>${entry.newCar.title}</strong> <span style="color:#fb7185;font-size:12px;">← علامت «فروخته شد» می‌خورد</span>
+                <div class="diff-sold-reason">🎯 ${entry.reason}</div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
 
       if (added.length) {
         html += `<div class="diff-group-title" style="color:#34d399;">🟢 خودروهای جدید (${added.length} مورد - به سایت اضافه می‌شوند)</div>`;
@@ -1213,9 +1396,9 @@
                 <input type="checkbox" class="car-checkbox" ${entry.checked ? 'checked' : ''} onchange="pendingDiffPlan.added[${idx}].checked = this.checked" />
                 ${vis.src ? `<img src="${vis.src}" class="item-thumb" style="width:68px;height:48px;" />` : `<div class="item-thumb" style="width:68px;height:48px;display:flex;align-items:center;justify-content:center;">🚘</div>`}
                 <div>
-                  <strong>${entry.newCar.title}</strong>
+                  <strong>${entry.newCar.title}</strong> ${entry.newCar.sold ? `<span style="color:#fb923c;font-size:11.5px;">(تمام برکت)</span>` : ''}
                   <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">${entry.newCar.details || ''}</div>
-                  <div style="font-size:11.5px;color:#10b981;margin-top:2px;">${entry.newCar.agentName} • ${entry.newCar.phone}</div>
+                  <div style="font-size:11.5px;color:#10b981;margin-top:2px;">🕒 ${entry.newCar.timeLabel} • ${entry.newCar.agentName} • ${entry.newCar.phone}</div>
                   <span class="img-source-badge ${vis.type === 'keyword' ? 'badge-keyword' : 'badge-none'}">${vis.label}</span>
                 </div>
               </div>
@@ -1225,28 +1408,24 @@
       }
 
       if (edited.length) {
-        html += `<div class="diff-group-title" style="color:#fbbf24;">🟡 خودروهای ویرایش‌شده (${edited.length} مورد - آپدیت متن با حفظ کامل عکس)</div>`;
-        html += edited.map((entry, idx) => {
-          const vis = resolveAdminCarVisual(entry.newCar);
-          return `
-            <div class="diff-row is-edit">
-              <div style="display:flex;gap:10px;align-items:flex-start;flex:1;">
-                <input type="checkbox" class="car-checkbox" ${entry.checked ? 'checked' : ''} onchange="pendingDiffPlan.edited[${idx}].checked = this.checked" />
-                ${vis.src ? `<img src="${vis.src}" class="item-thumb" style="width:68px;height:48px;" />` : `<div class="item-thumb" style="width:68px;height:48px;display:flex;align-items:center;justify-content:center;">🚘</div>`}
-                <div>
-                  <strong>${entry.newCar.title}</strong>
-                  <div class="diff-old-text">قبلی: ${entry.oldCar.title} — ${entry.oldCar.details || ''}</div>
-                  <div class="diff-new-text">جدید: ${entry.newCar.title} — ${entry.newCar.details || ''}</div>
-                  <span class="img-source-badge badge-exception">📷 عکس قبلی این خودرو حفظ می‌شود</span>
-                </div>
+        html += `<div class="diff-group-title" style="color:#fbbf24;">🟡 خودروهای ویرایش‌شده (${edited.length} مورد - با حفظ کامل عکس)</div>`;
+        html += edited.map((entry, idx) => `
+          <div class="diff-row is-edit">
+            <div style="display:flex;gap:10px;align-items:flex-start;flex:1;">
+              <input type="checkbox" class="car-checkbox" ${entry.checked ? 'checked' : ''} onchange="pendingDiffPlan.edited[${idx}].checked = this.checked" />
+              <div>
+                <strong>${entry.newCar.title}</strong>
+                <div class="diff-old-text">قبلی: ${entry.oldCar.title} — ${entry.oldCar.details || ''}</div>
+                <div class="diff-new-text">جدید: ${entry.newCar.title} — ${entry.newCar.details || ''}</div>
+                <span class="img-source-badge badge-exception">📷 عکس قبلی حفظ می‌شود</span>
               </div>
             </div>
-          `;
-        }).join('');
+          </div>
+        `).join('');
       }
 
       if (deleted.length) {
-        html += `<div class="diff-group-title" style="color:#fb7185;">🔴 خودروهایی که در لیست جدید نیستند (${deleted.length} مورد - تیک‌دارها از سایت حذف می‌شوند)</div>`;
+        html += `<div class="diff-group-title" style="color:#fb7185;">🔴 خودروهایی که در لیست جدید نیستند (${deleted.length} مورد - تیک‌دارها حذف می‌شوند)</div>`;
         html += deleted.map((entry, idx) => `
           <div class="diff-row is-del">
             <div style="display:flex;gap:10px;align-items:center;flex:1;">
@@ -1262,16 +1441,13 @@
       }
 
       if (unchanged.length) {
-        html += `<div class="diff-group-title" style="color:#94a3b8;">⚪ بدون تغییر (${unchanged.length} مورد - در سایت ثابت می‌مانند)</div>`;
-        html += unchanged.slice(0, 8).map(entry => `
+        html += `<div class="diff-group-title" style="color:#94a3b8;">⚪ بدون تغییر (${unchanged.length} مورد)</div>`;
+        html += unchanged.slice(0, 6).map(entry => `
           <div class="diff-row is-same">
             <div><strong>${entry.car.title}</strong> <span style="font-size:12px;color:#94a3b8;">— ${entry.car.details || ''}</span></div>
             <span style="font-size:11.5px;">ثابت</span>
           </div>
         `).join('');
-        if (unchanged.length > 8) {
-          html += `<p style="font-size:12px;color:#94a3b8;text-align:center;">+ ${unchanged.length - 8} خودروی بدون تغییر دیگر</p>`;
-        }
       }
 
       document.getElementById('diff-lists-container').innerHTML = html || '<p style="color:#94a3b8;">تغییری برای اعمال وجود ندارد.</p>';
@@ -1279,37 +1455,26 @@
 
     async function commitPendingDiff() {
       if (!pendingDiffPlan) return;
-      const { added, edited, deleted, unchanged } = pendingDiffPlan;
+      const { added, soldMarked, edited, deleted, unchanged } = pendingDiffPlan;
 
       const finalPosts = [];
-      let aCnt = 0, eCnt = 0, dCnt = 0;
+      let aCnt = 0, sCnt = 0, eCnt = 0, dCnt = 0;
 
-      // 1. Add checked new cars at top
-      added.forEach(entry => {
-        if (entry.checked) { finalPosts.push(entry.newCar); aCnt++; }
-      });
-
-      // 2. Apply checked edits (or keep old if unchecked)
-      edited.forEach(entry => {
-        if (entry.checked) { finalPosts.push(entry.newCar); eCnt++; }
-        else { finalPosts.push(entry.oldCar); }
-      });
-
-      // 3. Keep unchanged
+      added.forEach(entry => { if (entry.checked) { finalPosts.push(entry.newCar); aCnt++; } });
+      soldMarked.forEach(entry => { if (entry.checked) { finalPosts.push(entry.newCar); sCnt++; } else finalPosts.push(entry.oldCar); });
+      edited.forEach(entry => { if (entry.checked) { finalPosts.push(entry.newCar); eCnt++; } else finalPosts.push(entry.oldCar); });
       unchanged.forEach(entry => finalPosts.push(entry.car));
+      deleted.forEach(entry => { if (entry.checked) dCnt++; else finalPosts.push(entry.oldCar); });
 
-      // 4. Keep unchecked deletions (count checked deletions)
-      deleted.forEach(entry => {
-        if (entry.checked) dCnt++;
-        else finalPosts.push(entry.oldCar);
-      });
+      // Sort strictly newest-first by timestamp
+      finalPosts.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
 
       const btn = document.getElementById('apply-diff-btn');
       btn.disabled = true; btn.textContent = '⏳ در حال انتشار آنی...';
 
       try {
         state.posts = finalPosts.slice(0, 80);
-        await saveRepoData(`Smart Sync: +${aCnt}, ~${eCnt}, -${dCnt}`);
+        await saveRepoData(`Smart Sync: +${aCnt}, sold:${sCnt}, ~${eCnt}, -${dCnt}`);
         if (pendingMaxTgUpdateId > 0) {
           fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?offset=${pendingMaxTgUpdateId + 1}`, {}, 5000).catch(() => {});
           pendingMaxTgUpdateId = 0;
@@ -1317,15 +1482,12 @@
         document.getElementById('bulk-paste-box').value = '';
         hideDiffStudio();
         renderAll();
-        showToast(`⚡ عالی! تطبیق دقیق انجام و منتشر شد: (+${aCnt} جدید | ${eCnt} ویرایش با حفظ عکس | ${dCnt} حذف‌شده)`);
-      } catch (e) {
-        showToast(e.message, true);
-      } finally {
-        btn.disabled = false; btn.textContent = '⚡ تایید و اعمال دقیق این تغییرات روی سایت';
-      }
+        showToast(`⚡ عالی! منتشر شد: (+${aCnt} جدید | ${sCnt} تمام برکت | ${eCnt} ویرایش | ${dCnt} حذف)`);
+      } catch (e) { showToast(e.message, true); }
+      finally { btn.disabled = false; btn.textContent = '⚡ تایید و اعمال دقیق این تغییرات روی سایت'; }
     }
 
-    // ==================== TELEGRAM LIVE SYNC & DIAGNOSTIC ====================
+    // ==================== TELEGRAM LIVE SYNC (BOT API + PUBLIC CHANNEL) ====================
     function extractChannelUsername(link) {
       if (!link) return null;
       const clean = link.trim().replace(/^@/, '');
@@ -1357,40 +1519,63 @@
       const msgEls = Array.from(doc.querySelectorAll('.tgme_widget_message'));
       if (!msgEls.length) return null;
 
-      const parsedList = [];
+      const allCars = [];
+      const allSoldSignals = [];
+
       for (const el of msgEls) {
         const dataPost = el.getAttribute('data-post') || '';
         const msgId = dataPost.split('/')[1] ? Number(dataPost.split('/')[1]) : null;
-        const textEl = el.querySelector('.tgme_widget_message_text');
+        const textEl = el.querySelector('.tgme_widget_message_bubble > .tgme_widget_message_text') || el.querySelector('.tgme_widget_message_text');
         if (!textEl || !msgId) continue;
+
+        // Detect strikethrough <s> or <del>
+        const strikeLen = Array.from(textEl.querySelectorAll('s, del')).reduce((acc, s) => acc + (s.textContent || '').length, 0);
+        const totalLen = (textEl.textContent || '').trim().length;
+        const isStrikethrough = totalLen > 0 && (strikeLen / totalLen) >= 0.45;
+
         textEl.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
         const rawText = textEl.textContent.trim();
         if (!rawText) continue;
 
-        let timeLabel = 'امروز';
+        // Detect reply quote in web HTML
+        let replyToMsgId = null, replyToText = '';
+        const replyEl = el.querySelector('.tgme_widget_message_reply');
+        if (replyEl) {
+          const href = replyEl.getAttribute('href') || '';
+          const m = href.match(/\/(\d+)$/);
+          if (m) replyToMsgId = Number(m[1]);
+          const rTxt = replyEl.querySelector('.tgme_widget_message_text');
+          if (rTxt) replyToText = rTxt.textContent.trim();
+        }
+
+        let unixDate = null;
         const timeEl = el.querySelector('time[datetime]');
         if (timeEl) {
-          try { timeLabel = new Date(timeEl.getAttribute('datetime')).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }); } catch (e) {}
+          const dt = Date.parse(timeEl.getAttribute('datetime'));
+          if (!isNaN(dt)) unixDate = Math.floor(dt / 1000);
         }
-        const parsed = parseSingleCarBlock(rawText, msgId, `https://t.me/${username}/${msgId}`, timeLabel);
-        if (parsed) parsedList.push(parsed);
+
+        const parsed = parseMessageToCarsAndSignals(rawText, {
+          tgMsgId: msgId,
+          telegramPostUrl: `https://t.me/${username}/${msgId}`,
+          unixDate,
+          isStrikethrough,
+          replyToMsgId,
+          replyToText
+        });
+        parsed.cars.forEach(c => allCars.push(c));
+        parsed.soldSignals.forEach(s => allSoldSignals.push(s));
       }
-      return parsedList.reverse();
+
+      return { cars: allCars.reverse(), soldSignals: allSoldSignals };
     }
 
-    function parseBotUpdateMsg(msg) {
-      const raw = (msg.text || msg.caption || '').trim();
-      if (!raw || raw.startsWith('/')) return null;
-      const postId = msg.forward_from_message_id || msg.message_id;
-      let telegramPostUrl = '';
-      const sourceChat = msg.forward_from_chat || msg.chat;
-      if (sourceChat && sourceChat.username) telegramPostUrl = `https://t.me/${sourceChat.username}/${postId}`;
-      const unixDate = msg.forward_date || msg.date;
-      let timeLabel = 'امروز';
-      if (unixDate) {
-        try { timeLabel = new Date(unixDate * 1000).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }); } catch (e) {}
-      }
-      return parseSingleCarBlock(raw, postId, telegramPostUrl, timeLabel);
+    function hasTelegramStrikethrough(msg) {
+      const ents = msg.entities || msg.caption_entities || [];
+      const textLen = ((msg.text || msg.caption || '').trim()).length;
+      if (!textLen || !ents.length) return false;
+      const strikeTotal = ents.filter(e => e.type === 'strikethrough').reduce((sum, e) => sum + (e.length || 0), 0);
+      return (strikeTotal / textLen) >= 0.4;
     }
 
     async function runTelegramDiagnostic() {
@@ -1399,110 +1584,119 @@
       box.style.display = 'block';
       box.innerHTML = '⏳ در حال بررسی اتصال به تلگرام و وضعیت ربات...';
       btn.disabled = true;
-
       try {
         const meRes = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getMe`, {}, 7500);
         const me = await meRes.json();
-        if (!me.ok) {
-          box.innerHTML = '❌ <b>توکن ربات تلگرام اشتباه است!</b> روی دکمه خروج بزنید و توکن صحیح BotFather را وارد کنید.';
-          return;
-        }
+        if (!me.ok) { box.innerHTML = '❌ <b>توکن ربات اشتباه است!</b>'; return; }
         const whRes = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getWebhookInfo`, {}, 7000);
         const wh = await whRes.json();
         if (wh.ok && wh.result && wh.result.url) {
           await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`, {}, 7000);
         }
         const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post', 'message']));
-        const updRes = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?allowed_updates=${allowed}`, {}, 7500);
+        const updRes = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?limit=100&allowed_updates=${allowed}`, {}, 8000);
         const upd = await updRes.json();
         const count = (upd.ok && upd.result) ? upd.result.length : 0;
         const username = extractChannelUsername(state.settings.telegramLink);
 
         box.innerHTML = `
-          ✅ <b>اتصال به تلگرام سالم است!</b> (ربات: <code>@${me.result.username}</code>)<br/>
-          📬 تعداد پیام‌های آماده دریافت در صف ربات: <b>${count} پیام</b><br/>
-          📢 نوع کانال ثبت‌شده در تنظیمات: <b>${username ? `عمومی (@${username})` : 'خصوصی یا بدون یوزرنیم عمومی'}</b><br/>
-          💡 <b>راهنما:</b> ${
-            count > 0
-              ? 'همین الان دکمه آبی «🔄 تطبیق مستقیم از تلگرام» را بزنید تا این پیام‌ها با پیش‌نمایش دقیق وارد سایت شوند!'
-              : (username
-                ? 'چون کانال عمومی است، دکمه آبی مستقیماً کل پست‌های فعلی کانال را می‌خواند و با سایت تطبیق می‌دهد.'
-                : 'چون کانال خصوصی است، برای تطبیق کل آرشیو و حذف موارد پاک‌شده، پست‌های کانال را انتخاب و در کادر «🎯 استودیوی تطبیق هوشمند» پیست کنید (یا پست‌ها را به ربات Forward کنید).')
-          }
+          ✅ <b>ربات متصل است:</b> <code>@${me.result.username}</code><br/>
+          📬 <b>پیام‌های آماده دریافت در صف ربات:</b> ${count} پیام (شامل پست‌های جدید، ویرایش‌ها و ریپلای‌های «تمام برکت»)<br/>
+          📢 <b>وضعیت کانال در تنظیمات:</b> ${username ? `عمومی (@${username})` : 'خصوصی یا بدون یوزرنیم'}<br/>
+          💡 ${count > 0 ? 'همین الان دکمه آبی <b>«🔄 تطبیق مستقیم از ربات و تلگرام»</b> را بزنید!' : 'هر پست جدید یا ریپلای «تمام برکت» بعد از ادمین شدن ربات اینجا ثبت می‌شود؛ همچنین می‌توانید پست‌ها را از کانال کپی و در کادر پایین پیست کنید.'}
         `;
       } catch (e) {
-        box.innerHTML = '❌ <b>تلگرام پاسخ نداد!</b> مطمئن شوید فیلترشکن دستگاهتان روشن و متصل است، سپس دوباره تست بزنید (یا از کادر کپی‌پیست پایین که نیاز به اتصال تلگرام ندارد استفاده کنید).';
-      } finally {
-        btn.disabled = false;
-      }
+        box.innerHTML = '❌ <b>اتصال به تلگرام برقرار نشد!</b> فیلترشکن دستگاه را بررسی کنید یا از کادر کپی‌پیست پایین استفاده کنید.';
+      } finally { btn.disabled = false; }
     }
 
     async function smartSyncTelegram() {
       const btn = document.getElementById('sync-tg-btn');
       btn.disabled = true;
-      btn.textContent = '⏳ در حال خواندن تلگرام...';
+      btn.textContent = '⏳ در حال خواندن و تحلیل تلگرام...';
 
       try {
         const username = extractChannelUsername(state.settings.telegramLink);
 
-        // 1. Try Public Channel Full Live Inventory
+        // 1. Try Public Channel Web Sync first if username is public
         if (username) {
-          const webPosts = await fetchPublicChannelWebPosts(username);
-          if (webPosts && webPosts.length > 0) {
+          const webResult = await fetchPublicChannelWebPosts(username);
+          if (webResult && (webResult.cars.length > 0 || webResult.soldSignals.length > 0)) {
             pendingMaxTgUpdateId = 0;
             switchTab('bulk', document.getElementById('btn-tab-bulk'));
-            openDiffPreview(webPosts, 'reconcile', `🎯 پیش‌نمایش تطبیق کامل با کانال عمومی (@${username})`);
-            showToast(`✅ ${webPosts.length} پست زنده از کانال خوانده شد! پیش‌نمایش را چک کنید و دکمه سبز تایید را بزنید.`);
+            openDiffPreview(webResult.cars, webResult.soldSignals, 'reconcile', `🎯 پیش‌نمایش تطبیق کامل با کانال (@${username})`);
+            showToast(`✅ ${webResult.cars.length} خودرو و ${webResult.soldSignals.length} پیام تمام برکت از کانال استخراج شد!`);
             return;
           }
         }
 
-        // 2. Bot API getUpdates
-        await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`, {}, 7000).catch(() => {});
+        // 2. Bot API getUpdates (processes channel_post, edited_channel_post, replies, strikethrough & multi-car posts!)
+        await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`, {}, 6500).catch(() => {});
         const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post', 'message']));
-        const res = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?allowed_updates=${allowed}`, {}, 8500);
+        const res = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?limit=100&allowed_updates=${allowed}`, {}, 9000);
         const tgData = await res.json();
         if (!tgData.ok) throw new Error('توکن ربات تلگرام نامعتبر است.');
 
         const updates = tgData.result || [];
         if (!updates.length) {
-          showToast('پیام جدیدی در صف ربات نبود. برای تطبیق دقیق کانال خصوصی، پست‌های موجود کانال را در کادر پایین پیست کنید (یا به ربات Forward کنید).', true);
+          showToast('پیام جدیدی در صف ربات نبود! اگر کانال خصوصی است، پست‌ها را کپی و در کادر پایین پیست کنید (یا به ربات Forward کنید).', true);
           openBulkTab();
           return;
         }
 
         let maxUpdateId = 0, hasForwardedBatch = false;
-        const botItemsMap = new Map();
+        const botCarsMap = new Map();
+        const botSoldSignals = [];
+
+        // Process chronologically (oldest -> newest) so replies & edits override earlier posts accurately!
         for (const upd of updates) {
           if (upd.update_id > maxUpdateId) maxUpdateId = upd.update_id;
           const msg = upd.channel_post || upd.edited_channel_post || upd.message;
           if (!msg) continue;
+
           if (msg.forward_from_chat || msg.forward_date) hasForwardedBatch = true;
           const sourceChat = msg.forward_from_chat || msg.chat;
           if (sourceChat && sourceChat.username && !cleanTelegramLink(state.settings.telegramLink)) {
             state.settings.telegramLink = `https://t.me/${sourceChat.username}`;
           }
-          const parsed = parseBotUpdateMsg(msg);
-          if (parsed) botItemsMap.set(parsed.id, parsed);
+
+          const raw = (msg.text || msg.caption || '').trim();
+          if (!raw || raw.startsWith('/')) continue;
+
+          const postId = msg.forward_from_message_id || msg.message_id;
+          const tgUrl = (sourceChat && sourceChat.username) ? `https://t.me/${sourceChat.username}/${postId}` : '';
+          const replyMsg = msg.reply_to_message || null;
+
+          const parsed = parseMessageToCarsAndSignals(raw, {
+            tgMsgId: postId,
+            telegramPostUrl: tgUrl,
+            unixDate: msg.forward_date || msg.date,
+            isStrikethrough: hasTelegramStrikethrough(msg),
+            replyToMsgId: replyMsg ? (replyMsg.forward_from_message_id || replyMsg.message_id) : null,
+            replyToText: replyMsg ? (replyMsg.text || replyMsg.caption || '') : ''
+          });
+
+          parsed.cars.forEach(c => botCarsMap.set(c.id, c));
+          parsed.soldSignals.forEach(s => botSoldSignals.push(s));
         }
 
-        const botItems = Array.from(botItemsMap.values()).reverse();
-        if (!botItems.length) {
-          showToast('در پیام‌های دریافتی، آگهی خودروی معتبری یافت نشد.', true);
+        const botCars = Array.from(botCarsMap.values()).reverse();
+        if (!botCars.length && !botSoldSignals.length) {
+          showToast('آگهی خودرو یا پیام تمام برکتی در پیام‌های ربات یافت نشد.', true);
           return;
         }
 
         pendingMaxTgUpdateId = maxUpdateId;
-        const mode = (hasForwardedBatch && botItems.length >= 2) ? 'reconcile' : 'merge';
+        const mode = (hasForwardedBatch && botCars.length >= 2) ? 'reconcile' : 'merge';
         switchTab('bulk', document.getElementById('btn-tab-bulk'));
-        openDiffPreview(botItems, mode, `✈️ پیش‌نمایش تطبیق ${botItems.length} پست دریافت‌شده از ربات تلگرام`);
-        showToast(`✅ ${botItems.length} پست از ربات دریافت شد! پیش‌نمایش را ببینید و دکمه سبز تایید را بزنید.`);
+        openDiffPreview(botCars, botSoldSignals, mode, `✈️ پیش‌نمایش تطبیق هوشمند از ربات تلگرام (${botCars.length} خودرو | ${botSoldSignals.length} تمام برکت)`);
+        showToast(`✅ اطلاعات ربات دریافت و تحلیل شد! پیش‌نمایش را چک کنید و تایید بزنید.`);
       } catch (err) {
         const isAbort = err && err.name === 'AbortError';
-        showToast(isAbort ? '⏱️ تلگرام پاسخ نداد (فیلترشکن را چک کنید) یا از کادر کپی‌پیست پایین استفاده کنید.' : (err.message || 'خطا در اتصال به تلگرام'), true);
+        showToast(isAbort ? '⏱️ تلگرام پاسخ نداد (فیلترشکن را چک کنید) یا از کادر کپی‌پیست استفاده کنید.' : (err.message || 'خطا در اتصال به تلگرام'), true);
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔄 تطبیق مستقیم از تلگرام';
+        btn.textContent = '🔄 تطبیق مستقیم از ربات و تلگرام';
       }
     }
 
@@ -1530,9 +1724,9 @@
               <input type="checkbox" class="car-checkbox" value="${car.id}" />
               ${vis.src ? `<img src="${vis.src}" class="item-thumb" />` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🚘</div>`}
               <div>
-                <strong>${car.title}</strong> ${car.sold ? '<span style="color:#f43f5e;font-size:12px;">(فروخته شد)</span>' : ''}
+                <strong>${car.title}</strong> ${car.sold ? `<span style="color:#fb923c;font-size:12px;">(فروخته شد${car.soldNote ? ' • ' + car.soldNote : ''})</span>` : ''}
                 <div style="font-size:12px;color:#94a3b8;margin-top:3px;">${car.details || ''}</div>
-                <div style="font-size:12px;color:#10b981;margin-top:2px;">${car.agentName || ''} - ${car.phone || ''}</div>
+                <div style="font-size:12px;color:#10b981;margin-top:2px;">🕒 ${car.timeLabel || 'امروز'} • ${car.agentName || ''} - ${car.phone || ''}</div>
                 <span class="img-source-badge ${badgeClass}">${vis.label}</span>
               </div>
             </div>
@@ -1561,6 +1755,7 @@
       document.getElementById('edit-car-agent').value = car.agentName || '';
       document.getElementById('edit-car-phone').value = car.phone || '';
       document.getElementById('edit-car-time').value = car.timeLabel || '';
+      document.getElementById('edit-car-sold-note').value = car.soldNote || '';
       document.getElementById('edit-car-tg').value = car.telegramPostUrl || '';
       document.getElementById('edit-car-custom-img').value = car.customImage || '';
       document.getElementById('edit-car-file').value = '';
@@ -1579,6 +1774,8 @@
       car.agentName = document.getElementById('edit-car-agent').value.trim();
       car.phone = document.getElementById('edit-car-phone').value.trim();
       car.timeLabel = document.getElementById('edit-car-time').value.trim() || 'امروز';
+      car.soldNote = document.getElementById('edit-car-sold-note').value.trim();
+      if (car.soldNote && !car.sold) car.sold = true;
       car.telegramPostUrl = document.getElementById('edit-car-tg').value.trim();
 
       const fileInput = document.getElementById('edit-car-file');
@@ -1587,9 +1784,7 @@
         if (fileInput.files && fileInput.files[0]) {
           showToast('در حال آپلود عکس استثناء...');
           car.customImage = await uploadImageToGitHub(fileInput.files[0], 'car');
-        } else {
-          car.customImage = customUrl;
-        }
+        } else car.customImage = customUrl;
         await saveRepoData(`Edit car ${id}`);
         closeEditModal();
         renderAll();
@@ -1605,6 +1800,7 @@
       const phone = document.getElementById('new-car-phone').value.trim();
       const fileInput = document.getElementById('new-car-file');
       const urlInput = document.getElementById('new-car-url').value.trim();
+      const clock = parseClockInfo('', null);
       try {
         let customImage = urlInput || '';
         if (fileInput.files && fileInput.files[0]) {
@@ -1615,7 +1811,8 @@
           id: Date.now(), title, details, rawText: title + '\n' + details,
           agentName: agentName || state.settings.salesName || 'خانم بیگی',
           phone: phone || state.settings.secondaryPhone || '09961061800',
-          customImage, sold: false, telegramPostUrl: '', timeLabel: 'جدید'
+          customImage, sold: false, soldNote: '', telegramPostUrl: '',
+          timeLabel: clock.timeLabel, timestamp: clock.timestamp
         });
         await saveRepoData(`Add car: ${title}`);
         document.getElementById('new-car-title').value = '';
@@ -1650,6 +1847,7 @@
       const car = state.posts.find(p => p.id === id);
       if (!car) return;
       car.sold = !car.sold;
+      if (!car.sold) car.soldNote = '';
       renderCarsList();
       try { await saveRepoData(`Toggle sold ${id}`); showToast('⚡ وضعیت فوراً آپدیت شد!'); }
       catch (e) { showToast(e.message, true); }
@@ -1732,7 +1930,7 @@
         document.getElementById('lib-url').value = '';
         fileInput.value = '';
         renderAll();
-        showToast('⚡ عکس به بانک هوشمند اضافه شد و خودکار روی ماشین‌های هم‌نام اعمال شد!');
+        showToast('⚡ عکس به بانک هوشمند اضافه شد!');
       } catch (e) { showToast(e.message, true); }
     }
 
@@ -1836,7 +2034,7 @@
       'managerRole', 'managerName', 'mainPhone', 'managerPhone2', 'landlinePhone',
       'salesRole', 'salesName', 'secondaryPhone', 'docsRole', 'docsName', 'docsPhone',
       'inspectionTitle', 'inspectionText', 'aboutTitle', 'aboutText',
-      'address', 'workingHours', 'googleMapUrl', 'neshanMapUrl', 'baladMapUrl', 'footerNote'
+      'address', 'workingHours', 'neshanMapUrl', 'baladMapUrl', 'footerNote'
     ];
 
     function fillSettingsForm() {
