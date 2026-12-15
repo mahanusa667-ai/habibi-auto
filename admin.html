@@ -1497,77 +1497,107 @@
       return null;
     }
 
-    async function fetchPublicChannelWebPosts(username) {
-      const targetUrl = `https://t.me/s/${username}`;
+    // Deep Multi-Page Public Channel History Crawler (fetches up to 4 pages = ~60-80 past + new posts!)
+    async function fetchSingleChannelHtml(targetUrl) {
       const attempts = [
         { url: `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, jsonWrap: true },
         { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, jsonWrap: false },
         { url: `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, jsonWrap: false }
       ];
-      let html = null;
       for (const att of attempts) {
         try {
           const res = await fetchWithTimeout(att.url, { cache: 'no-store' }, 8000);
           if (!res.ok) continue;
           const text = att.jsonWrap ? ((await res.json())?.contents || '') : (await res.text());
-          if (text && text.includes('tgme_widget_message')) { html = text; break; }
+          if (text && text.includes('tgme_widget_message')) return text;
         } catch (e) {}
       }
-      if (!html) return null;
+      return null;
+    }
 
-      const doc = new DOMParser().parseFromString(html, 'text/html');
-      const msgEls = Array.from(doc.querySelectorAll('.tgme_widget_message'));
-      if (!msgEls.length) return null;
-
-      const allCars = [];
+    async function fetchPublicChannelWebPosts(username, maxPages = 4, onProgress = null) {
+      const allCarsMap = new Map();
       const allSoldSignals = [];
+      const seenMsgIds = new Set();
 
-      for (const el of msgEls) {
-        const dataPost = el.getAttribute('data-post') || '';
-        const msgId = dataPost.split('/')[1] ? Number(dataPost.split('/')[1]) : null;
-        const textEl = el.querySelector('.tgme_widget_message_bubble > .tgme_widget_message_text') || el.querySelector('.tgme_widget_message_text');
-        if (!textEl || !msgId) continue;
+      let beforeId = null;
+      let pagesFetched = 0;
 
-        // Detect strikethrough <s> or <del>
-        const strikeLen = Array.from(textEl.querySelectorAll('s, del')).reduce((acc, s) => acc + (s.textContent || '').length, 0);
-        const totalLen = (textEl.textContent || '').trim().length;
-        const isStrikethrough = totalLen > 0 && (strikeLen / totalLen) >= 0.45;
+      for (let page = 1; page <= maxPages; page++) {
+        if (onProgress) onProgress(`⏳ خواندن تاریخچه کانال (صفحه ${page} از ${maxPages})...`);
+        const targetUrl = beforeId
+          ? `https://t.me/s/${username}?before=${beforeId}`
+          : `https://t.me/s/${username}`;
 
-        textEl.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
-        const rawText = textEl.textContent.trim();
-        if (!rawText) continue;
+        const html = await fetchSingleChannelHtml(targetUrl);
+        if (!html) break;
 
-        // Detect reply quote in web HTML
-        let replyToMsgId = null, replyToText = '';
-        const replyEl = el.querySelector('.tgme_widget_message_reply');
-        if (replyEl) {
-          const href = replyEl.getAttribute('href') || '';
-          const m = href.match(/\/(\d+)$/);
-          if (m) replyToMsgId = Number(m[1]);
-          const rTxt = replyEl.querySelector('.tgme_widget_message_text');
-          if (rTxt) replyToText = rTxt.textContent.trim();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const msgEls = Array.from(doc.querySelectorAll('.tgme_widget_message'));
+        if (!msgEls.length) break;
+
+        pagesFetched++;
+        let oldestIdOnPage = Infinity;
+        let newCountOnPage = 0;
+
+        for (const el of msgEls) {
+          const dataPost = el.getAttribute('data-post') || '';
+          const msgId = dataPost.split('/')[1] ? Number(dataPost.split('/')[1]) : null;
+          if (!msgId) continue;
+          if (msgId < oldestIdOnPage) oldestIdOnPage = msgId;
+          if (seenMsgIds.has(msgId)) continue;
+          seenMsgIds.add(msgId);
+          newCountOnPage++;
+
+          const textEl = el.querySelector('.tgme_widget_message_bubble > .tgme_widget_message_text') || el.querySelector('.tgme_widget_message_text');
+          if (!textEl) continue;
+
+          const strikeLen = Array.from(textEl.querySelectorAll('s, del')).reduce((acc, s) => acc + (s.textContent || '').length, 0);
+          const totalLen = (textEl.textContent || '').trim().length;
+          const isStrikethrough = totalLen > 0 && (strikeLen / totalLen) >= 0.45;
+
+          textEl.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+          const rawText = textEl.textContent.trim();
+          if (!rawText) continue;
+
+          let replyToMsgId = null, replyToText = '';
+          const replyEl = el.querySelector('.tgme_widget_message_reply');
+          if (replyEl) {
+            const href = replyEl.getAttribute('href') || '';
+            const m = href.match(/\/(\d+)$/);
+            if (m) replyToMsgId = Number(m[1]);
+            const rTxt = replyEl.querySelector('.tgme_widget_message_text');
+            if (rTxt) replyToText = rTxt.textContent.trim();
+          }
+
+          let unixDate = null;
+          const timeEl = el.querySelector('time[datetime]');
+          if (timeEl) {
+            const dt = Date.parse(timeEl.getAttribute('datetime'));
+            if (!isNaN(dt)) unixDate = Math.floor(dt / 1000);
+          }
+
+          const parsed = parseMessageToCarsAndSignals(rawText, {
+            tgMsgId: msgId,
+            telegramPostUrl: `https://t.me/${username}/${msgId}`,
+            unixDate,
+            isStrikethrough,
+            replyToMsgId,
+            replyToText
+          });
+          parsed.cars.forEach(c => allCarsMap.set(c.id, c));
+          parsed.soldSignals.forEach(s => allSoldSignals.push(s));
         }
 
-        let unixDate = null;
-        const timeEl = el.querySelector('time[datetime]');
-        if (timeEl) {
-          const dt = Date.parse(timeEl.getAttribute('datetime'));
-          if (!isNaN(dt)) unixDate = Math.floor(dt / 1000);
-        }
-
-        const parsed = parseMessageToCarsAndSignals(rawText, {
-          tgMsgId: msgId,
-          telegramPostUrl: `https://t.me/${username}/${msgId}`,
-          unixDate,
-          isStrikethrough,
-          replyToMsgId,
-          replyToText
-        });
-        parsed.cars.forEach(c => allCars.push(c));
-        parsed.soldSignals.forEach(s => allSoldSignals.push(s));
+        if (!isFinite(oldestIdOnPage) || oldestIdOnPage <= 1 || newCountOnPage === 0) break;
+        beforeId = oldestIdOnPage;
       }
 
-      return { cars: allCars.reverse(), soldSignals: allSoldSignals };
+      if (!pagesFetched) return null;
+
+      // Sort newest-first by timestamp/msgId
+      const sortedCars = Array.from(allCarsMap.values()).sort((a, b) => Number(b.timestamp || b.id) - Number(a.timestamp || a.id));
+      return { cars: sortedCars, soldSignals: allSoldSignals, pagesFetched };
     }
 
     function hasTelegramStrikethrough(msg) {
@@ -1616,16 +1646,18 @@
       btn.textContent = '⏳ در حال خواندن و تحلیل تلگرام...';
 
       try {
+        // Always load the freshest data.json from GitHub before comparing!
+        await fetchRepoData();
         const username = extractChannelUsername(state.settings.telegramLink);
 
-        // 1. Try Public Channel Web Sync first if username is public
+        // 1. Deep Multi-Page Public Channel History Sync (grabs past + new posts up to 4 pages!)
         if (username) {
-          const webResult = await fetchPublicChannelWebPosts(username);
+          const webResult = await fetchPublicChannelWebPosts(username, 4, msg => { btn.textContent = msg; });
           if (webResult && (webResult.cars.length > 0 || webResult.soldSignals.length > 0)) {
             pendingMaxTgUpdateId = 0;
             switchTab('bulk', document.getElementById('btn-tab-bulk'));
-            openDiffPreview(webResult.cars, webResult.soldSignals, 'reconcile', `🎯 پیش‌نمایش تطبیق کامل با کانال (@${username})`);
-            showToast(`✅ ${webResult.cars.length} خودرو و ${webResult.soldSignals.length} پیام تمام برکت از کانال استخراج شد!`);
+            openDiffPreview(webResult.cars, webResult.soldSignals, 'reconcile', `🎯 تطبیق عمیق تاریخچه کانال (@${username} • ${webResult.pagesFetched} صفحه بررسی شد)`);
+            showToast(`✅ تاریخچه کامل بررسی شد: ${webResult.cars.length} خودرو و ${webResult.soldSignals.length} پیام تمام برکت استخراج شد!`);
             return;
           }
         }
@@ -1639,7 +1671,7 @@
 
         const updates = tgData.result || [];
         if (!updates.length) {
-          showToast('پیام جدیدی در صف ربات نبود! اگر کانال خصوصی است، پست‌ها را کپی و در کادر پایین پیست کنید (یا به ربات Forward کنید).', true);
+          showToast('کانال خصوصی است و ربات تلگرام طبق قانون خود تلگرام به آرشیو قبلی کانال خصوصی دسترسی ندارد! برای بررسی همه پست‌های قبلی: یا لینک عمومی کانال (@id) را در تب اطلاعات سایت ثبت کنید، یا پست‌های قبلی را یک بار به ربات Forward / در کادر پایین پیست کنید.', true);
           openBulkTab();
           return;
         }
