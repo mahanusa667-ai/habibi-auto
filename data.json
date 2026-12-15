@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797332085319,
+  "_updatedAt": 1797332104582,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -51,12 +51,6 @@
     }
   },
   "carLibrary": [
-    {
-      "id": "lib_1797332085319",
-      "name": "دنا",
-      "keywords": "دنا",
-      "imagePath": "images/lib_1797332068754.jpg"
-    },
     {
       "id": "lib_1797332080158",
       "name": "دنا",
