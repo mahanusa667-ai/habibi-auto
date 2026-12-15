@@ -411,6 +411,60 @@
       border-radius: 99px;
     }
 
+    /* ==================== INTERACTIVE STAGED PHOTO PICKER (ZERO HANG!) ==================== */
+    .photo-dropzone {
+      background: #090e18;
+      border: 1.5px dashed rgba(223, 192, 112, 0.45);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .photo-dropzone.drag-over {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .dz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .offscreen-file {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .upload-prog-wrap {
+      display: none;
+      margin: 10px 0 12px;
+      background: #0a0f18;
+      border: 1px solid rgba(42, 171, 238, 0.4);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .upload-prog-wrap.visible { display: block; }
+    .upload-prog-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 7px;
+    }
+    .upload-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
     .toast { position: fixed; bottom: 20px; left: 20px; background: var(--green); color: #fff; padding: 13px 22px; border-radius: 12px; font-weight: 700; display: none; z-index: 999; max-width: 90vw; line-height: 1.6; box-shadow: 0 12px 28px rgba(0,0,0,0.6); }
 
     @media (max-width: 820px) {
@@ -678,15 +732,28 @@
                 </div>
               </div>
 
-              <div class="grid-2">
-                <div>
-                  <label>⭐ آپلود یک یا چند عکس از زوایای خودرو (خالی = خودکار از بانک عکس)</label>
-                  <input type="file" id="mc-file" multiple accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" onchange="previewManualFile(this)" />
+              <div class="photo-dropzone" id="mc-dropzone">
+                <div class="dz-top">
+                  <div>
+                    <strong style="font-size:13px;color:var(--gold-light);">⭐ گالری عکس اختصاصی این خودرو (اختیاری - خالی = بانک عکس)</strong>
+                    <div style="font-size:11.5px;color:var(--muted);">تکی یا چندتایی انتخاب کنید؛ می‌توانید چند بار عکس اضافه کنید</div>
+                  </div>
+                  <div style="display:flex;gap:7px;">
+                    <button type="button" class="btn btn-blue btn-sm" onclick="openPicker('mc-file')">📂 انتخاب عکس‌ها</button>
+                    <button type="button" class="btn btn-dark btn-sm" onclick="clearStagedFiles('mc')">پاک</button>
+                  </div>
                 </div>
-                <div>
-                  <label>یا لینک‌های مستقیم عکس (هر لینک در یک خط - اختیاری)</label>
-                  <textarea id="mc-url" rows="2" class="ltr-input" placeholder="https://..." oninput="updateManualPreview()"></textarea>
+                <input type="file" id="mc-file" class="offscreen-file" multiple accept="image/*" onchange="stageFilesFromInput('mc', this)" />
+                <div class="multi-thumb-rail" id="mc-staged-preview"></div>
+              </div>
+              <label>یا لینک‌های مستقیم عکس (هر لینک در یک خط - اختیاری)</label>
+              <textarea id="mc-url" rows="2" class="ltr-input" placeholder="https://..." oninput="updateManualPreview()"></textarea>
+              <div class="upload-prog-wrap" id="mc-prog-wrap">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+                  <span id="mc-prog-text">در حال آپلود...</span>
+                  <span id="mc-prog-pct" style="color:var(--gold-light);">0%</span>
                 </div>
+                <div class="upload-prog-bar"><div class="upload-prog-fill" id="mc-prog-fill"></div></div>
               </div>
 
               <label class="check-row">
@@ -744,23 +811,56 @@
       <!-- TAB 3: PHOTO LIBRARY -->
       <div id="tab-library" style="display:none;">
         <div class="panel-box">
-          <h3>🖼️ بانک عکس هوشمند خودروها (تطبیق خودکار با کلمات کلیدی)</h3>
+          <h3>🖼️ بانک عکس هوشمند خودروها (چند مدل متفاوت برای یک اسم + گالری چندزاویه‌ای)</h3>
           <p class="panel-sub">
-            هر عکسی اینجا اضافه کنید، هر زمان در متن آگهی آن کلمات کلیدی باشد، <b>همین عکس خودکار روی ماشین می‌نشیند</b> (مگر اینکه برای یک ماشین خاص «⭐ عکس استثناء» گذاشته باشید).
+            می‌توانید برای یک اسم (مثلاً <b>سورن</b>) هم <b>چند مدل مختلف</b> اضافه کنید تا هر آگهی سورن عکس متفاوتی بگیرد و تکراری نشوند، هم چند زاویه از یک خودرو بگذارید تا در صفحه اصلی آرام ورق بخورند!
           </p>
-          <div class="grid-2">
-            <div><label>نام خودرو (مثلاً: رسپکت سفید)</label><input type="text" id="lib-name" placeholder="مثلاً: رسپکت سفید" /></div>
-            <div><label>کلمات کلیدی در متن تلگرام (با ویرگول جدا کنید)</label><input type="text" id="lib-keywords" placeholder="مثلاً: رسپکت سفید, رسپکت" /></div>
+          <div class="grid-3">
+            <div><label>نام مدل / گروه (مثلاً: سورن پلاس مشکی)</label><input type="text" id="lib-name" placeholder="مثلاً: سورن پلاس" /></div>
+            <div><label>کلمات کلیدی در متن تلگرام (با ویرگول جدا کنید)</label><input type="text" id="lib-keywords" placeholder="مثلاً: سورن, سمند سورن" /></div>
+            <div>
+              <label>نحوه نمایش این عکس‌ها روی آگهی‌ها</label>
+              <select id="lib-display-mode">
+                <option value="angles">🔄 چندزاویه‌ای (ورق‌زدن آرام + شروع متفاوت برای هر ماشین)</option>
+                <option value="variants">🎲 چند مدل متفاوت (هر آگهی سورن فقط یکی از این عکس‌ها را بگیرد)</option>
+              </select>
+            </div>
           </div>
-          <div class="grid-2">
-            <div><label>📸 آپلود یک یا چند عکس از زوایای خودرو (جلو، عقب، بغل، کابین — چندتایی انتخاب کنید!)</label><input type="file" id="lib-file" multiple accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" /></div>
-            <div><label>یا لینک‌های مستقیم عکس (هر لینک در یک خط - اختیاری)</label><textarea id="lib-url" rows="2" class="ltr-input" placeholder="https://example.com/front.png&#10;https://example.com/back.png"></textarea></div>
+
+          <div class="photo-dropzone" id="lib-dropzone">
+            <div class="dz-top">
+              <div>
+                <strong style="font-size:13.5px;color:var(--gold-light);">📸 انتخاب عکس‌ها (تکی یا چندتایی از هر پوشه‌ای که می‌خواهید)</strong>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">می‌توانید چند بار دکمه «انتخاب عکس» را بزنید تا عکس‌های جدید به لیست اضافه شوند (بدون پاک شدن قبلی‌ها!)</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-blue btn-sm" onclick="openPicker('lib-file')">📂 انتخاب عکس از سیستم / گوشی</button>
+                <button type="button" class="btn btn-dark btn-sm" onclick="clearStagedFiles('lib')">پاک کردن صف</button>
+              </div>
+            </div>
+            <input type="file" id="lib-file" class="offscreen-file" multiple accept="image/*" onchange="stageFilesFromInput('lib', this)" />
+            <div class="multi-thumb-rail" id="lib-staged-preview"></div>
           </div>
-          <button class="btn btn-green" id="lib-add-btn" onclick="addLibraryImage()">⚡ ذخیره در بانک عکس (چندزاویه‌ای) و اعمال خودکار</button>
+
+          <label>یا لینک‌های مستقیم عکس (هر لینک در یک خط - اختیاری)</label>
+          <textarea id="lib-url" rows="2" class="ltr-input" placeholder="https://example.com/soren1.jpg&#10;https://example.com/soren2.jpg"></textarea>
+
+          <div class="upload-prog-wrap" id="lib-prog-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+              <span id="lib-prog-text">در حال آماده‌سازی...</span>
+              <span id="lib-prog-pct" style="color:var(--gold-light);">0%</span>
+            </div>
+            <div class="upload-prog-bar"><div class="upload-prog-fill" id="lib-prog-fill"></div></div>
+          </div>
+
+          <button class="btn btn-green" id="lib-add-btn" onclick="addLibraryImage()">⚡ ذخیره در بانک عکس و اعمال خودکار روی سایت</button>
         </div>
 
         <div class="panel-box">
-          <h3>عکس‌های ذخیره شده در بانک خودروها</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;">عکس‌های ذخیره شده در بانک خودروها</h3>
+            <small style="color:var(--muted);">💡 اگر چند مدل مجزا با کلمه کلیدی یکسان (مثلاً <b>سورن</b>) بسازید، سایت خودکار هر آگهی سورن را به یکی از آن‌ها وصل می‌کند!</small>
+          </div>
           <div id="admin-library-list">در حال بارگذاری...</div>
         </div>
       </div>
@@ -920,10 +1020,14 @@
       <div class="exception-box">
         <label style="color:var(--gold-light);font-weight:800;margin-bottom:6px;">⭐ گالری عکس‌های استثناء اختصاصی همین خودرو (چند زاویه)</label>
         <div class="multi-thumb-rail" id="edit-car-gallery" style="margin-bottom:12px;"></div>
-        <div class="grid-2">
-          <div><label>📸 افزودن یک یا چند عکس جدید به این خودرو</label><input type="file" id="edit-car-file" multiple accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" /></div>
-          <div><label>لینک/مسیر عکس‌های فعلی (هر خط یک عکس)</label><textarea id="edit-car-custom-img" rows="2" class="ltr-input" placeholder="خالی = عکس‌های خودکار بانک" oninput="syncEditGalleryFromTextarea()"></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-blue btn-sm" onclick="openPicker('edit-car-file')">📂 افزودن عکس / زاویه جدید</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="clearStagedFiles('edit')">پاک کردن صف جدید</button>
+          <input type="file" id="edit-car-file" class="offscreen-file" multiple accept="image/*" onchange="stageFilesFromInput('edit', this)" />
         </div>
+        <div class="multi-thumb-rail" id="edit-staged-preview" style="margin-bottom:10px;"></div>
+        <label>لینک/مسیر عکس‌های ثبت‌شده فعلی (هر خط یک عکس)</label>
+        <textarea id="edit-car-custom-img" rows="2" class="ltr-input" placeholder="خالی = عکس‌های خودکار بانک" oninput="syncEditGalleryFromTextarea()"></textarea>
         <button type="button" class="btn btn-dark btn-sm" onclick="clearEditCarPhotos()">↩️ حذف همه استثناءها و برگشت به بانک عکس</button>
       </div>
       <div style="display:flex;gap:10px;justify-content:flex-end;">
@@ -933,6 +1037,8 @@
     </div>
   </div>
 
+  <input type="file" id="global-lib-append-input" class="offscreen-file" multiple accept="image/*" onchange="handleGlobalLibAppend(this)" />
+  <input type="file" id="global-car-append-input" class="offscreen-file" multiple accept="image/*" onchange="handleGlobalCarAppend(this)" />
   <div class="toast" id="toast">انجام شد!</div>
 
   <script>
@@ -1099,11 +1205,25 @@
       try { localStorage.setItem('habibi_showroom_live_v5', JSON.stringify(state)); } catch (e) {}
     }
 
+    // ==================== ULTRA-FAST ZERO-HANG IMAGE COMPRESSOR & UPLOADER ====================
+    let _supportsWebP = null;
+    function browserSupportsWebP() {
+      if (_supportsWebP !== null) return _supportsWebP;
+      try {
+        const c = document.createElement('canvas');
+        c.width = 2; c.height = 2;
+        _supportsWebP = c.toDataURL('image/webp').startsWith('data:image/webp');
+      } catch (e) { _supportsWebP = false; }
+      return _supportsWebP;
+    }
+
     function processAnyImage(file) {
       return new Promise((resolve, reject) => {
         const mime = (file.type || '').toLowerCase();
         const nameLower = (file.name || '').toLowerCase();
-        if (mime.includes('svg') || nameLower.endsWith('.svg') || mime.includes('gif') || nameLower.endsWith('.gif') || file.size <= 700 * 1024) {
+
+        // Keep tiny files (< 180KB) or SVG/GIF untouched for instant upload
+        if (mime.includes('svg') || nameLower.endsWith('.svg') || mime.includes('gif') || nameLower.endsWith('.gif') || file.size <= 180 * 1024) {
           let ext = 'jpg';
           if (mime.includes('png') || nameLower.endsWith('.png')) ext = 'png';
           else if (mime.includes('webp') || nameLower.endsWith('.webp')) ext = 'webp';
@@ -1111,51 +1231,183 @@
           else if (mime.includes('gif') || nameLower.endsWith('.gif')) ext = 'gif';
           const reader = new FileReader();
           reader.onload = e => resolve({ base64Clean: e.target.result.split(',')[1], ext });
-          reader.onerror = reject;
+          reader.onerror = () => reject(new Error('خواندن فایل عکس ناموفق بود'));
           reader.readAsDataURL(file);
           return;
         }
-        const isTransparent = mime.includes('png') || nameLower.endsWith('.png') || mime.includes('webp') || nameLower.endsWith('.webp');
-        const reader = new FileReader();
-        reader.onload = e => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 1360;
-            let w = img.width, h = img.height;
+
+        // Fast objectURL load + smart WebP (transparency + 10x smaller than PNG!) / JPEG compression
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        const cleanup = () => { try { URL.revokeObjectURL(objUrl); } catch (e) {} };
+
+        img.onload = () => {
+          try {
+            const maxDim = 1150;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
             if (w > maxDim || h > maxDim) {
               if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
               else { w = Math.round((w * maxDim) / h); h = maxDim; }
             }
             const canvas = document.createElement('canvas');
             canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            if (isTransparent) resolve({ base64Clean: canvas.toDataURL('image/png').split(',')[1], ext: 'png' });
-            else resolve({ base64Clean: canvas.toDataURL('image/jpeg', 0.84).split(',')[1], ext: 'jpg' });
-          };
-          img.onerror = () => {
-            const rr = new FileReader();
-            rr.onload = ev => resolve({ base64Clean: ev.target.result.split(',')[1], ext: 'jpg' });
-            rr.onerror = reject;
-            rr.readAsDataURL(file);
-          };
-          img.src = e.target.result;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            cleanup();
+
+            // WebP handles BOTH transparent PNGs and photos at ~60-140KB!
+            if (browserSupportsWebP()) {
+              const out = canvas.toDataURL('image/webp', 0.82);
+              resolve({ base64Clean: out.split(',')[1], ext: 'webp' });
+            } else {
+              const isPng = mime.includes('png') || nameLower.endsWith('.png');
+              if (isPng) resolve({ base64Clean: canvas.toDataURL('image/png').split(',')[1], ext: 'png' });
+              else resolve({ base64Clean: canvas.toDataURL('image/jpeg', 0.82).split(',')[1], ext: 'jpg' });
+            }
+          } catch (err) {
+            cleanup();
+            reject(err);
+          }
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+
+        img.onerror = () => {
+          cleanup();
+          // Fallback: upload raw file directly if browser can't decode into canvas
+          const rr = new FileReader();
+          rr.onload = ev => {
+            const ext = (nameLower.match(/\.(png|webp|jpg|jpeg|avif|gif)$/) || [null, 'jpg'])[1].replace('jpeg', 'jpg');
+            resolve({ base64Clean: ev.target.result.split(',')[1], ext });
+          };
+          rr.onerror = () => reject(new Error('فرمت این فایل عکس پشتیبانی نمی‌شود'));
+          rr.readAsDataURL(file);
+        };
+
+        img.src = objUrl;
       });
     }
 
-    async function uploadImageToGitHub(file, prefix = 'car') {
+    async function uploadImageToGitHub(file, prefix = 'car', retryCount = 1) {
       const { base64Clean, ext } = await processAnyImage(file);
-      const path = `images/${prefix}_${Date.now()}.${ext}`;
+      const rand = Math.random().toString(36).slice(2, 6);
+      const path = `images/${prefix}_${Date.now()}_${rand}.${ext}`;
       const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/${path}`;
-      const res = await fetchWithTimeout(url, {
-        method: 'PUT',
-        headers: { 'Authorization': `Bearer ${cfg.ghToken}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: `Upload ${path}`, content: base64Clean })
-      }, 15000);
-      if (!res.ok) throw new Error('خطا در آپلود عکس به گیت‌هاب');
-      return path;
+      try {
+        const res = await fetchWithTimeout(url, {
+          method: 'PUT',
+          headers: { 'Authorization': `Bearer ${cfg.ghToken}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: `Upload ${path}`, content: base64Clean })
+        }, 35000);
+        if (!res.ok) {
+          if (retryCount > 0 && (res.status >= 500 || res.status === 409)) {
+            await new Promise(r => setTimeout(r, 700));
+            return uploadImageToGitHub(file, prefix, retryCount - 1);
+          }
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.message || `خطا در آپلود عکس (کد ${res.status})`);
+        }
+        return path;
+      } catch (err) {
+        if (retryCount > 0) {
+          await new Promise(r => setTimeout(r, 700));
+          return uploadImageToGitHub(file, prefix, retryCount - 1);
+        }
+        throw new Error(err && err.name === 'AbortError' ? 'زمان آپلود عکس تمام شد (سرعت نت/فیلترشکن را چک کنید و دوباره بزنید)' : (err.message || 'خطا در آپلود عکس'));
+      }
+    }
+
+    // ==================== STAGED MULTI-PHOTO PICKER ENGINE (NEVER HANGS!) ====================
+    const stagedQueues = { lib: [], mc: [], edit: [] };
+    let _activeAppendLibId = null;
+    let _activeAppendCarId = null;
+    let _uploadBusy = false;
+
+    function openPicker(inputId) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.value = '';
+      el.click();
+    }
+
+    function stageFilesFromInput(bucket, input) {
+      if (!input || !input.files || !input.files.length) return;
+      const incoming = Array.from(input.files);
+      for (const file of incoming) {
+        // Avoid exact duplicate file in same staged queue
+        const dup = stagedQueues[bucket].some(x => x.file.name === file.name && x.file.size === file.size);
+        if (dup) continue;
+        const previewUrl = URL.createObjectURL(file);
+        stagedQueues[bucket].push({ file, previewUrl });
+      }
+      input.value = '';
+      renderStagedQueue(bucket);
+      if (bucket === 'mc') updateManualPreview();
+    }
+
+    function removeStagedFile(bucket, idx) {
+      const removed = stagedQueues[bucket].splice(idx, 1);
+      if (removed[0] && removed[0].previewUrl) {
+        try { URL.revokeObjectURL(removed[0].previewUrl); } catch (e) {}
+      }
+      renderStagedQueue(bucket);
+      if (bucket === 'mc') updateManualPreview();
+    }
+
+    function clearStagedFiles(bucket) {
+      for (const item of stagedQueues[bucket]) {
+        if (item.previewUrl) { try { URL.revokeObjectURL(item.previewUrl); } catch (e) {} }
+      }
+      stagedQueues[bucket] = [];
+      renderStagedQueue(bucket);
+      if (bucket === 'mc') updateManualPreview();
+    }
+
+    function renderStagedQueue(bucket) {
+      const box = document.getElementById(`${bucket}-staged-preview`);
+      if (!box) return;
+      const list = stagedQueues[bucket];
+      if (!list.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = list.map((item, idx) => `
+        <div class="mthumb-card ${idx === 0 ? 'is-cover' : ''}">
+          ${idx === 0 ? '<span class="mthumb-cover-tag">اول</span>' : `<span class="mthumb-cover-tag" style="background:rgba(15,20,30,0.85);color:#fff;">${toPersianDigits(idx + 1)}</span>`}
+          <img src="${item.previewUrl}" alt="${item.file.name}" />
+          <div class="mthumb-tools">
+            <span style="font-size:9px;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52px;">${Math.round(item.file.size / 1024)}KB</span>
+            <button type="button" class="mthumb-btn" style="color:#fb7185;" onclick="removeStagedFile('${bucket}', ${idx})" title="حذف از صف">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setProgressUI(prefix, show, text = '', pct = 0) {
+      const wrap = document.getElementById(`${prefix}-prog-wrap`);
+      if (!wrap) return;
+      wrap.classList.toggle('visible', show);
+      const t = document.getElementById(`${prefix}-prog-text`);
+      const p = document.getElementById(`${prefix}-prog-pct`);
+      const f = document.getElementById(`${prefix}-prog-fill`);
+      if (t) t.textContent = text;
+      if (p) p.textContent = Math.round(pct) + '%';
+      if (f) f.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    }
+
+    function initDropzones() {
+      [['lib-dropzone', 'lib'], ['mc-dropzone', 'mc']].forEach(([elId, bucket]) => {
+        const dz = document.getElementById(elId);
+        if (!dz) return;
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+        dz.addEventListener('drop', e => {
+          e.preventDefault();
+          dz.classList.remove('drag-over');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+            stageFilesFromInput(bucket, { files: e.dataTransfer.files, value: '' });
+          }
+        });
+      });
     }
 
     async function connectPanel() {
@@ -2176,10 +2428,7 @@
             </div>
             <div class="item-actions">
               <button class="btn btn-dark btn-sm" onclick="openEditCar(${car.id})">✏️ ویرایش</button>
-              <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;">
-                📸 افزودن عکس استثناء
-                <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" style="display:none;" onchange="changeCarPhoto(${car.id}, this)" />
-              </label>
+              <button type="button" class="btn btn-dark btn-sm" onclick="triggerCarPhotoAppend(${car.id})">📸 افزودن عکس استثناء</button>
               ${(car.customImage || (car.customImages && car.customImages.length)) ? `<button class="btn btn-dark btn-sm" onclick="revertCarToLibraryPhoto(${car.id})">↩️ عکس بانک</button>` : ''}
               <button class="btn btn-sm ${car.sold ? 'btn-green' : 'btn-dark'}" onclick="toggleSold(${car.id})">${car.sold ? 'موجود شد' : 'فروخته شد'}</button>
               <button class="btn btn-red btn-sm" onclick="deleteCar(${car.id})">حذف</button>
@@ -2233,7 +2482,7 @@
     function clearEditCarPhotos() {
       editCarGalleryPaths = [];
       document.getElementById('edit-car-custom-img').value = '';
-      document.getElementById('edit-car-file').value = '';
+      clearStagedFiles('edit');
       renderEditCarGallery();
       showToast('استثناءها پاک شدند؛ پس از ذخیره از عکس‌های بانک استفاده می‌شود.');
     }
@@ -2273,23 +2522,21 @@
       if (car.soldNote && !car.sold) car.sold = true;
       car.telegramPostUrl = document.getElementById('edit-car-tg').value.trim();
 
-      const fileInput = document.getElementById('edit-car-file');
       let finalImgs = document.getElementById('edit-car-custom-img').value
         .split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 
       try {
-        if (fileInput.files && fileInput.files.length) {
-          const files = Array.from(fileInput.files);
-          for (let i = 0; i < files.length; i++) {
-            showToast(`⏳ در حال آپلود عکس ${i + 1} از ${files.length}...`);
-            const path = await uploadImageToGitHub(files[i], 'car');
-            finalImgs.push(path);
-          }
+        const files = stagedQueues.edit.map(x => x.file);
+        for (let i = 0; i < files.length; i++) {
+          showToast(`⏳ فشرده‌سازی و آپلود عکس ${i + 1} از ${files.length}...`);
+          const path = await uploadImageToGitHub(files[i], 'car');
+          finalImgs.push(path);
         }
         finalImgs = Array.from(new Set(finalImgs));
         car.customImages = finalImgs;
         car.customImage = finalImgs[0] || '';
         await saveRepoData(`Edit car ${id}`);
+        clearStagedFiles('edit');
         closeEditModal();
         renderAll();
         showToast(`⚡ آگهی با ${finalImgs.length ? finalImgs.length + ' عکس' : 'عکس بانک'} فوراً منتشر شد!`);
@@ -2399,7 +2646,7 @@
       let imgSrc = '';
 
       const urlList = (d.urlInput || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      const localList = mcLocalPhotoPreviews.filter(Boolean);
+      const localList = stagedQueues.mc.map(x => x.previewUrl).filter(Boolean);
       const totalCustom = localList.length + urlList.length;
 
       if (localList.length) {
@@ -2433,9 +2680,8 @@
       document.getElementById('mc-price').value = '';
       document.getElementById('mc-extra').value = '';
       document.getElementById('mc-url').value = '';
-      document.getElementById('mc-file').value = '';
       document.getElementById('mc-sold').checked = false;
-      mcLocalPhotoPreviews = [];
+      clearStagedFiles('mc');
       document.querySelectorAll('#mc-options-grid input').forEach(c => { c.checked = (c.value === 'به شرط کارشناسی رنگ'); });
       updateManualPreview();
     }
@@ -2445,25 +2691,24 @@
       if (!baseTitle) return showToast('لطفاً نام و تیپ خودرو را وارد کنید!', true);
 
       const d = buildManualCarDraft();
-      const fileInput = document.getElementById('mc-file');
       const btn = document.getElementById('mc-submit-btn');
       const clock = parseClockInfo('', null);
+      const files = stagedQueues.mc.map(x => x.file);
 
       btn.disabled = true;
       btn.textContent = '⏳ در حال ثبت و انتشار...';
 
       try {
         let uploadedImgs = (d.urlInput || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-        if (fileInput.files && fileInput.files.length) {
-          const files = Array.from(fileInput.files);
-          for (let i = 0; i < files.length; i++) {
-            showToast(`⏳ در حال آپلود عکس ${i + 1} از ${files.length}...`);
-            const path = await uploadImageToGitHub(files[i], 'car');
-            uploadedImgs.push(path);
-          }
+        for (let i = 0; i < files.length; i++) {
+          setProgressUI('mc', true, `در حال فشرده‌سازی و آپلود عکس ${i + 1} از ${files.length}...`, ((i + 0.4) / (files.length + 1)) * 100);
+          const path = await uploadImageToGitHub(files[i], 'car');
+          uploadedImgs.push(path);
+          setProgressUI('mc', true, `عکس ${i + 1} از ${files.length} آپلود شد ✅`, ((i + 1) / (files.length + 1)) * 100);
         }
         uploadedImgs = Array.from(new Set(uploadedImgs));
 
+        setProgressUI('mc', true, 'در حال انتشار روی سایت...', 92);
         state.posts.unshift({
           id: Date.now(),
           manual: true,
@@ -2482,10 +2727,12 @@
         });
 
         await saveRepoData(`Manual add car: ${d.title}`);
+        setProgressUI('mc', false);
         resetManualCreator();
         renderAll();
         showToast(`⚡ عالی! «${d.title}» با موفقیت ثبت و فوراً روی سایت منتشر شد!`);
       } catch (e) {
+        setProgressUI('mc', false);
         showToast(e.message, true);
       } finally {
         btn.disabled = false;
@@ -2513,25 +2760,37 @@
       } catch (e) { showToast(e.message, true); }
     }
 
-    async function changeCarPhoto(id, input) {
-      if (!input.files || !input.files.length) return;
-      const car = state.posts.find(p => p.id === id);
+    function triggerCarPhotoAppend(carId) {
+      if (_uploadBusy) return showToast('لطفاً صبر کنید آپلود قبلی تمام شود...', true);
+      _activeAppendCarId = carId;
+      openPicker('global-car-append-input');
+    }
+
+    async function handleGlobalCarAppend(input) {
+      if (!input.files || !input.files.length || !_activeAppendCarId) return;
+      const car = state.posts.find(p => p.id === _activeAppendCarId);
       if (!car) return;
+      _uploadBusy = true;
       try {
         const files = Array.from(input.files);
         const existingImgs = getItemImagesList(car, 'customImage', 'customImages');
         for (let i = 0; i < files.length; i++) {
-          showToast(`⏳ در حال آپلود عکس ${i + 1} از ${files.length}...`);
+          showToast(`⏳ فشرده‌سازی و آپلود عکس ${i + 1} از ${files.length}...`);
           const path = await uploadImageToGitHub(files[i], 'car');
           existingImgs.push(path);
         }
         car.customImages = Array.from(new Set(existingImgs));
         car.customImage = car.customImages[0] || '';
-        input.value = '';
-        await saveRepoData(`Exception photos ${id}`);
+        await saveRepoData(`Exception photos ${car.id}`);
         renderAll();
         showToast(`⭐ عالی! ${files.length} عکس اضافه شد (مجموعاً ${car.customImages.length} زاویه)!`);
-      } catch (e) { showToast(e.message, true); }
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        input.value = '';
+        _activeAppendCarId = null;
+        _uploadBusy = false;
+      }
     }
 
     async function revertCarToLibraryPhoto(id) {
@@ -2591,6 +2850,7 @@
       if (!state.carLibrary.length) { el.innerHTML = '<p style="color:var(--muted);">هنوز عکسی اضافه نشده است.</p>'; return; }
       el.innerHTML = state.carLibrary.map(item => {
         const imgs = getItemImagesList(item, 'imagePath', 'images');
+        const isVariants = item.displayMode === 'variants';
         const kws = (item.keywords || item.name || '').split(/[,،\n]+/).map(normalizeFa).filter(k => k.length >= 2);
         const matchedCount = state.posts.filter(p => {
           if (p.customImage || (p.customImages && p.customImages.length)) return false;
@@ -2603,16 +2863,19 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
               <div>
                 <strong style="font-size:15px;">${item.name}</strong>
-                <span class="img-source-badge badge-exception" style="margin-right:6px;">📷 ${imgs.length} زاویه</span>
+                <span class="img-source-badge badge-exception" style="margin-right:6px;">📷 ${imgs.length} عکس</span>
+                <span class="img-source-badge" style="margin-right:4px;background:${isVariants ? 'rgba(42,171,238,0.16)' : 'rgba(16,185,129,0.14)'};border:1px solid ${isVariants ? 'rgba(42,171,238,0.45)' : 'rgba(16,185,129,0.4)'};color:${isVariants ? '#7dd3fc' : '#6ee7b7'};">
+                  ${isVariants ? '🎲 چند مدل متفاوت (تنوع روی هر آگهی)' : '🔄 چندزاویه‌ای (ورق‌زدن آرام + شروع متفاوت)'}
+                </span>
                 <div style="font-size:12px;color:var(--gold);margin-top:3px;">کلمات کلیدی: ${item.keywords}</div>
                 <span class="img-source-badge badge-keyword">✅ متصل به ${matchedCount} خودروی فعلی در سایت</span>
               </div>
               <div class="item-actions">
-                <label class="btn btn-blue btn-sm" style="margin:0;cursor:pointer;">
-                  ➕ افزودن زاویه / عکس دیگر
-                  <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" style="display:none;" onchange="appendLibraryPhotos('${item.id}', this)" />
-                </label>
-                <button class="btn btn-red btn-sm" onclick="deleteLibraryItem('${item.id}')">حذف کل مدل</button>
+                <button type="button" class="btn btn-dark btn-sm" onclick="toggleLibraryDisplayMode('${item.id}')">
+                  ${isVariants ? 'تغییر به 🔄 چندزاویه‌ای' : 'تغییر به 🎲 چند مدل متفاوت'}
+                </button>
+                <button type="button" class="btn btn-blue btn-sm" onclick="triggerLibPhotoAppend('${item.id}')">➕ افزودن عکس / زاویه</button>
+                <button type="button" class="btn btn-red btn-sm" onclick="deleteLibraryItem('${item.id}')">حذف کل مدل</button>
               </div>
             </div>
             <div class="multi-thumb-rail">
@@ -2622,7 +2885,7 @@
                   <img src="${resolveAdminImg(p)}" alt="${item.name} - ${idx + 1}" />
                   <div class="mthumb-tools">
                     ${idx > 0 ? `<button type="button" class="mthumb-btn" onclick="setLibraryCover('${item.id}', ${idx})" title="قرار دادن به عنوان عکس اول">⭐</button>` : '<span></span>'}
-                    ${imgs.length > 1 ? `<button type="button" class="mthumb-btn" style="color:#fb7185;" onclick="removeSingleLibraryPhoto('${item.id}', ${idx})" title="حذف این زاویه">✕</button>` : ''}
+                    ${imgs.length > 1 ? `<button type="button" class="mthumb-btn" style="color:#fb7185;" onclick="removeSingleLibraryPhoto('${item.id}', ${idx})" title="حذف این عکس">✕</button>` : ''}
                   </div>
                 </div>
               `).join('')}
@@ -2635,54 +2898,103 @@
     async function addLibraryImage() {
       const name = document.getElementById('lib-name').value.trim();
       const keywords = document.getElementById('lib-keywords').value.trim();
-      const fileInput = document.getElementById('lib-file');
+      const displayMode = document.getElementById('lib-display-mode').value || 'angles';
       const urlLines = document.getElementById('lib-url').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      if (!name || !keywords || ((!fileInput.files || !fileInput.files.length) && !urlLines.length)) {
-        return showToast('نام، کلمات کلیدی و حداقل یک فایل یا لینک عکس وارد کنید!', true);
+      const files = stagedQueues.lib.map(x => x.file);
+
+      if (!name || !keywords || (!files.length && !urlLines.length)) {
+        return showToast('نام مدل، کلمات کلیدی و حداقل یک فایل یا لینک عکس انتخاب کنید!', true);
       }
+      if (_uploadBusy) return showToast('آپلود دیگری در حال انجام است، چند لحظه صبر کنید...', true);
+
       const btn = document.getElementById('lib-add-btn');
-      btn.disabled = true; btn.textContent = '⏳ در حال آپلود عکس‌ها...';
+      btn.disabled = true; btn.textContent = '⏳ در حال فشرده‌سازی و آپلود...';
+      _uploadBusy = true;
+
       try {
         let paths = [...urlLines];
-        if (fileInput.files && fileInput.files.length) {
-          const files = Array.from(fileInput.files);
-          for (let i = 0; i < files.length; i++) {
-            showToast(`⏳ آپلود عکس ${i + 1} از ${files.length} به بانک...`);
-            const path = await uploadImageToGitHub(files[i], 'lib');
-            paths.push(path);
-          }
+        for (let i = 0; i < files.length; i++) {
+          setProgressUI('lib', true, `در حال فشرده‌سازی و آپلود عکس ${i + 1} از ${files.length}...`, ((i + 0.35) / (files.length + 1)) * 100);
+          const path = await uploadImageToGitHub(files[i], 'lib');
+          paths.push(path);
+          setProgressUI('lib', true, `عکس ${i + 1} از ${files.length} آپلود شد ✅`, ((i + 1) / (files.length + 1)) * 100);
         }
         paths = Array.from(new Set(paths));
-        state.carLibrary.unshift({ id: 'lib_' + Date.now(), name, keywords, imagePath: paths[0], images: paths });
-        await saveRepoData(`Add multi-angle library: ${name} (${paths.length} photos)`);
+
+        setProgressUI('lib', true, 'در حال ذخیره در سایت...', 92);
+        state.carLibrary.unshift({
+          id: 'lib_' + Date.now(),
+          name,
+          keywords,
+          displayMode,
+          imagePath: paths[0],
+          images: paths
+        });
+        await saveRepoData(`Add library: ${name} (${paths.length} photos, ${displayMode})`);
+
         document.getElementById('lib-name').value = '';
         document.getElementById('lib-keywords').value = '';
         document.getElementById('lib-url').value = '';
-        fileInput.value = '';
+        clearStagedFiles('lib');
+        setProgressUI('lib', false);
         renderAll();
-        showToast(`⚡ عالی! «${name}» با ${paths.length} زاویه به بانک عکس اضافه شد!`);
-      } catch (e) { showToast(e.message, true); }
-      finally { btn.disabled = false; btn.textContent = '⚡ ذخیره در بانک عکس (چندزاویه‌ای) و اعمال خودکار'; }
+        showToast(`⚡ عالی! «${name}» با ${paths.length} عکس به بانک اضافه و روی سایت اعمال شد!`);
+      } catch (e) {
+        setProgressUI('lib', false);
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ ذخیره در بانک عکس و اعمال خودکار روی سایت';
+        _uploadBusy = false;
+      }
     }
 
-    async function appendLibraryPhotos(itemId, input) {
-      if (!input.files || !input.files.length) return;
-      const item = state.carLibrary.find(i => i.id === itemId);
+    function triggerLibPhotoAppend(itemId) {
+      if (_uploadBusy) return showToast('لطفاً صبر کنید آپلود قبلی تمام شود...', true);
+      _activeAppendLibId = itemId;
+      openPicker('global-lib-append-input');
+    }
+
+    async function handleGlobalLibAppend(input) {
+      if (!input.files || !input.files.length || !_activeAppendLibId) return;
+      const item = state.carLibrary.find(i => i.id === _activeAppendLibId);
       if (!item) return;
+      _uploadBusy = true;
       try {
         const files = Array.from(input.files);
         const imgs = getItemImagesList(item, 'imagePath', 'images');
         for (let i = 0; i < files.length; i++) {
-          showToast(`⏳ آپلود زاویه ${i + 1} از ${files.length}...`);
+          setProgressUI('lib', true, `افزودن عکس ${i + 1} از ${files.length} به «${item.name}»...`, ((i + 0.4) / (files.length + 1)) * 100);
+          showToast(`⏳ آپلود عکس ${i + 1} از ${files.length}...`);
           const path = await uploadImageToGitHub(files[i], 'lib');
           imgs.push(path);
         }
         item.images = Array.from(new Set(imgs));
         item.imagePath = item.images[0] || '';
-        input.value = '';
         await saveRepoData(`Append photos to library ${item.name}`);
+        setProgressUI('lib', false);
         renderAll();
-        showToast(`✅ ${files.length} زاویه جدید به «${item.name}» اضافه شد!`);
+        showToast(`✅ ${files.length} عکس جدید به «${item.name}» اضافه شد!`);
+      } catch (e) {
+        setProgressUI('lib', false);
+        showToast(e.message, true);
+      } finally {
+        input.value = '';
+        _activeAppendLibId = null;
+        _uploadBusy = false;
+      }
+    }
+
+    async function toggleLibraryDisplayMode(itemId) {
+      const item = state.carLibrary.find(i => i.id === itemId);
+      if (!item) return;
+      item.displayMode = item.displayMode === 'variants' ? 'angles' : 'variants';
+      renderAll();
+      try {
+        await saveRepoData(`Toggle library display mode ${item.name}`);
+        showToast(item.displayMode === 'variants'
+          ? '🎲 حالت «چند مدل متفاوت» فعال شد (هر آگهی عکس متفاوت می‌گیرد)!'
+          : '🔄 حالت «چندزاویه‌ای ورق‌زدنی» فعال شد!');
       } catch (e) { showToast(e.message, true); }
     }
 
@@ -2714,7 +3026,7 @@
     }
 
     async function deleteLibraryItem(id) {
-      if (!confirm('این مدل با همه زوایایش از بانک حذف شود؟')) return;
+      if (!confirm('این مدل با همه عکس‌هایش از بانک حذف شود؟')) return;
       state.carLibrary = state.carLibrary.filter(i => i.id !== id);
       renderAll();
       try { await saveRepoData(`Delete library ${id}`); showToast('⚡ حذف شد.'); }
@@ -2832,6 +3144,8 @@
         showToast('⚡ تمام اطلاعات سایت فوراً ذخیره و منتشر شد!');
       } catch (e) { showToast(e.message, true); }
     }
+
+    initDropzones();
 
     if (cfg && cfg.user && cfg.repo && cfg.ghToken) {
       fetchRepoData().then(() => {

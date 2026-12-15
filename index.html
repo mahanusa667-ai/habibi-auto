@@ -56,13 +56,14 @@
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
     }
 
-    html { scroll-behavior: smooth; background: var(--bg-0); }
+    html { scroll-behavior: smooth; background: var(--bg-0); overflow-anchor: none; }
 
     body {
       background: var(--bg-0);
       color: var(--text-1);
       min-height: 100vh;
       overflow-x: hidden;
+      overflow-anchor: none;
       line-height: 1.65;
       position: relative;
       transition: background-color 0.35s ease, color 0.35s ease;
@@ -597,7 +598,7 @@
     }
     .btn-outline-lux:hover { border-color: var(--gold); color: var(--gold); }
 
-    .studio-pedestal { position: relative; z-index: 2; min-height: 350px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .studio-pedestal { position: relative; z-index: 2; height: 365px; display: flex; align-items: center; justify-content: center; cursor: pointer; contain: layout paint; }
     .pedestal-halo { position: absolute; width: 86%; aspect-ratio: 16/10; border-radius: 50%; background: radial-gradient(circle, var(--gold-soft) 0%, transparent 66%); filter: blur(26px); z-index: 1; }
     .pedestal-ring { position: absolute; bottom: 14px; width: 82%; height: 34px; border-radius: 50%; border: 1px solid var(--gold-border); background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, transparent 75%); opacity: 0.7; z-index: 1; }
     .pedestal-img { position: relative; z-index: 2; width: 100%; max-height: 375px; object-fit: contain; border-radius: 22px; filter: drop-shadow(0 28px 38px rgba(0, 0, 0, 0.74)); transition: transform 0.5s var(--ease-out); pointer-events: none; }
@@ -696,7 +697,7 @@
     }
     .car-card:hover { transform: translateY(-6px); border-color: var(--gold-border); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48); }
 
-    .card-visual { position: relative; height: 204px; background: radial-gradient(circle at 50% 60%, var(--gold-soft), transparent 68%), var(--bg-2); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--stroke); }
+    .card-visual { position: relative; height: 210px; background: radial-gradient(circle at 50% 60%, var(--gold-soft), transparent 68%), var(--bg-2); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--stroke); contain: layout paint; }
     .card-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
     .car-card:hover .card-visual img { transform: scale(1.06); }
 
@@ -1440,6 +1441,97 @@
     }
 
 
+    /* ==================== GPU STACKED PAGE-TURN LAYERS (ZERO REFLOW / ZERO SCROLL JUMP) ==================== */
+    .card-layers {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .card-layer-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06) translate3d(-14px, 0, 0);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+    .card-layer-img.active {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+      z-index: 2;
+    }
+    .car-card:hover .card-layer-img.active {
+      transform: scale(1.05) translate3d(0, 0, 0);
+    }
+
+    /* Hero multi-angle stacked layers inside fixed pedestal */
+    .hero-layers {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-layer-img {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 22px;
+      filter: drop-shadow(0 28px 38px rgba(0, 0, 0, 0.74));
+      opacity: 0;
+      transform: scale(0.94) translate3d(-18px, 0, 0);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+    .hero-layer-img.active {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+      z-index: 2;
+    }
+    .studio-pedestal:hover .hero-layer-img.active {
+      transform: scale(1.03) translate3d(0, -4px, 0);
+    }
+
+    /* Subtle Bottom Angle Progress Hairline on Cards */
+    .card-flip-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 7;
+      display: flex;
+      gap: 3px;
+      padding: 0 2px;
+      background: rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .card-flip-seg {
+      flex: 1;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 99px;
+      transition: background 0.35s ease;
+    }
+    .card-flip-seg.active {
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      box-shadow: 0 0 8px var(--gold);
+    }
+
     /* ==================== MULTI-ANGLE GALLERY (CARDS + DETAIL CAROUSEL + LIGHTBOX) ==================== */
     .card-angle-nav {
       position: absolute;
@@ -1554,6 +1646,9 @@
       position: relative;
     }
 
+    .dg-slide {
+      cursor: zoom-in;
+    }
     .dg-slide img {
       width: 100%;
       max-height: 360px;
@@ -1810,7 +1905,7 @@
       .pill-control { font-size: 10.5px; padding: 5px 10px; }
 
       .stage-slide { grid-template-columns: 1fr; padding: 30px 14px 16px; gap: 14px; }
-      .studio-pedestal { order: -1; min-height: 195px; }
+      .studio-pedestal { order: -1; height: 215px; min-height: 215px; }
       .pedestal-img { max-height: 215px; }
       .pedestal-empty { height: 185px; }
       .editorial-card { padding: 16px; border-radius: 20px; }
@@ -2319,6 +2414,7 @@
     let isHoverPaused = false;
 
     let isDragging = false;
+    let heroDidDrag = false;
     let startX = 0, startY = 0, deltaX = 0, dragLockedHorizontal = false;
 
     function showToast(msg) {
@@ -2420,36 +2516,107 @@
       }
     }
 
+    // Precomputed deterministic slot map so multiple cars matching the same keyword (e.g. 5 Sorens)
+    // NEVER show the exact same picture — each gets a distinct model/starting angle!
+    let carPhotoSlotMap = new Map();
+
+    function rebuildCarPhotoSlots() {
+      carPhotoSlotMap = new Map();
+      const groupCounters = new Map();
+      const ordered = getSortedByNewest(allPosts);
+
+      for (const post of ordered) {
+        const key = getBestLibraryMatchKey(post);
+        if (!key) continue;
+        const slot = groupCounters.get(key) || 0;
+        carPhotoSlotMap.set(String(post.id), slot);
+        groupCounters.set(key, slot + 1);
+      }
+    }
+
+    function getMatchingLibraryEntries(post) {
+      if (!post || !carLibrary.length) return { bestLen: 0, entries: [], matchKey: '' };
+      const hay = normalizeFa((post.title || '') + ' ' + (post.details || '') + ' ' + (post.rawText || ''));
+      let bestLen = 0;
+      const scored = [];
+
+      for (const item of carLibrary) {
+        const kws = (item.keywords || item.name || '').split(/[,،\n]+/);
+        let itemBest = 0;
+        let itemKw = '';
+        for (const rawKw of kws) {
+          const kw = normalizeFa(rawKw);
+          if (kw.length >= 2 && hay.includes(kw) && kw.length > itemBest) {
+            itemBest = kw.length;
+            itemKw = kw;
+          }
+        }
+        if (itemBest > 0) {
+          scored.push({ item, len: itemBest, kw: itemKw });
+          if (itemBest > bestLen) bestLen = itemBest;
+        }
+      }
+
+      if (!bestLen) return { bestLen: 0, entries: [], matchKey: '' };
+      // Keep ALL library entries tied at the highest keyword specificity (e.g., 3 different Soren models!)
+      const topEntries = scored.filter(s => s.len === bestLen).map(s => s.item);
+      const topKw = scored.find(s => s.len === bestLen)?.kw || '';
+      return { bestLen, entries: topEntries, matchKey: topKw };
+    }
+
+    function getBestLibraryMatchKey(post) {
+      return getMatchingLibraryEntries(post).matchKey;
+    }
+
+    function rotateArray(arr, shift) {
+      if (!arr || arr.length <= 1) return arr || [];
+      const n = arr.length;
+      const s = ((shift % n) + n) % n;
+      return arr.slice(s).concat(arr.slice(0, s));
+    }
+
     function resolveCarImages(post) {
       if (!post) return [];
       const unique = (arr) => Array.from(new Set(arr.filter(Boolean)));
-      // 1. Check car-specific exception photos first (customImages array + customImage)
+
+      // 1. Car-specific exception photos always take priority
       const customList = [];
       if (Array.isArray(post.customImages)) customList.push(...post.customImages);
       if (post.customImage) customList.unshift(post.customImage);
       const cleanCustom = unique(customList);
       if (cleanCustom.length) return cleanCustom;
 
-      // 2. Match from Photo Library (supports multi-angle item.images + item.imagePath)
-      const hay = normalizeFa((post.title || '') + ' ' + (post.details || '') + ' ' + (post.rawText || ''));
-      let bestItem = null, bestLen = 0;
-      for (const item of carLibrary) {
-        const kws = (item.keywords || item.name || '').split(/[,،\n]+/);
-        for (const rawKw of kws) {
-          const kw = normalizeFa(rawKw);
-          if (kw.length >= 2 && hay.includes(kw) && kw.length > bestLen) {
-            bestLen = kw.length;
-            bestItem = item;
-          }
-        }
+      // 2. Smart Library matching with multi-variant distribution!
+      const { entries } = getMatchingLibraryEntries(post);
+      if (!entries.length) return [];
+
+      const slot = carPhotoSlotMap.has(String(post.id))
+        ? carPhotoSlotMap.get(String(post.id))
+        : (Math.abs(Number(post.id) || 0));
+
+      // Case A: User created MULTIPLE separate library entries for the same keyword (e.g. "سورن ۱", "سورن ۲", "سورن ۳")
+      // Each Soren listing gets its OWN distinct entry so they never all look the same!
+      const chosenEntry = entries[slot % entries.length];
+      const libList = [];
+      if (Array.isArray(chosenEntry.images)) libList.push(...chosenEntry.images);
+      if (chosenEntry.imagePath) libList.unshift(chosenEntry.imagePath);
+      const cleanLib = unique(libList);
+      if (!cleanLib.length) return [];
+
+      // Case B: User put multiple different models inside ONE library entry with mode === 'variants'
+      // Each car gets a DIFFERENT photo from the pool (or rotated starting photo)!
+      if (chosenEntry.displayMode === 'variants' && cleanLib.length > 1) {
+        const pickIdx = Math.floor(slot / entries.length) % cleanLib.length;
+        return [cleanLib[pickIdx]];
       }
-      if (bestItem) {
-        const libList = [];
-        if (Array.isArray(bestItem.images)) libList.push(...bestItem.images);
-        if (bestItem.imagePath) libList.unshift(bestItem.imagePath);
-        return unique(libList);
+
+      // Default ('angles' / smart multi-angle): rotate starting angle across different listings of the same car
+      // so Car #1 starts on angle 1, Car #2 on angle 2, etc., while ALL angles stay flippable!
+      if (entries.length === 1 && cleanLib.length > 1) {
+        return rotateArray(cleanLib, slot);
       }
-      return [];
+
+      return cleanLib;
     }
 
     function resolveCarImage(post) {
@@ -2723,13 +2890,15 @@
               </div>
             </div>
 
-            <div class="studio-pedestal" onclick="if(!isDragging) openCarDetail(${car.id})">
+            <div class="studio-pedestal" data-hero-car="${car.id}" data-hero-angle="0" onclick="if(!heroDidDrag) openCarDetail(${car.id})">
               ${car.sold ? `<div class="sold-ribbon">${soldLabel}</div>` : ''}
-              ${imgs.length > 1 ? `<div class="hero-angle-pill">📷 ${toPersianDigits(imgs.length)} زاویه • کلیک برای ورق زدن</div>` : ''}
+              ${imgs.length > 1 ? `<div class="hero-angle-pill" id="hero-ang-pill-${car.id}">📷 ۱ / ${toPersianDigits(imgs.length)} زاویه</div>` : ''}
               <div class="pedestal-halo"></div>
               <div class="pedestal-ring"></div>
-              ${imgUrl
-                ? `<img src="${imgUrl}" alt="${car.title}" class="pedestal-img" draggable="false" onerror="imgFallback(this, '${imgUrl}')" />`
+              ${imgs.length
+                ? `<div class="hero-layers">
+                    ${imgs.map((src, i) => `<img src="${src}" alt="${car.title}" class="hero-layer-img ${i === 0 ? 'active' : ''}" draggable="false" onerror="imgFallback(this, '${src}')" />`).join('')}
+                   </div>`
                 : `
                   <div class="pedestal-empty">
                     <svg width="102" height="50" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--gold);">
@@ -2768,14 +2937,14 @@
     }
 
     function centerActiveThumbSafely(activeIndex) {
+      // Strictly horizontal-only scroll on the thumb rail — never touches window scrollY!
       const rail = document.getElementById('hero-thumbs');
-      if (!rail) return;
+      if (!rail || rail.scrollWidth <= rail.clientWidth) return;
       const items = rail.querySelectorAll('.thumb-item');
       const target = items[activeIndex];
       if (!target) return;
-      const scrollTarget = target.offsetLeft - (rail.clientWidth / 2) + (target.clientWidth / 2);
-      try { rail.scrollTo({ left: scrollTarget, behavior: 'smooth' }); }
-      catch (e) { rail.scrollLeft = scrollTarget; }
+      const targetLeft = target.offsetLeft - (rail.clientWidth / 2) + (target.clientWidth / 2);
+      rail.scrollLeft = targetLeft;
     }
 
     function updateDeckPosition(animate = true) {
@@ -2788,12 +2957,10 @@
       document.querySelectorAll('.stage-slide').forEach((el, idx) => el.classList.toggle('is-active', idx === currentSlide));
       document.querySelectorAll('.stage-seg').forEach((seg, idx) => {
         seg.classList.remove('active', 'done');
-        const fill = seg.querySelector('.stage-seg-fill');
-        fill.style.animation = 'none';
-        void fill.offsetWidth;
-        fill.style.animation = '';
         if (idx < currentSlide) seg.classList.add('done');
-        else if (idx === currentSlide) seg.classList.add('active');
+        else if (idx === currentSlide) {
+          requestAnimationFrame(() => seg.classList.add('active'));
+        }
       });
 
       document.querySelectorAll('.thumb-item').forEach((el, idx) => el.classList.toggle('active', idx === currentSlide));
@@ -2845,6 +3012,7 @@
       const onStart = (x, y) => {
         if (!totalSlides || totalSlides < 2) return;
         isDragging = true;
+        heroDidDrag = false;
         dragLockedHorizontal = false;
         startX = x; startY = y; deltaX = 0;
         syncAutoplayState();
@@ -2875,12 +3043,16 @@
       const onEnd = () => {
         if (!isDragging) return;
         const moved = deltaX;
+        heroDidDrag = Math.abs(moved) > 12;
+        isDragging = false;
+        deltaX = 0;
         track.classList.remove('dragging');
         const threshold = Math.min(80, (viewport.offsetWidth || 320) * 0.15);
         if (moved < -threshold) currentSlide = (currentSlide + 1) % totalSlides;
         else if (moved > threshold) currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-        updateDeckPosition(true);
-        setTimeout(() => { isDragging = false; deltaX = 0; syncAutoplayState(); }, 60);
+        if (heroDidDrag) updateDeckPosition(true);
+        syncAutoplayState();
+        setTimeout(() => { heroDidDrag = false; }, 120);
       };
 
       track.addEventListener('touchstart', e => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
@@ -2945,9 +3117,11 @@
 
         return `
           <article class="car-card" onclick="openCarDetail(${car.id})">
-            <div class="card-visual" data-car-id="${car.id}" data-img-idx="0">
-              ${imgUrl
-                ? `<img id="card-img-${car.id}" src="${imgUrl}" alt="${car.title}" loading="lazy" onerror="imgFallback(this, '${imgUrl}')" />`
+            <div class="card-visual" data-car-id="${car.id}" data-img-idx="0" data-img-count="${imgs.length}" onmouseenter="this.dataset.paused='1'" onmouseleave="this.dataset.paused='0'">
+              ${imgs.length
+                ? `<div class="card-layers" id="card-layers-${car.id}">
+                    ${imgs.map((src, i) => `<img src="${src}" alt="${car.title}" loading="${i === 0 ? 'lazy' : 'eager'}" class="card-layer-img ${i === 0 ? 'active' : ''}" onerror="imgFallback(this, '${src}')" />`).join('')}
+                   </div>`
                 : `<span style="font-size:48px;opacity:0.8;">🚘</span>`
               }
               <div class="card-float-badges">
@@ -2955,11 +3129,14 @@
                 ${specs.year !== 'ثبت در آگهی' ? `<span class="badge-gold-glass">📅 ${specs.year}</span>` : ''}
               </div>
               ${hasMulti && !car.sold ? `
-                <button class="card-angle-nav prev" onclick="event.stopPropagation(); stepCardAngle(${car.id}, -1)" aria-label="عکس قبلی">❯</button>
-                <button class="card-angle-nav next" onclick="event.stopPropagation(); stepCardAngle(${car.id}, 1)" aria-label="عکس بعدی">❮</button>
+                <button type="button" class="card-angle-nav prev" onclick="event.stopPropagation(); stepCardAngle(${car.id}, -1, true)" aria-label="عکس قبلی">❯</button>
+                <button type="button" class="card-angle-nav next" onclick="event.stopPropagation(); stepCardAngle(${car.id}, 1, true)" aria-label="عکس بعدی">❮</button>
                 <span class="card-photo-count" id="card-cnt-${car.id}">📷 ۱ / ${toPersianDigits(imgs.length)}</span>
                 <div class="card-angle-dots" id="card-dots-${car.id}">
-                  ${imgs.map((_, i) => `<span class="card-dot ${i === 0 ? 'active' : ''}" onclick="event.stopPropagation(); setCardAngle(${car.id}, ${i})"></span>`).join('')}
+                  ${imgs.map((_, i) => `<span class="card-dot ${i === 0 ? 'active' : ''}" onclick="event.stopPropagation(); setCardAngle(${car.id}, ${i}, true)"></span>`).join('')}
+                </div>
+                <div class="card-flip-bar" id="card-bar-${car.id}">
+                  ${imgs.map((_, i) => `<span class="card-flip-seg ${i === 0 ? 'active' : ''}"></span>`).join('')}
                 </div>
               ` : ''}
               ${car.sold ? `
@@ -2991,40 +3168,86 @@
       }).join('');
     }
 
-    function setCardAngle(carId, newIdx) {
-      const car = allPosts.find(p => String(p.id) === String(carId));
-      if (!car) return;
-      const imgs = resolveCarImages(car);
-      if (imgs.length < 2) return;
-      const idx = ((newIdx % imgs.length) + imgs.length) % imgs.length;
+    function setCardAngle(carId, newIdx, userTriggered = false) {
       const visual = document.querySelector(`.card-visual[data-car-id="${carId}"]`);
-      const imgEl = document.getElementById(`card-img-${carId}`);
+      const layersBox = document.getElementById(`card-layers-${carId}`);
+      if (!visual || !layersBox) return;
+      const layerImgs = layersBox.querySelectorAll('.card-layer-img');
+      if (layerImgs.length < 2) return;
+
+      const idx = ((newIdx % layerImgs.length) + layerImgs.length) % layerImgs.length;
+      visual.dataset.imgIdx = String(idx);
+      if (userTriggered) visual.dataset.pauseUntil = String(Date.now() + 9000);
+
+      // Pure GPU opacity + transform swap — ZERO layout change, ZERO scroll jump!
+      layerImgs.forEach((img, i) => img.classList.toggle('active', i === idx));
+
       const cntEl = document.getElementById(`card-cnt-${carId}`);
       const dotsEl = document.getElementById(`card-dots-${carId}`);
-      if (visual) visual.dataset.imgIdx = String(idx);
-      if (imgEl) {
-        imgEl.style.opacity = '0.45';
-        imgEl.dataset.fallbackTried = '';
-        imgEl.onerror = () => imgFallback(imgEl, imgs[idx]);
-        imgEl.src = imgs[idx];
-        requestAnimationFrame(() => { imgEl.style.opacity = '1'; });
-      }
-      if (cntEl) cntEl.textContent = `📷 ${toPersianDigits(idx + 1)} / ${toPersianDigits(imgs.length)}`;
-      if (dotsEl) {
-        dotsEl.querySelectorAll('.card-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
-      }
+      const barEl = document.getElementById(`card-bar-${carId}`);
+      if (cntEl) cntEl.textContent = `📷 ${toPersianDigits(idx + 1)} / ${toPersianDigits(layerImgs.length)}`;
+      if (dotsEl) dotsEl.querySelectorAll('.card-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+      if (barEl) barEl.querySelectorAll('.card-flip-seg').forEach((s, i) => s.classList.toggle('active', i === idx));
     }
 
-    function stepCardAngle(carId, delta) {
+    function stepCardAngle(carId, delta, userTriggered = false) {
       const visual = document.querySelector(`.card-visual[data-car-id="${carId}"]`);
       const cur = visual ? Number(visual.dataset.imgIdx || 0) : 0;
-      setCardAngle(carId, cur + delta);
+      setCardAngle(carId, cur + delta, userTriggered);
+    }
+
+    // Gentle, Staggered Auto-Flip Ticker for Multi-Photo Cars on Main Page & Active Hero Slide
+    // Uses pure CSS opacity/transform transitions inside fixed boxes -> 0% chance of scrolling page up!
+    let autoFlipTick = 0;
+    function startGentleCardAutoFlip() {
+      setInterval(() => {
+        if (document.hidden) return;
+        if (document.getElementById('car-detail-modal').classList.contains('open')) return;
+        if (document.getElementById('lightbox-modal').classList.contains('open')) return;
+        autoFlipTick++;
+
+        // 1. Gently flip active Hero slide's angles every ~3.4s
+        if (isHeroInViewport && !isDragging) {
+          const activeSlide = document.querySelector('.stage-slide.is-active .studio-pedestal');
+          if (activeSlide) {
+            const heroImgs = activeSlide.querySelectorAll('.hero-layer-img');
+            if (heroImgs.length > 1) {
+              const cur = Number(activeSlide.dataset.heroAngle || 0);
+              const next = (cur + 1) % heroImgs.length;
+              activeSlide.dataset.heroAngle = String(next);
+              heroImgs.forEach((im, i) => im.classList.toggle('active', i === next));
+              const cid = activeSlide.dataset.heroCar;
+              const pill = cid ? document.getElementById(`hero-ang-pill-${cid}`) : null;
+              if (pill) pill.textContent = `📷 ${toPersianDigits(next + 1)} / ${toPersianDigits(heroImgs.length)} زاویه`;
+            }
+          }
+        }
+
+        // 2. Staggered gentle flip on visible inventory cards (only cards currently in viewport!)
+        const now = Date.now();
+        const visuals = document.querySelectorAll('.card-visual');
+        visuals.forEach((v, cardPos) => {
+          const cnt = Number(v.dataset.imgCount || 0);
+          if (cnt < 2) return;
+          if (v.dataset.paused === '1') return;
+          if (v.dataset.pauseUntil && Number(v.dataset.pauseUntil) > now) return;
+          // Stagger so cards flip gracefully one after another instead of all at once!
+          if ((autoFlipTick + cardPos) % 2 !== 0) return;
+
+          const rect = v.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
+          const cur = Number(v.dataset.imgIdx || 0);
+          setCardAngle(v.dataset.carId, cur + 1, false);
+        });
+      }, 3200);
     }
 
     // ==================== CINEMATIC DETAIL MULTI-ANGLE GALLERY ENGINE ====================
     let detailImgs = [];
     let detailImgIdx = 0;
-    let dgDragging = false, dgStartX = 0, dgStartY = 0, dgDeltaX = 0, dgLockedH = false;
+    let dgDragging = false, dgDidDrag = false, dgStartX = 0, dgStartY = 0, dgDeltaX = 0, dgLockedH = false;
+    let dgGlobalBound = false;
 
     function updateDetailGallery(animate = true) {
       const track = document.getElementById('dg-track');
@@ -3049,55 +3272,68 @@
       goDetailImg(detailImgIdx + delta);
     }
 
-    function bindDetailGallerySwipe() {
+    function dgOnMove(x, y, e) {
+      if (!dgDragging) return;
       const stage = document.getElementById('dg-stage');
       const track = document.getElementById('dg-track');
-      if (!stage || !track || detailImgs.length < 2) return;
+      if (!stage || !track) return;
+      const dx = x - dgStartX;
+      const dy = y - dgStartY;
+      if (!dgLockedH) {
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+          dgDragging = false;
+          track.classList.remove('dragging');
+          return;
+        }
+        if (Math.abs(dx) > 8) dgLockedH = true;
+      }
+      if (dgLockedH) {
+        if (e && e.cancelable) e.preventDefault();
+        dgDeltaX = dx;
+        const pct = (dgDeltaX / (stage.offsetWidth || 1)) * 100;
+        track.style.transform = `translate3d(${(-detailImgIdx * 100) + pct}%, 0, 0)`;
+      }
+    }
+
+    function dgOnEnd() {
+      if (!dgDragging) return;
+      const stage = document.getElementById('dg-stage');
+      const track = document.getElementById('dg-track');
+      const moved = dgDeltaX;
+      dgDidDrag = Math.abs(moved) > 12;
+      dgDragging = false;
+      dgDeltaX = 0;
+      if (track) track.classList.remove('dragging');
+      const threshold = Math.min(64, ((stage && stage.offsetWidth) || 300) * 0.14);
+      if (moved < -threshold) detailImgIdx = (detailImgIdx + 1) % detailImgs.length;
+      else if (moved > threshold) detailImgIdx = (detailImgIdx - 1 + detailImgs.length) % detailImgs.length;
+      if (dgDidDrag) updateDetailGallery(true);
+      setTimeout(() => { dgDidDrag = false; }, 120);
+    }
+
+    function bindDetailGallerySwipe() {
+      const track = document.getElementById('dg-track');
+      if (!track || detailImgs.length < 2) return;
 
       const onStart = (x, y) => {
         dgDragging = true;
+        dgDidDrag = false;
         dgLockedH = false;
         dgStartX = x; dgStartY = y; dgDeltaX = 0;
         track.classList.add('dragging');
       };
-      const onMove = (x, y, e) => {
-        if (!dgDragging) return;
-        const dx = x - dgStartX;
-        const dy = y - dgStartY;
-        if (!dgLockedH) {
-          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
-            dgDragging = false;
-            track.classList.remove('dragging');
-            return;
-          }
-          if (Math.abs(dx) > 8) dgLockedH = true;
-        }
-        if (dgLockedH) {
-          if (e && e.cancelable) e.preventDefault();
-          dgDeltaX = dx;
-          const pct = (dgDeltaX / (stage.offsetWidth || 1)) * 100;
-          track.style.transform = `translate3d(${(-detailImgIdx * 100) + pct}%, 0, 0)`;
-        }
-      };
-      const onEnd = () => {
-        if (!dgDragging) return;
-        const moved = dgDeltaX;
-        track.classList.remove('dragging');
-        const threshold = Math.min(64, (stage.offsetWidth || 300) * 0.14);
-        if (moved < -threshold) detailImgIdx = (detailImgIdx + 1) % detailImgs.length;
-        else if (moved > threshold) detailImgIdx = (detailImgIdx - 1 + detailImgs.length) % detailImgs.length;
-        updateDetailGallery(true);
-        setTimeout(() => { dgDragging = false; dgDeltaX = 0; }, 50);
-      };
 
       track.addEventListener('touchstart', e => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-      track.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
-      track.addEventListener('touchend', onEnd);
+      track.addEventListener('touchmove', e => dgOnMove(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+      track.addEventListener('touchend', dgOnEnd);
       track.addEventListener('mousedown', e => { if (!e.target.closest('button')) onStart(e.clientX, e.clientY); });
-      const moveWin = e => onMove(e.clientX, e.clientY, e);
-      const upWin = () => onEnd();
-      window.addEventListener('mousemove', moveWin);
-      window.addEventListener('mouseup', upWin);
+
+      // Attach global mouse listeners ONLY ONCE (zero leak!)
+      if (!dgGlobalBound) {
+        dgGlobalBound = true;
+        window.addEventListener('mousemove', e => dgOnMove(e.clientX, e.clientY, e));
+        window.addEventListener('mouseup', dgOnEnd);
+      }
     }
 
     function openCarDetail(carId) {
@@ -3130,7 +3366,7 @@
             ` : ''}
             <div class="dg-track" id="dg-track">
               ${detailImgs.map((src, i) => `
-                <div class="dg-slide ${i === 0 ? 'active' : ''}" onclick="if(!dgDragging && Math.abs(dgDeltaX) < 6) openLightboxGallery(detailImgs, ${i})">
+                <div class="dg-slide ${i === 0 ? 'active' : ''}" onclick="if(!dgDidDrag) openLightboxGallery(detailImgs, ${i})">
                   <img src="${src}" alt="${car.title} - زاویه ${i + 1}" draggable="false" onerror="imgFallback(this, '${src}')" />
                 </div>
               `).join('')}
@@ -3328,7 +3564,7 @@
     function applyDataState(data) {
       if (!data) return;
       const incomingTs = Number(data._updatedAt || 0);
-      if (currentUpdatedAt && incomingTs && incomingTs < currentUpdatedAt) return;
+      if (currentUpdatedAt && incomingTs && incomingTs <= currentUpdatedAt) return;
       if (incomingTs) currentUpdatedAt = incomingTs;
 
       const nonCarRe = /(?:channel\s*created|channel\s*photo|لینک\s*کانال|لینک\s*واتساپ|لینک\s*ایتا|rubika\.ir|eitaa\.com|chat\.whatsapp\.com|باسلام\s*خدمت|با\s*سلام\s*خدمت|لازم\s*به\s*ذکر\s*است|نکات\s*قابل\s*توجه|کلیه\s*معاملات\s*این\s*مجموعه|ارادتمند\s*حبیبی|قدردان\s*حضورتان|تعهد\s*و\s*مسئولیتی\s*ندارد|کارشناس\s*فروش\s*مجموعه\s*:)/i;
@@ -3342,6 +3578,7 @@
 
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
 
+      rebuildCarPhotoSlots();
       applySettings();
       buildDeck();
       renderGrid();
@@ -3414,6 +3651,7 @@
     initHeroVisibilityWatcher();
     initSwipeGestures();
     initScrollReveal();
+    startGentleCardAutoFlip();
     loadShowroomData();
   </script>
 </body>
