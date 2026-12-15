@@ -33,6 +33,16 @@ jobs:
           FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
           EN_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
+          CAR_MODELS_RE = re.compile(
+              r"(?:اطلس|دنا|کوییک|کوئیک|ساینا|شاهین|تارا|سهند|ریرا|ری\s*را|سورن|پارس|پژو|207|206|405|رانا|سمند|تیبا|پراید|آریسان|اریسان|نیسان|وانت|رسپکت|هایما|فیدلیتی|دیگنیتی|لاماری|فونیکس|تیگو|آریزو|اریزو|ام\s*وی\s*ام|mvm|x22|x33|x55|جک|کی\s*ام\s*سی|kmc|چانگان|مزدا|تویوتا|کیا|هیوندای|بستیون|هونگچی|لوکانو|اکستریم|بک|کرولا|لوین|کمری|سانتافه|توسان|اسپورتیج|سوناتا|النترا|اکسنت|سراتو|اپتیما|چری|فردا|sx5|t5|swm|لیفان|برلیانس|ال\s*90|تندر|ساندرو|مگان|کولیوس|تالیسمان|داستر|جتا|هوندا|سوزوکی|میتسوبیشی|بی\s*ام\s*و|بنز|پورشه|لکسوس|مرسدس|آئودی|فولکس|جیلی|هاوال|گک|امپو|امکو|آریا|کادنزا|کونا|یاریس|راوفور|لندکروز|پرادو|پیکاپ|کلوت|فوتون|کاپرا|آمیکو|زامیاد|پادرا|کارا|دیما|تیگو\s*7|تیگو\s*8|آریزو\s*5|آریزو\s*6|آریزو\s*8|fx|207i|slx|tu5|tu3|ef7|xu7|آی\s*ایکس|ix35|ix45|تاراو|جک\s*s5|جک\s*s3|جک\s*j4|جک\s*j7|هیوندا|بنلی|مگان)",
+              re.I
+          )
+
+          NON_CAR_BLACKLIST_RE = re.compile(
+              r"(?:channel\s*created|channel\s*photo|channel\s*name|لینک\s*کانال|لینک\s*واتساپ|لینک\s*ایتا|لینک\s*روبیکا|rubika\.ir|eitaa\.com|chat\.whatsapp\.com|باسلام\s*خدمت|با\s*سلام\s*خدمت|همکاران\s*و\s*مشتریان|لازم\s*به\s*ذکر\s*است|نکات\s*قابل\s*توجه|کلیه\s*معاملات\s*این\s*مجموعه|عواقب\s*آن\s*بر\s*عهده|مورد\s*تایید\s*اینجانب|ارادتمند\s*حبیبی|قدردان\s*حضورتان|تعهد\s*و\s*مسئولیتی\s*ندارد|قبل\s*از\s*خروج\s*از\s*پارکینگ|کارشناس\s*فروش\s*مجموعه\s*:|مدیریت\s*و\s*امور\s*مالی\s*:|اسناد\s*و\s*مدارک\s*:|کلیه\s*خودرو\s*های\s*این\s*مجموعه\s*به\s*شرط|بروزرسانی\s*سایت|سایت\s*در\s*حال\s*اپدیت|عید\s*مبارک|تسلیت|سال\s*نو\s*مبارک|تعطیل\s*می\s*باشد|تعطیل\s*است)",
+              re.I
+          )
+
           def to_en(s):
               return (s or "").translate(EN_DIGITS)
 
@@ -41,9 +51,26 @@ jobs:
 
           def norm_fa(s):
               s = to_en(s).lower()
-              for a, b in [("ي", "ی"), ("ك", "ک"), ("ئ", "ی"), ("ؤ", "و"), ("ة", "ه")]:
+              for a, b in [("ي", "ی"), ("ك", "ک"), ("ئ", "ی"), ("ؤ", "و"), ("ة", "ه"), ("\u200c", " ")]:
                   s = s.replace(a, b)
               return re.sub(r"\s+", " ", s).strip()
+
+          def is_real_car_listing(text):
+              n = norm_fa(text)
+              if len(n) < 5:
+                  return False
+              if NON_CAR_BLACKLIST_RE.search(n):
+                  return False
+              # Reject multi-URL social directory posts
+              if len(re.findall(r"https?://", n)) >= 2:
+                  return False
+              # Must mention an actual car model/brand
+              if not CAR_MODELS_RE.search(n):
+                  return False
+              # Reject very long essay/rules posts that don't have multiple checkmark listings
+              if len(n) > 420 and len(re.findall(r"[✓✔✅]", text or "")) < 2:
+                  return False
+              return True
 
           def is_sold_phrase(s):
               n = norm_fa(s)
@@ -66,6 +93,8 @@ jobs:
               if re.match(r"^\d{1,5}(\.\d)?[kKmM]?$", to_en(t)):
                   return True
               if re.match(r"^فروش خودرو\s*[\"«(].*[\"»)]$", t):
+                  return True
+              if re.match(r"^https?://t\.me/Gallerykhodro_HaBiBi/?$", t, re.I):
                   return True
               return False
 
@@ -91,6 +120,9 @@ jobs:
               parts = re.split(r'(?=<div class="tgme_widget_message\b)', html_text)
               messages = []
               for chunk in parts[1:]:
+                  # Skip Telegram service messages (Channel created, Channel photo updated, Pinned message...)
+                  if "service_message" in chunk[:220]:
+                      continue
                   m_post = re.search(r'data-post="([^"]+)"', chunk)
                   if not m_post or "/" not in m_post.group(1):
                       continue
@@ -176,11 +208,8 @@ jobs:
               if not raw_lines:
                   return [], []
               cleaned = "\n".join(raw_lines).strip()
-              if re.search(r"کلیه خودرو\s*های این مجموعه به شرط کارشناسی", cleaned):
-                  return [], []
-              if "مدیریت و امور مالی" in cleaned and "اسناد و مدارک" in cleaned:
-                  return [], []
 
+              # Pure SOLD reply
               if (msg["reply_msg_id"] or msg["reply_text"]) and is_sold_phrase(cleaned):
                   return [], [{
                       "target_msg_id": msg["reply_msg_id"],
@@ -189,12 +218,10 @@ jobs:
                       "timestamp": msg["unix_ms"]
                   }]
 
-              has_car_hint = bool(re.search(
-                  r"(?:40[0-9]|140[0-9]|برج|سفید|مشکی|رینگ|دنا|اطلس|کوییک|سورن|رسپکت|پژو|207|206|پارس|تارا|شاهین|ساینا|رانا|هایما|فیدلیتی|تیگو|جک|کی\s*ام\s*سی|چانگان|سهند|دیگنیتی|لاماری|فونیکس)",
-                  norm_fa(cleaned)
-              ))
-              if is_sold_phrase(cleaned) and not has_car_hint:
+              # Strict car-only filter: reject announcements, social links, channel created, etc.
+              if not is_real_car_listing(cleaned):
                   return [], []
+
               if re.search(r"(^|\s)#?(حذف|پاک\s*شد)(\s|$)", cleaned):
                   return [], []
 
@@ -234,6 +261,8 @@ jobs:
 
               cars = []
               for sub_idx, seg in enumerate(segs):
+                  if not is_real_car_listing(seg):
+                      continue
                   s_lines = [l.strip() for l in seg.splitlines() if l.strip()]
                   if not s_lines:
                       continue
@@ -372,9 +401,13 @@ jobs:
               for i, old in enumerate(old_posts):
                   if i in used_old:
                       continue
+                  # Drop any previously imported non-car junk!
+                  old_blob = f"{old.get('title','')} {old.get('details','')} {old.get('rawText','')}"
+                  if not old.get("manual") and not is_real_car_listing(old_blob):
+                      continue
                   old_parent = old.get("parentTgMsgId") or old.get("tgMsgId")
                   is_sample = old.get("id") in (1001, 1002, 1003)
-                  if not is_sample and (not old_parent or (min_tg_id and old_parent < min_tg_id)):
+                  if not is_sample and (old.get("manual") or not old_parent or (min_tg_id and old_parent < min_tg_id)):
                       final_posts.append(old)
 
               for sig in remaining_signals:
@@ -396,7 +429,7 @@ jobs:
               data["_updatedAt"] = int(time.time() * 1000)
               with open(DATA_FILE, "w", encoding="utf-8") as f:
                   json.dump(data, f, ensure_ascii=False, indent=2)
-              print(f"Synced {len(final_posts)} cars successfully!")
+              print(f"Synced {len(final_posts)} real cars cleanly!")
 
           if __name__ == "__main__":
               run_sync()
