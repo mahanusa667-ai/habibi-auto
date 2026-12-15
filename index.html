@@ -2,912 +2,1131 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دفتر فروش خودرو خانم حبیبی | فروش انواع خودرو صفر و کارکرده</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050608" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>اتوگالری خانم حبیبی | ویترین آنلاین خودرو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-void: #06080b;
-      --bg-base: #0a0d12;
-      --bg-surface: #10151d;
-      --bg-elevated: #161d28;
-      --glass-card: rgba(16, 22, 31, 0.84);
-      --border-line: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(212, 175, 55, 0.42);
-      --gold: #d4af37;
-      --gold-light: #f3d266;
-      --gold-glow: rgba(212, 175, 55, 0.18);
+      --bg-0: #050608;
+      --bg-1: #0a0c10;
+      --bg-2: #11151d;
+      --bg-3: #181e2a;
+      --surface-glass: rgba(17, 21, 29, 0.72);
+      --surface-glass-strong: rgba(14, 18, 25, 0.9);
+      --stroke: rgba(255, 255, 255, 0.08);
+      --stroke-light: rgba(255, 255, 255, 0.14);
+      --gold: #d9b45b;
+      --gold-bright: #f6dc92;
+      --gold-soft: rgba(217, 180, 91, 0.14);
+      --gold-border: rgba(217, 180, 91, 0.4);
       --emerald: #10b981;
-      --emerald-dark: #059669;
-      --telegram: #24a1de;
-      --danger: #ef4444;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --emerald-glow: rgba(16, 185, 129, 0.32);
+      --tg: #2aabee;
+      --red: #f43f5e;
+      --text-1: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #8b98ad;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-0);
+    }
 
     body {
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      background: var(--bg-0);
+      color: var(--text-1);
       min-height: 100vh;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 175, 55, 0.12), transparent),
-        radial-gradient(circle at 12% 35%, rgba(16, 185, 129, 0.04), transparent 35%),
-        linear-gradient(180deg, #07090d 0%, #0a0d12 100%);
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* Ambient Animated Luxury Backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% -15%, rgba(217, 180, 91, 0.14), transparent 65%),
+        radial-gradient(circle at 88% 28%, rgba(42, 171, 238, 0.07), transparent 40%),
+        radial-gradient(circle at 10% 72%, rgba(16, 185, 129, 0.06), transparent 42%),
+        linear-gradient(180deg, #050608 0%, #090b10 55%, #050608 100%);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 180, 91, 0.09) 0%, transparent 70%);
+      filter: blur(45px);
+      top: -120px;
+      right: -100px;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-80px, 60px) scale(1.15); }
+    }
+
+    /* Fine Noise Texture */
+    .noise-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.025;
+      pointer-events: none;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
     }
 
     a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; }
 
-    /* Top Utility Bar */
-    .utility-bar {
-      background: var(--bg-void);
-      border-bottom: 1px solid var(--border-line);
-      padding: 7px 20px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-0); }
+    ::-webkit-scrollbar-thumb { background: rgba(217, 180, 91, 0.3); border-radius: 99px; }
 
-    .utility-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .live-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #e2e8f0;
-      font-weight: 500;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald);
-      animation: pulseGlow 2s infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
-    }
-
-    .utility-contacts {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .utility-contacts a {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--text-secondary);
-      transition: 0.2s;
-    }
-
-    .utility-contacts a:hover { color: var(--gold-light); }
-
-    /* Main Header */
-    .navbar {
+    /* ==================== FLOATING HEADER ==================== */
+    .header-wrap {
       position: sticky;
       top: 0;
-      z-index: 60;
-      background: rgba(10, 13, 18, 0.88);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-line);
+      z-index: 80;
+      padding: 12px 18px 0;
+      transition: padding 0.3s var(--ease-spring);
     }
 
-    .nav-container {
+    .header-bar {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 14px 20px;
+      background: rgba(11, 14, 20, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--stroke-light);
+      border-radius: 20px;
+      padding: 11px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
     }
 
-    .brand {
+    .brand-box {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
     }
 
-    .brand-emblem {
-      width: 50px;
-      height: 50px;
+    .brand-crest {
+      width: 44px;
+      height: 44px;
       border-radius: 14px;
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.04));
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.14);
+      background: linear-gradient(145deg, rgba(246, 220, 146, 0.24), rgba(217, 180, 91, 0.04));
+      border: 1px solid var(--gold-border);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 8px 20px rgba(217, 180, 91, 0.14);
     }
 
-    .brand-title h1 {
-      font-size: 18px;
+    .brand-meta { min-width: 0; }
+
+    .brand-meta h1 {
+      font-size: 16.5px;
       font-weight: 900;
-      letter-spacing: -0.2px;
-      background: linear-gradient(90deg, #ffffff 30%, var(--gold-light) 100%);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: linear-gradient(95deg, #ffffff 30%, var(--gold-bright) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .brand-title span {
-      display: block;
-      font-size: 12px;
-      color: var(--gold);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .nav-menu {
+    .brand-sub-row {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-top: 1px;
     }
 
-    .nav-menu a {
-      padding: 6px 2px;
-      transition: 0.2s;
-      position: relative;
+    .live-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
     }
 
-    .nav-menu a:hover, .nav-menu a.active {
-      color: var(--gold-light);
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.75); opacity: 0.4; }
     }
 
-    .nav-menu a.active::after {
-      content: "";
-      position: absolute;
-      bottom: -2px;
-      right: 0;
-      left: 0;
-      height: 2px;
-      background: var(--gold);
-      border-radius: 2px;
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--stroke);
+      padding: 4px;
+      border-radius: 14px;
     }
 
-    .nav-cta-group {
+    .desktop-nav a {
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-3);
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .desktop-nav a:hover, .desktop-nav a.active {
+      color: #06080b;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    }
+
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
-    .nav-phone-pill {
-      display: flex;
+    .btn-ghost-phone {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 9px 14px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-line);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--stroke-light);
+      font-size: 13.5px;
       font-weight: 800;
-      font-size: 14.5px;
       color: #fff;
       direction: ltr;
-      transition: 0.2s;
+      transition: 0.25s;
     }
 
-    .nav-phone-pill:hover {
+    .btn-ghost-phone:hover {
       border-color: var(--gold);
-      color: var(--gold-light);
+      color: var(--gold-bright);
     }
 
-    .nav-tg-btn {
-      display: flex;
+    .btn-tg-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 15px;
+      gap: 9px;
+      padding: 8px 14px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(36, 161, 222, 0.24), rgba(36, 161, 222, 0.08));
-      border: 1px solid rgba(36, 161, 222, 0.5);
-      transition: 0.2s;
+      background: linear-gradient(135deg, rgba(42, 171, 238, 0.25), rgba(42, 171, 238, 0.08));
+      border: 1px solid rgba(42, 171, 238, 0.5);
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: 0.25s var(--ease-spring);
     }
 
-    .nav-tg-btn:hover {
-      background: rgba(36, 161, 222, 0.32);
-      transform: translateY(-1px);
+    .btn-tg-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(42, 171, 238, 0.34);
+      box-shadow: 0 8px 22px rgba(42, 171, 238, 0.24);
     }
 
-    .nav-tg-text {
-      text-align: right;
-      line-height: 1.25;
-    }
-
-    .nav-tg-text strong {
-      display: block;
-      font-size: 13px;
-      color: #7dd3fc;
-    }
-
-    .nav-tg-text small {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* Official Guarantee Ticker */
-    .guarantee-strip {
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.05));
-      border-bottom: 1px solid var(--border-gold);
-      padding: 10px 20px;
-    }
-
-    .guarantee-inner {
+    /* ==================== ANNOUNCEMENT TICKER ==================== */
+    .ticker-wrap {
       max-width: 1360px;
-      margin: 0 auto;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
+
+    .ticker-pill {
+      background: linear-gradient(90deg, rgba(217, 180, 91, 0.05), rgba(217, 180, 91, 0.13), rgba(217, 180, 91, 0.05));
+      border: 1px solid rgba(217, 180, 91, 0.28);
+      border-radius: 14px;
+      padding: 9px 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      font-size: 13.5px;
+      font-size: 12.5px;
+      color: var(--text-2);
       text-align: center;
     }
 
-    .guarantee-inner strong { color: var(--gold-light); }
-
-    .guarantee-badge {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
+    .ticker-tag {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #06080b;
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
     }
 
-    /* HERO SHOWROOM STAGE */
-    .hero-wrapper {
+    /* ==================== INTERACTIVE SWIPEABLE SHOWROOM DECK ==================== */
+    .showcase-section {
       max-width: 1360px;
-      margin: 26px auto 48px;
-      padding: 0 20px;
+      margin: 22px auto 46px;
+      padding: 0 18px;
     }
 
-    .showroom-stage {
-      position: relative;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.24);
-      background:
-        radial-gradient(circle at 28% 46%, rgba(212, 175, 55, 0.11), transparent 46%),
-        radial-gradient(circle at 75% 20%, rgba(255, 255, 255, 0.04), transparent 45%),
-        linear-gradient(145deg, #121822 0%, #090c11 58%, #10151e 100%);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
-      min-height: 520px;
+    .showcase-top-bar {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* Subtle architectural grid lines in showroom */
-    .showroom-stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 44px 44px;
-      pointer-events: none;
-    }
-
-    .hero-main-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.02fr 1.18fr;
       align-items: center;
-      gap: 28px;
-      padding: 38px 60px 24px;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .showcase-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .swipe-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-3);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--stroke);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    .swipe-hint-pill .hand-anim {
+      display: inline-block;
+      animation: swipeHand 2.2s ease-in-out infinite;
+    }
+
+    @keyframes swipeHand {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-6px); }
+    }
+
+    /* Main Swipe Viewport */
+    .deck-viewport {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid rgba(217, 180, 91, 0.25);
+      background:
+        radial-gradient(circle at 25% 35%, rgba(217, 180, 91, 0.12), transparent 48%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.06), transparent 45%),
+        linear-gradient(155deg, #121722 0%, #090c12 58%, #0e131d 100%);
+      box-shadow:
+        0 32px 75px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Progress Bar across top of deck */
+    .deck-progress-bars {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      left: 18px;
+      z-index: 20;
+      display: flex;
+      gap: 6px;
+    }
+
+    .prog-segment {
       flex: 1;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      cursor: pointer;
     }
 
-    /* Glass Spec Card */
-    .spec-glass-card {
-      background: var(--glass-card);
-      backdrop-filter: blur(22px);
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+      border-radius: 99px;
+      transition: width 0.15s linear;
+    }
+
+    .prog-segment.done .prog-fill { width: 100%; }
+    .prog-segment.active .prog-fill {
+      animation: fillSegment 6.5s linear forwards;
+    }
+
+    .deck-viewport.paused .prog-segment.active .prog-fill {
+      animation-play-state: paused;
+    }
+
+    @keyframes fillSegment {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Draggable Track */
+    .deck-track {
+      display: flex;
+      direction: ltr; /* Math simplicity for translateX */
+      transition: transform 0.6s var(--ease-spring);
+      will-change: transform;
+      cursor: grab;
+    }
+
+    .deck-track.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    .deck-slide {
+      min-width: 100%;
+      direction: rtl;
+      padding: 46px 58px 28px;
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      align-items: center;
+      gap: 32px;
+      position: relative;
+    }
+
+    /* Slide Enter Micro-Animations */
+    .deck-slide .slide-info-card,
+    .deck-slide .slide-visual-stage {
+      opacity: 0.45;
+      transform: scale(0.96);
+      transition: opacity 0.55s var(--ease-spring), transform 0.65s var(--ease-spring);
+    }
+
+    .deck-slide.is-active .slide-info-card,
+    .deck-slide.is-active .slide-visual-stage {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Left Info Glass Panel */
+    .slide-info-card {
+      background: rgba(13, 17, 24, 0.72);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-top-color: rgba(212, 175, 55, 0.35);
-      border-radius: 22px;
-      padding: 28px 30px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border-top-color: rgba(246, 220, 146, 0.35);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.52);
     }
 
-    .status-chip-row {
+    .card-badges-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
       margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
-    .status-chip {
+    .pill-status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #34d399;
       padding: 5px 13px;
-      border-radius: 999px;
+      border-radius: 99px;
       font-size: 12px;
       font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #34d399;
     }
 
-    .status-chip.sold {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #f87171;
+    .pill-status.sold {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fb7185;
     }
 
-    .time-chip {
-      font-size: 12px;
-      color: var(--text-muted);
+    .pill-time {
+      font-size: 11.5px;
+      color: var(--text-3);
       background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--stroke);
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
     }
 
-    .car-headline {
-      font-size: 28px;
+    .slide-car-title {
+      font-size: clamp(22px, 2.5vw, 30px);
       font-weight: 900;
-      color: #fff;
       line-height: 1.35;
-      margin-bottom: 12px;
+      color: #fff;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
     }
 
-    .car-headline .verified-tick {
+    .slide-car-title .tick-accent {
       color: var(--emerald);
-      margin-left: 7px;
+      margin-left: 6px;
     }
 
-    .spec-tags-wrap {
+    .spec-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 7px;
+      margin-bottom: 18px;
     }
 
-    .spec-tag {
+    .spec-chip {
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.09);
       color: #e2e8f0;
       padding: 5px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 12.5px;
       font-weight: 600;
     }
 
-    .delivery-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .specialist-bar {
+    .agent-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 0;
-      border-top: 1px solid var(--border-line);
-      border-bottom: 1px solid var(--border-line);
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--stroke);
       margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
-    .specialist-info {
+    .agent-identity {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .specialist-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(212, 175, 55, 0.15);
-      border: 1px solid var(--border-gold);
+    .agent-badge-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(217, 180, 91, 0.25), rgba(217, 180, 91, 0.05));
+      border: 1px solid var(--gold-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 17px;
     }
 
-    .specialist-info div strong {
+    .agent-identity strong {
       display: block;
       font-size: 14px;
+      font-weight: 800;
       color: #fff;
     }
 
-    .specialist-info div small {
+    .agent-identity small {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--gold);
+      font-weight: 600;
     }
 
-    .specialist-number {
-      font-size: 16.5px;
+    .agent-tel-display {
+      font-size: 16px;
       font-weight: 900;
       color: var(--emerald);
       direction: ltr;
     }
 
-    .action-buttons-row {
+    .cta-stack {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .btn-call-now {
-      flex: 1.2;
-      min-width: 185px;
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+    .btn-emerald-main {
+      flex: 1.4;
+      min-width: 210px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
       color: #fff;
       font-weight: 800;
-      font-size: 14px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      display: flex;
+      font-size: 13.5px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
-      transition: 0.2s;
+      box-shadow: 0 10px 26px var(--emerald-glow);
+      transition: transform 0.25s var(--ease-spring), filter 0.25s;
     }
 
-    .btn-call-now:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-emerald-main:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
 
-    .btn-tg-view {
-      background: rgba(36, 161, 222, 0.14);
-      border: 1px solid rgba(36, 161, 222, 0.45);
-      color: #7dd3fc;
+    .btn-glass-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--stroke-light);
+      color: #e2e8f0;
       font-weight: 700;
-      font-size: 13.5px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      display: flex;
+      font-size: 13px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: 0.2s;
     }
 
-    .btn-tg-view:hover { background: rgba(36, 161, 222, 0.26); }
-
-    .btn-inquiry {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-line);
-      color: #e2e8f0;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: 0.2s;
+    .btn-glass-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
     }
 
-    .btn-inquiry:hover { border-color: var(--gold); color: var(--gold-light); }
-
-    /* Showroom Visual Stage */
-    .car-stage-visual {
+    /* Visual Car Stage */
+    .slide-visual-stage {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 320px;
+      min-height: 330px;
       cursor: zoom-in;
     }
 
-    .stage-spotlight {
+    .studio-ring {
       position: absolute;
-      width: 85%;
-      height: 85%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 68%);
-      filter: blur(18px);
+      width: 82%;
+      aspect-ratio: 16 / 10;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 180, 91, 0.18) 0%, transparent 68%);
+      filter: blur(22px);
       z-index: 1;
     }
 
-    .stage-floor-reflection {
+    .studio-shadow {
       position: absolute;
-      bottom: 6px;
-      width: 88%;
-      height: 34px;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(212, 175, 55, 0.16) 55%, transparent 80%);
-      filter: blur(6px);
+      bottom: 8px;
+      width: 84%;
+      height: 28px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(217, 180, 91, 0.14) 55%, transparent 80%);
+      filter: blur(7px);
       z-index: 1;
     }
 
-    /* Smart Adaptive Image Frame: works for transparent PNG cutouts AND full photos! */
-    .hero-car-photo {
+    .stage-car-img {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-height: 350px;
+      max-height: 360px;
       object-fit: contain;
-      border-radius: 18px;
-      filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.78));
-      transition: transform 0.35s ease;
+      border-radius: 20px;
+      filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.8));
+      transition: transform 0.5s var(--ease-spring);
+      pointer-events: none;
     }
 
-    .car-stage-visual:hover .hero-car-photo {
-      transform: scale(1.02);
+    .slide-visual-stage:hover .stage-car-img {
+      transform: scale(1.035) translateY(-4px);
     }
 
-    .hero-empty-frame {
+    .empty-studio-card {
       position: relative;
       z-index: 2;
       width: 100%;
       height: 300px;
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
-      border: 1px dashed rgba(212, 175, 55, 0.38);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+      border: 1px dashed rgba(217, 180, 91, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      color: var(--text-muted);
-      padding: 24px;
       text-align: center;
+      padding: 24px;
     }
 
-    .sold-ribbon-hero {
+    .sold-stamp-lg {
       position: absolute;
-      top: 16px;
-      left: 16px;
-      z-index: 5;
-      background: linear-gradient(135deg, #dc2626, #991b1b);
+      top: 14px;
+      left: 14px;
+      z-index: 6;
+      background: linear-gradient(135deg, #e11d48, #9f1239);
       color: #fff;
       font-weight: 900;
-      font-size: 17px;
-      padding: 8px 20px;
-      border-radius: 10px;
-      border: 1px solid #fca5a5;
+      font-size: 16px;
+      padding: 7px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       transform: rotate(-7deg);
-      box-shadow: 0 12px 28px rgba(220, 38, 38, 0.5);
+      box-shadow: 0 12px 26px rgba(225, 29, 72, 0.5);
     }
 
-    .stage-arrow {
+    /* Floating Side Arrows */
+    .deck-nav-btn {
       position: absolute;
-      top: 44%;
+      top: 46%;
       transform: translateY(-50%);
-      z-index: 15;
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(12, 16, 23, 0.88);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
+      z-index: 25;
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: rgba(10, 13, 19, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
       font-size: 18px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: 0.2s;
+      transition: all 0.25s var(--ease-spring);
     }
 
-    .stage-arrow:hover {
-      background: var(--gold);
+    .deck-nav-btn:hover {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #06080b;
+      transform: translateY(-50%) scale(1.06);
     }
 
-    .stage-arrow.right { right: 14px; }
-    .stage-arrow.left { left: 14px; }
+    .deck-nav-btn.prev { right: 14px; }
+    .deck-nav-btn.next { left: 14px; }
 
-    /* Bottom Thumbnails Dock */
-    .thumbs-dock {
-      position: relative;
-      z-index: 3;
-      padding: 14px 28px 20px;
+    /* Bottom Dock inside Deck */
+    .deck-bottom-dock {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(6, 8, 12, 0.72);
+      padding: 14px 24px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex-wrap: wrap;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(6, 8, 11, 0.65);
     }
 
-    .thumbs-track {
+    .thumb-rail {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       overflow-x: auto;
-      padding-bottom: 4px;
       flex: 1;
+      scrollbar-width: none;
     }
+    .thumb-rail::-webkit-scrollbar { display: none; }
 
-    .thumb-tile {
-      min-width: 235px;
+    .thumb-chip {
+      min-width: 215px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-line);
+      border: 1px solid var(--stroke);
       border-radius: 14px;
-      padding: 9px 12px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.25s var(--ease-spring);
     }
 
-    .thumb-tile.active, .thumb-tile:hover {
+    .thumb-chip.active, .thumb-chip:hover {
       border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(217, 180, 91, 0.11);
+      transform: translateY(-2px);
     }
 
-    .thumb-tile img, .thumb-icon-box {
-      width: 60px;
-      height: 44px;
+    .thumb-chip img, .thumb-fallback {
+      width: 56px;
+      height: 42px;
       border-radius: 9px;
       object-fit: cover;
-      background: #171e29;
+      background: #171e2b;
       flex-shrink: 0;
     }
 
-    .thumb-info { overflow: hidden; }
-    .thumb-info h4 { font-size: 12.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .thumb-info p { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .thumb-info span { font-size: 11px; color: var(--emerald); display: block; margin-top: 2px; font-weight: 600; }
+    .thumb-copy { overflow: hidden; }
+    .thumb-copy h4 { font-size: 12px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .thumb-copy span { font-size: 11px; color: var(--emerald); display: block; margin-top: 2px; font-weight: 600; }
 
-    .counter-pill {
+    .deck-counter {
       font-size: 13px;
-      font-weight: 800;
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--border-gold);
-      padding: 7px 15px;
-      border-radius: 11px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 7px 14px;
+      border-radius: 12px;
       direction: ltr;
+      flex-shrink: 0;
     }
 
-    /* Sections */
-    .section-wrap {
+    /* ==================== SECTION WRAPPERS & SCROLL REVEAL ==================== */
+    .container {
       max-width: 1360px;
-      margin: 0 auto 60px;
-      padding: 0 20px;
+      margin: 0 auto 58px;
+      padding: 0 18px;
     }
 
-    .section-head {
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sec-header {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 22px;
+    .sec-title-group small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .sec-title-group h2 {
+      font-size: clamp(20px, 2.2vw, 25px);
       font-weight: 900;
       color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .section-heading::before {
-      content: "";
-      width: 5px;
-      height: 26px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, var(--gold-light), var(--gold));
-    }
-
-    .controls-row {
+    /* Search & Filter Toolbar */
+    .toolbar-panel {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      width: 100%;
+      margin-bottom: 22px;
     }
 
-    .search-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-line);
-      color: #fff;
-      padding: 10px 15px;
-      border-radius: 12px;
-      font-size: 13.5px;
+    .search-field-wrap {
+      position: relative;
+      flex: 1;
       min-width: 240px;
-      outline: none;
     }
-    .search-box:focus { border-color: var(--gold); }
 
-    .chip-filter {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-line);
-      color: var(--text-muted);
-      padding: 9px 15px;
-      border-radius: 11px;
-      font-size: 13px;
+    .search-field-wrap span {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-2);
+      border: 1px solid var(--stroke-light);
+      color: #fff;
+      padding: 12px 42px 12px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      outline: none;
+      transition: 0.25s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217, 180, 91, 0.14);
+    }
+
+    .filter-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .f-chip {
+      background: var(--bg-2);
+      border: 1px solid var(--stroke);
+      color: var(--text-3);
+      padding: 10px 15px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .f-chip.active, .f-chip:hover {
+      background: linear-gradient(135deg, rgba(246, 220, 146, 0.18), rgba(217, 180, 91, 0.08));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-2);
+      border: 1px solid var(--stroke);
+      padding: 4px;
+      border-radius: 13px;
+      gap: 4px;
+    }
+
+    .v-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-3);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .chip-filter.active, .chip-filter:hover {
-      background: rgba(212, 175, 55, 0.15);
-      border-color: var(--border-gold);
-      color: var(--gold-light);
+    .v-btn.active {
+      background: var(--gold);
+      color: #06080b;
     }
 
-    /* Inventory Grid */
-    .inventory-grid {
+    /* ==================== INVENTORY CARDS (GRID & SWIPE RAIL) ==================== */
+    .cars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 20px;
     }
 
-    .vehicle-card {
-      background: linear-gradient(160deg, var(--bg-surface), #0c1017);
-      border: 1px solid var(--border-line);
-      border-radius: 20px;
-      padding: 16px;
+    .cars-grid.swipe-mode {
       display: flex;
-      gap: 15px;
-      align-items: stretch;
-      transition: 0.25s;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 16px;
+      padding-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .vehicle-card:hover {
-      border-color: var(--border-gold);
-      transform: translateY(-3px);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
-    }
-
-    .vehicle-thumb {
-      width: 140px;
-      min-height: 118px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: radial-gradient(circle, #18202c, #0a0d12);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      position: relative;
+    .cars-grid.swipe-mode .bento-car-card {
+      min-width: 82vw;
+      max-width: 360px;
+      scroll-snap-align: center;
       flex-shrink: 0;
+    }
+
+    .bento-car-card {
+      background: linear-gradient(165deg, rgba(20, 25, 36, 0.92), rgba(11, 14, 20, 0.96));
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease-spring), border-color 0.3s, box-shadow 0.35s;
+      position: relative;
+    }
+
+    .bento-car-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-border);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    .bento-media {
+      position: relative;
+      height: 195px;
+      background:
+        radial-gradient(circle at 50% 60%, rgba(217, 180, 91, 0.12), transparent 68%),
+        linear-gradient(180deg, #151b26 0%, #0b0e14 100%);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       cursor: zoom-in;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .vehicle-thumb img {
+    .bento-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.45s var(--ease-spring);
     }
 
-    .sold-overlay-mini {
+    .bento-car-card:hover .bento-media img {
+      transform: scale(1.05);
+    }
+
+    .bento-time-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(5, 6, 8, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .bento-sold-cover {
       position: absolute;
       inset: 0;
-      background: rgba(185, 28, 28, 0.82);
-      color: #fff;
-      font-weight: 900;
-      font-size: 14px;
+      background: rgba(159, 18, 57, 0.76);
+      backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: 0.5px;
     }
 
-    .vehicle-body {
-      flex: 1;
+    .bento-body {
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      flex: 1;
+      gap: 14px;
     }
 
-    .vehicle-body h3 {
-      font-size: 16.5px;
-      font-weight: 800;
+    .bento-body h3 {
+      font-size: 17px;
+      font-weight: 900;
       color: #fff;
+      margin-bottom: 6px;
     }
 
-    .vehicle-body p {
+    .bento-body p {
       font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.65;
+      color: var(--text-3);
+      line-height: 1.75;
     }
 
-    .vehicle-bottom {
+    .bento-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 9px;
+      gap: 10px;
+      padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .agent-link {
+    .bento-agent {
       font-size: 12.5px;
       font-weight: 700;
-      color: #e2e8f0;
+      color: var(--text-2);
     }
 
-    .agent-link span {
+    .bento-agent strong {
+      display: block;
       color: var(--emerald);
+      font-size: 13.5px;
       direction: ltr;
-      display: inline-block;
-      margin-right: 4px;
+      text-align: right;
     }
 
-    .call-mini-pill {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.38);
+    .bento-inquiry-btn {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.45);
       color: #34d399;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    /* DEPARTMENTS & TEAM DIRECTORY */
-    .departments-grid {
+    .bento-inquiry-btn:hover {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    /* ==================== TEAM & DEPARTMENTS BENTO ==================== */
+    .dept-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
     }
 
     .dept-card {
-      background: linear-gradient(155deg, var(--bg-surface), #0b0f15);
-      border: 1px solid var(--border-line);
+      background: linear-gradient(160deg, var(--bg-2), #0b0e14);
+      border: 1px solid var(--stroke);
       border-top: 2px solid var(--gold);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 24px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 16px;
+      transition: 0.3s var(--ease-spring);
     }
 
-    .dept-header {
+    .dept-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-3px);
+    }
+
+    .dept-top {
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
-    .dept-icon {
+    .dept-ico {
       width: 48px;
       height: 48px;
-      border-radius: 14px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--border-gold);
+      border-radius: 15px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -915,341 +1134,511 @@
       flex-shrink: 0;
     }
 
-    .dept-header span {
-      font-size: 12.5px;
-      color: var(--gold-light);
-      font-weight: 700;
+    .dept-top small {
       display: block;
+      font-size: 12px;
+      color: var(--gold-bright);
+      font-weight: 700;
     }
 
-    .dept-header h3 {
+    .dept-top h3 {
       font-size: 18px;
       font-weight: 900;
       color: #fff;
-      margin-top: 2px;
     }
 
-    .dept-phones {
+    .dept-links {
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .dept-phone-btn {
+    .dept-tel-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 13px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-line);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 14px;
+      border: 1px solid var(--stroke);
+      font-size: 13.5px;
       font-weight: 700;
       transition: 0.2s;
     }
 
-    .dept-phone-btn:hover {
+    .dept-tel-row:hover {
       border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.08);
+      background: rgba(16, 185, 129, 0.09);
     }
 
-    .dept-phone-btn strong {
+    .dept-tel-row strong {
       color: var(--emerald);
       direction: ltr;
       font-size: 15px;
     }
 
-    /* Inspection & Address Cards */
-    .info-dual-grid {
+    /* Address & Info Bento */
+    .address-bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
     }
 
-    .luxury-info-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-line);
-      border-radius: 20px;
+    .glass-info-panel {
+      background: linear-gradient(155deg, var(--bg-2), #0a0d13);
+      border: 1px solid var(--stroke);
+      border-radius: 22px;
       padding: 26px;
     }
 
-    .luxury-info-card h3 {
-      color: var(--gold-light);
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 12px;
+    .glass-info-panel h3 {
+      font-size: 17.5px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .luxury-info-card p {
-      color: var(--text-secondary);
-      font-size: 14px;
+    .glass-info-panel p {
+      font-size: 13.5px;
+      color: var(--text-2);
       line-height: 1.9;
     }
 
-    .map-links-row {
+    .map-btn-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
       margin-top: 16px;
     }
 
-    .map-pill {
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      padding: 8px 14px;
-      border-radius: 10px;
+    .map-action {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      padding: 9px 15px;
+      border-radius: 12px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       transition: 0.2s;
     }
 
-    .map-pill:hover {
+    .map-action:hover {
       background: var(--gold);
       color: #06080b;
     }
 
     /* Footer */
     footer {
-      background: var(--bg-void);
-      border-top: 1px solid var(--border-line);
-      padding: 36px 20px;
+      border-top: 1px solid var(--stroke);
+      background: #040507;
+      padding: 36px 20px 44px;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--text-3);
       font-size: 13px;
     }
 
-    .footer-chips {
+    .footer-phones-wrap {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin: 16px 0;
     }
 
-    .footer-chip {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      padding: 8px 15px;
+    .f-phone-pill {
+      background: var(--bg-2);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      padding: 7px 14px;
       border-radius: 11px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
-    /* Modals & Lightbox */
-    .modal-backdrop {
+    /* ==================== ADAPTIVE MODAL / MOBILE BOTTOM SHEET ==================== */
+    .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(8px);
-      z-index: 120;
-      display: none;
+      z-index: 150;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-spring);
     }
-    .modal-backdrop.open { display: flex; }
 
-    .modal-card {
-      background: #121822;
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      max-width: 460px;
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-card {
+      background: linear-gradient(165deg, #151b26, #0c1018);
+      border: 1px solid var(--gold-border);
+      border-radius: 26px;
+      max-width: 440px;
       width: 100%;
       padding: 26px;
       text-align: center;
+      transform: translateY(28px) scale(0.96);
+      transition: transform 0.4s var(--ease-spring);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
     }
 
-    .modal-card h3 { color: var(--gold-light); margin-bottom: 10px; font-size: 19px; }
-    .modal-card p { color: var(--text-secondary); font-size: 14px; line-height: 1.75; margin-bottom: 18px; }
-    .modal-btns { display: flex; flex-direction: column; gap: 10px; }
+    .sheet-backdrop.open .sheet-card {
+      transform: translateY(0) scale(1);
+    }
 
-    .lightbox-img {
-      max-width: 92vw;
+    .sheet-grab-handle {
+      display: none;
+      width: 44px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 16px;
+    }
+
+    .sheet-card h3 {
+      color: var(--gold-bright);
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .sheet-card p {
+      color: var(--text-2);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .sheet-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lightbox-photo {
+      max-width: 94vw;
       max-height: 86vh;
-      border-radius: 16px;
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      border-radius: 20px;
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
+      transform: scale(0.92);
+      transition: transform 0.35s var(--ease-spring);
     }
 
-    @media (max-width: 980px) {
-      .hero-main-grid { grid-template-columns: 1fr; padding: 24px 20px 18px; }
-      .car-stage-visual { order: -1; min-height: 220px; }
-      .nav-menu { display: none; }
-      .inventory-grid { grid-template-columns: 1fr; }
+    .sheet-backdrop.open .lightbox-photo {
+      transform: scale(1);
+    }
+
+    /* ==================== MOBILE FLOATING APP DOCK (AUTO-ACTIVATED ON PHONES) ==================== */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      right: 14px;
+      left: 14px;
+      z-index: 100;
+      background: rgba(13, 17, 24, 0.88);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 8px 10px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.78);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 14px;
+      color: var(--text-3);
+      font-size: 10.5px;
+      font-weight: 700;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dock-item .d-ico { font-size: 18px; line-height: 1; }
+
+    .dock-item.active, .dock-item:active {
+      color: var(--gold-bright);
+      background: rgba(217, 180, 91, 0.14);
+    }
+
+    .dock-item.call-highlight {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+
+    /* ==================== RESPONSIVE MAGIC (MOBILE APP MODE) ==================== */
+    @media (max-width: 960px) {
+      body { padding-bottom: 88px; }
+      .desktop-nav, .btn-ghost-phone { display: none; }
+      .mobile-dock { display: grid; }
+
+      .header-wrap { padding: 10px 12px 0; }
+      .header-bar { padding: 10px 12px; border-radius: 16px; }
+      .brand-crest { width: 38px; height: 38px; border-radius: 12px; }
+      .brand-meta h1 { font-size: 14.5px; }
+      .btn-tg-pill { padding: 7px 11px; font-size: 11.5px; }
+
+      .ticker-wrap { padding: 0 12px; }
+      .showcase-section, .container { padding: 0 12px; }
+
+      .deck-viewport { border-radius: 24px; }
+      .deck-slide {
+        grid-template-columns: 1fr;
+        padding: 32px 16px 18px;
+        gap: 16px;
+      }
+
+      .slide-visual-stage {
+        order: -1;
+        min-height: 205px;
+      }
+
+      .stage-car-img { max-height: 225px; }
+      .empty-studio-card { height: 195px; }
+
+      .slide-info-card {
+        padding: 18px;
+        border-radius: 20px;
+      }
+
+      .slide-car-title { font-size: 21px; }
+
+      .deck-nav-btn {
+        top: 132px;
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        font-size: 15px;
+      }
+      .deck-nav-btn.prev { right: 10px; }
+      .deck-nav-btn.next { left: 10px; }
+
+      .deck-bottom-dock { padding: 12px 14px 14px; }
+      .thumb-chip { min-width: 185px; }
+
+      /* Bottom Sheet Modal on Mobile */
+      .sheet-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .sheet-card {
+        max-width: 100%;
+        border-radius: 26px 26px 0 0;
+        border-bottom: none;
+        padding: 16px 20px max(24px, env(safe-area-inset-bottom));
+        transform: translateY(100%);
+      }
+      .sheet-backdrop.open .sheet-card {
+        transform: translateY(0);
+      }
+      .sheet-grab-handle { display: block; }
+
+      .cars-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP UTILITY BAR -->
-  <div class="utility-bar">
-    <div class="utility-inner">
-      <div class="live-indicator">
-        <span class="live-dot"></span>
-        <span>اتصال مستقیم به کانال تلگرام • به‌روزرسانی لحظه‌ای موجودی نمایشگاه</span>
-      </div>
-      <div class="utility-contacts">
-        <a id="ui-top-landline" href="tel:02133314601">☎️ خط ثابت دفتر: <strong style="direction:ltr;">021-33314601</strong></a>
-        <span style="opacity:0.35;">|</span>
-        <span id="ui-top-address">📍 تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</span>
-      </div>
-    </div>
-  </div>
+  <div class="ambient-bg"><div class="ambient-orb"></div></div>
+  <div class="noise-layer"></div>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="nav-container">
-      <div class="brand">
-        <div class="brand-emblem">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3d266" stroke-width="1.9">
+  <!-- FLOATING GLASS HEADER -->
+  <div class="header-wrap">
+    <header class="header-bar">
+      <div class="brand-box">
+        <div class="brand-crest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f6dc92" stroke-width="1.9">
             <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-            <path d="M7 13.5l1.6-3.2h6.8l1.6 3.2M6.5 13.5h11v3h-11z"/>
+            <path d="M7.2 13.5l1.5-3h6.6l1.5 3M6.5 13.5h11v2.8h-11z"/>
           </svg>
         </div>
-        <div class="brand-title">
+        <div class="brand-meta">
           <h1 id="ui-site-title">دفتر فروش خودرو خانم حبیبی</h1>
-          <span id="ui-site-subtitle">فروش انواع خودرو صفر و کارکرده • ویترین آنلاین کانال تلگرام</span>
+          <div class="brand-sub-row">
+            <span class="live-pulse"></span>
+            <span id="ui-site-subtitle">فروش انواع خودرو صفر و کارکرده</span>
+          </div>
         </div>
       </div>
 
-      <nav class="nav-menu">
-        <a href="#top" class="active">صفحه اصلی</a>
-        <a href="#available-cars">خودروهای موجود</a>
-        <a href="#departments-section">کارشناسان و واحدها</a>
-        <a href="#inspection-section">کارشناسی و آدرس</a>
+      <nav class="desktop-nav">
+        <a href="#top" class="active">ویترین</a>
+        <a href="#available-cars">موجودی خودرو</a>
+        <a href="#departments-section">کارشناسان</a>
+        <a href="#address-section">آدرس دفتر</a>
       </nav>
 
-      <div class="nav-cta-group">
-        <a id="ui-header-phone-link" href="tel:09121461271" class="nav-phone-pill">
+      <div class="header-actions">
+        <a id="ui-header-phone-link" href="tel:09961061800" class="btn-ghost-phone">
           <span>📞</span>
-          <span id="ui-header-phone">09121461271</span>
+          <span id="ui-header-phone">09961061800</span>
         </a>
-        <a id="ui-tg-join-link" href="https://t.me/" target="_blank" class="nav-tg-btn">
-          <div class="nav-tg-text">
-            <strong>عضویت در کانال تلگرام</strong>
-            <small id="ui-tg-members">(+۲,۳۳۰ عضو)</small>
-          </div>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#24a1de">
+        <a id="ui-tg-join-link" href="https://t.me/" target="_blank" class="btn-tg-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#2aabee">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21 0 .33z"/>
           </svg>
+          <span>کانال تلگرام</span>
         </a>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
-  <!-- OFFICIAL GUARANTEE BAR -->
-  <div class="guarantee-strip">
-    <div class="guarantee-inner">
-      <span>📌 <strong>اطلاعیه رسمی مجموعه:</strong> <span id="ui-announcement">کلیه خودروهای این مجموعه به شرط کارشناسی رنگ و آبرنگ داخل پارکینگ فروخته می‌شود.</span></span>
-      <span class="guarantee-badge" id="ui-announcement-badge">تضمین کارشناسی رنگ و فنی</span>
+  <!-- ANNOUNCEMENT TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-pill">
+      <span class="ticker-tag" id="ui-announcement-badge">تضمین کارشناسی</span>
+      <span id="ui-announcement">کلیه خودروهای این مجموعه به شرط کارشناسی رنگ و فنی فروخته می‌شود.</span>
     </div>
   </div>
 
-  <!-- HERO SHOWROOM SLIDER -->
-  <section class="hero-wrapper" id="top">
-    <div class="showroom-stage">
-      <button class="stage-arrow right" onclick="prevSlide()" aria-label="قبلی">❯</button>
-      <button class="stage-arrow left" onclick="nextSlide()" aria-label="بعدی">❮</button>
+  <!-- SWIPEABLE LUXURY SHOWROOM DECK -->
+  <section class="showcase-section" id="top">
+    <div class="showcase-top-bar">
+      <div class="showcase-label">
+        <span>✨</span>
+        <span>جدیدترین فایل‌های نمایشگاه</span>
+      </div>
+      <div class="swipe-hint-pill">
+        <span class="hand-anim">👈</span>
+        <span>برای ورق زدن بکشید یا کلیک کنید</span>
+      </div>
+    </div>
 
-      <div class="hero-main-grid" id="hero-slide-content"></div>
+    <div class="deck-viewport" id="deck-viewport">
+      <div class="deck-progress-bars" id="deck-progress-bars"></div>
 
-      <div class="thumbs-dock">
-        <div class="thumbs-track" id="hero-thumbs"></div>
-        <div class="counter-pill" id="slide-counter">1 / 1</div>
+      <button class="deck-nav-btn prev" onclick="prevSlide()" aria-label="قبلی">❯</button>
+      <button class="deck-nav-btn next" onclick="nextSlide()" aria-label="بعدی">❮</button>
+
+      <div class="deck-track" id="deck-track"></div>
+
+      <div class="deck-bottom-dock">
+        <div class="thumb-rail" id="hero-thumbs"></div>
+        <div class="deck-counter" id="slide-counter">1 / 1</div>
       </div>
     </div>
   </section>
 
-  <!-- AVAILABLE CARS INVENTORY -->
-  <section class="section-wrap" id="available-cars">
-    <div class="section-head">
-      <h2 class="section-heading">خودروهای موجود و فایل‌های ثبت شده</h2>
-      <div class="controls-row">
-        <input type="text" id="search-box" class="search-box" placeholder="جستجوی خودرو (اطلس، دنا، کوییک، پلاک تهران...)" oninput="renderGrid()" />
-        <button class="chip-filter active" onclick="setFilter('all', this)">همه فایل‌ها</button>
-        <button class="chip-filter" onclick="setFilter('available', this)">فقط موجود</button>
-        <button class="chip-filter" onclick="setFilter('beigi', this)">خانم بیگی</button>
-        <button class="chip-filter" onclick="setFilter('habibi', this)">خانم حبیبی</button>
-        <button class="chip-filter" onclick="setFilter('razaghi', this)">خانم رزاقی</button>
+  <!-- INVENTORY SECTION -->
+  <section class="container reveal" id="available-cars">
+    <div class="sec-header">
+      <div class="sec-title-group">
+        <small>LIVE INVENTORY</small>
+        <h2>موجودی خودروها و فایل‌های کانال</h2>
+      </div>
+      <div class="view-toggle">
+        <button class="v-btn active" id="v-grid-btn" onclick="setViewMode('grid')">شبکه‌ای</button>
+        <button class="v-btn" id="v-swipe-btn" onclick="setViewMode('swipe')">ورق‌زدنی</button>
       </div>
     </div>
 
-    <div class="inventory-grid" id="cars-grid"></div>
-  </section>
-
-  <!-- DEPARTMENTS & SPECIALISTS DIRECTORY -->
-  <section class="section-wrap" id="departments-section">
-    <div class="section-head">
-      <h2 class="section-heading">واحدهای مجموعه و ارتباط مستقیم با کارشناسان</h2>
+    <div class="toolbar-panel">
+      <div class="search-field-wrap">
+        <span>🔍</span>
+        <input type="text" id="search-box" class="search-input" placeholder="جستجوی نام خودرو (اطلس، دنا، کوییک، پلاک تهران...)" oninput="renderGrid()" />
+      </div>
+      <div class="filter-scroll">
+        <button class="f-chip active" onclick="setFilter('all', this)">همه خودروها</button>
+        <button class="f-chip" onclick="setFilter('available', this)">فقط موجود</button>
+        <button class="f-chip" onclick="setFilter('beigi', this)">خانم بیگی</button>
+        <button class="f-chip" onclick="setFilter('habibi', this)">خانم حبیبی</button>
+        <button class="f-chip" onclick="setFilter('razaghi', this)">خانم رزاقی</button>
+      </div>
     </div>
 
-    <div class="departments-grid">
-      <!-- Management & Finance -->
+    <div class="cars-grid" id="cars-grid"></div>
+  </section>
+
+  <!-- SPECIALISTS & DEPARTMENTS -->
+  <section class="container reveal" id="departments-section">
+    <div class="sec-header">
+      <div class="sec-title-group">
+        <small>DIRECT CONTACT</small>
+        <h2>واحدهای مجموعه و کارشناسان فروش</h2>
+      </div>
+    </div>
+
+    <div class="dept-grid">
       <div class="dept-card">
-        <div class="dept-header">
-          <div class="dept-icon">👑</div>
+        <div class="dept-top">
+          <div class="dept-ico">👑</div>
           <div>
-            <span id="ui-dept1-role">مدیریت و امور مالی</span>
-            <h3 id="ui-dept1-name">خانم حبیبی</h3>
+            <small>مدیریت و امور مالی</small>
+            <h3>خانم حبیبی</h3>
           </div>
         </div>
-        <div class="dept-phones">
-          <a id="ui-dept1-p1" href="tel:09121461271" class="dept-phone-btn">
+        <div class="dept-links">
+          <a id="ui-dept1-p1" href="tel:09121461271" class="dept-tel-row">
             <span>📲 همراه اول</span>
             <strong>09121461271</strong>
           </a>
-          <a id="ui-dept1-p2" href="tel:09352581355" class="dept-phone-btn">
+          <a id="ui-dept1-p2" href="tel:09352581355" class="dept-tel-row">
             <span>📲 ایرانسل</span>
             <strong>09352581355</strong>
           </a>
-          <a id="ui-dept1-land" href="tel:02133314601" class="dept-phone-btn">
+          <a id="ui-dept1-land" href="tel:02133314601" class="dept-tel-row">
             <span>☎️ خط ثابت دفتر</span>
             <strong>021-33314601</strong>
           </a>
         </div>
       </div>
 
-      <!-- Sales Specialist -->
       <div class="dept-card">
-        <div class="dept-header">
-          <div class="dept-icon">🚘</div>
+        <div class="dept-top">
+          <div class="dept-ico">🚘</div>
           <div>
-            <span id="ui-dept2-role">کارشناس فروش</span>
-            <h3 id="ui-dept2-name">خانم بیگی</h3>
+            <small>کارشناس فروش</small>
+            <h3>خانم بیگی</h3>
           </div>
         </div>
-        <div class="dept-phones">
-          <a id="ui-dept2-p1" href="tel:09961061800" class="dept-phone-btn">
-            <span>📲 تماس مستقیم فروش</span>
+        <div class="dept-links">
+          <a id="ui-dept2-p1" href="tel:09961061800" class="dept-tel-row">
+            <span>📲 استعلام و فروش</span>
             <strong>09961061800</strong>
           </a>
-          <a id="ui-dept2-land" href="tel:02133314601" class="dept-phone-btn">
-            <span>☎️ خط ثابت هماهنگی</span>
+          <a id="ui-dept2-land" href="tel:02133314601" class="dept-tel-row">
+            <span>☎️ خط ثابت دفتر</span>
             <strong>021-33314601</strong>
           </a>
         </div>
       </div>
 
-      <!-- Documents & Legal -->
       <div class="dept-card">
-        <div class="dept-header">
-          <div class="dept-icon">📑</div>
+        <div class="dept-top">
+          <div class="dept-ico">📑</div>
           <div>
-            <span id="ui-dept3-role">اسناد و مدارک</span>
-            <h3 id="ui-dept3-name">خانم رزاقی</h3>
+            <small>اسناد و مدارک</small>
+            <h3>خانم رزاقی</h3>
           </div>
         </div>
-        <div class="dept-phones">
-          <a id="ui-dept3-p1" href="tel:09962203006" class="dept-phone-btn">
+        <div class="dept-links">
+          <a id="ui-dept3-p1" href="tel:09962203006" class="dept-tel-row">
             <span>📱 پیگیری سند و مدارک</span>
             <strong>09962203006</strong>
           </a>
-          <a id="ui-dept3-land" href="tel:02133314601" class="dept-phone-btn">
+          <a id="ui-dept3-land" href="tel:02133314601" class="dept-tel-row">
             <span>☎️ خط ثابت دفتر</span>
             <strong>021-33314601</strong>
           </a>
@@ -1258,21 +1647,21 @@
     </div>
   </section>
 
-  <!-- INSPECTION & ADDRESS -->
-  <section class="section-wrap" id="inspection-section">
-    <div class="info-dual-grid">
-      <div class="luxury-info-card">
-        <h3>🛡️ <span id="ui-inspection-title">کارشناسی تخصصی رنگ و آبرنگ داخل پارکینگ</span></h3>
-        <p id="ui-inspection-text">کلیه خودروهای این مجموعه به شرط کارشناسی رنگ و آبرنگ داخل پارکینگ اختصاصی مجموعه فروخته می‌شود و قبل از تحویل و انتقال سند، اصالت و سلامت بدنه و فنی خودرو به خریدار تضمین می‌گردد.</p>
+  <!-- ADDRESS & GUARANTEE -->
+  <section class="container reveal" id="address-section">
+    <div class="address-bento">
+      <div class="glass-info-panel">
+        <h3>🛡️ <span id="ui-inspection-title">تضمین کارشناسی رنگ و فنی</span></h3>
+        <p id="ui-inspection-text">تمامی خودروهای صفر و کارکرده مجموعه با تضمین اصالت، سلامت فنی و به شرط کارشناسی رنگ و آبرنگ تحویل خریداران گرامی می‌گردد.</p>
       </div>
-      <div class="luxury-info-card">
-        <h3>📍 <span id="ui-about-title">آدرس دفتر فروش و بازدید حضوری</span></h3>
-        <p id="ui-address-full" style="font-weight:700;color:#fff;margin-bottom:6px;">تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</p>
-        <p id="ui-about-text">مرجع تخصصی خرید و فروش انواع خودروهای صفر و کارکرده با تحویل فوری و سند آماده انتقال.</p>
-        <div class="map-links-row">
-          <a id="map-google" href="https://www.google.com/maps/search/?api=1&query=تهران+پل+آهنگ+کوچه+سید+علیا+پلاک+6" target="_blank" class="map-pill">🗺️ مسیریابی گوگل مپ</a>
-          <a id="map-neshan" href="https://neshan.org/maps/search/تهران%20پل%20آهنگ%20کوچه%20سید%20علیا" target="_blank" class="map-pill">🧭 مسیریابی نشان</a>
-          <a href="tel:02133314601" class="map-pill">☎️ 021-33314601</a>
+      <div class="glass-info-panel">
+        <h3>📍 <span id="ui-about-title">آدرس دفتر فروش خودرو خانم حبیبی</span></h3>
+        <p id="ui-address-full" style="font-weight:800;color:#fff;margin-bottom:6px;">تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</p>
+        <p id="ui-about-text">فروش انواع خودرو صفر و کارکرده با سند آماده انتقال و تحویل فوری.</p>
+        <div class="map-btn-row">
+          <a href="https://www.google.com/maps/search/?api=1&query=تهران+پل+آهنگ+کوچه+سید+علیا+پلاک+6" target="_blank" class="map-action">🗺️ مسیریابی گوگل مپ</a>
+          <a href="https://neshan.org/maps/search/تهران%20پل%20آهنگ%20کوچه%20سید%20علیا" target="_blank" class="map-action">🧭 مسیریابی نشان</a>
+          <a id="ui-map-landline" href="tel:02133314601" class="map-action">☎️ 021-33314601</a>
         </div>
       </div>
     </div>
@@ -1280,38 +1669,59 @@
 
   <!-- FOOTER -->
   <footer>
-    <div style="font-weight: 900; font-size: 17px; color: #fff;" id="ui-footer-title">دفتر فروش خودرو خانم حبیبی</div>
-    <p style="margin-top: 6px; color: var(--gold-light);" id="ui-footer-sub">فروش انواع خودرو صفر و کارکرده</p>
+    <div style="font-weight: 900; font-size: 16.5px; color: #fff;" id="ui-footer-title">دفتر فروش خودرو خانم حبیبی</div>
+    <p style="margin-top: 6px; color: var(--gold);" id="ui-footer-sub">فروش انواع خودرو صفر و کارکرده</p>
     <p style="margin-top: 6px;" id="ui-footer-address">📌 تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</p>
-    <div class="footer-chips">
-      <a href="tel:09121461271" class="footer-chip">خانم حبیبی: 09121461271</a>
-      <a href="tel:09352581355" class="footer-chip">خانم حبیبی: 09352581355</a>
-      <a href="tel:09961061800" class="footer-chip">خانم بیگی: 09961061800</a>
-      <a href="tel:09962203006" class="footer-chip">خانم رزاقی: 09962203006</a>
-      <a href="tel:02133314601" class="footer-chip">خط ثابت: 021-33314601</a>
+    <div class="footer-phones-wrap">
+      <a href="tel:09961061800" class="f-phone-pill">خانم بیگی: 09961061800</a>
+      <a href="tel:09121461271" class="f-phone-pill">خانم حبیبی: 09121461271</a>
+      <a href="tel:09352581355" class="f-phone-pill">خانم حبیبی: 09352581355</a>
+      <a href="tel:09962203006" class="f-phone-pill">خانم رزاقی: 09962203006</a>
+      <a href="tel:02133314601" class="f-phone-pill">خط ثابت: 021-33314601</a>
     </div>
-    <p style="font-size: 11.5px; opacity: 0.65; margin-top: 14px;">
-      ویترین آنلاین رسمی • <a href="admin.html" style="color:var(--gold-light);text-decoration:underline;">پنل مدیریت</a>
+    <p style="font-size: 11.5px; opacity: 0.6; margin-top: 14px;">
+      ویترین آنلاین رسمی • <a href="admin.html" style="color:var(--gold-bright);text-decoration:underline;">پنل مدیریت</a>
     </p>
   </footer>
 
-  <!-- CONSULTATION MODAL -->
-  <div class="modal-backdrop" id="consult-modal" onclick="closeModal('consult-modal')">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <h3>استعلام قیمت روز و هماهنگی بازدید</h3>
-      <p id="modal-car-info">جهت استعلام قیمت لحظه‌ای و هماهنگی بازدید در پارکینگ مجموعه، با کارشناس مربوطه یا خط ثابت دفتر تماس بگیرید:</p>
-      <div class="modal-btns">
-        <a id="modal-call-btn" href="tel:09121461271" class="btn-call-now">📞 تماس مستقیم با کارشناس</a>
-        <a id="modal-landline-btn" href="tel:02133314601" class="btn-inquiry" style="text-align:center;">☎️ تماس با خط ثابت دفتر: 021-33314601</a>
-        <a id="modal-tg-btn" href="https://t.me/" target="_blank" class="btn-tg-view" style="justify-content:center;">✈️ مشاهده آگهی در تلگرام</a>
-        <button class="btn-inquiry" onclick="closeModal('consult-modal')">بستن پنجره</button>
+  <!-- MOBILE NATIVE APP FLOATING DOCK -->
+  <nav class="mobile-dock" aria-label="منوی سریع موبایل">
+    <a href="#top" class="dock-item active" onclick="highlightDock(this)">
+      <span class="d-ico">✨</span>
+      <span>ویترین</span>
+    </a>
+    <a href="#available-cars" class="dock-item" onclick="highlightDock(this)">
+      <span class="d-ico">🚘</span>
+      <span>موجودی</span>
+    </a>
+    <button class="dock-item call-highlight" onclick="openConsult('', 'خانم بیگی', siteSettings.secondaryPhone || '09961061800', siteSettings.telegramLink || 'https://t.me/')">
+      <span class="d-ico">📞</span>
+      <span>استعلام سریع</span>
+    </button>
+    <a href="#departments-section" class="dock-item" onclick="highlightDock(this)">
+      <span class="d-ico">📍</span>
+      <span>تماس و آدرس</span>
+    </a>
+  </nav>
+
+  <!-- INQUIRY MODAL / MOBILE BOTTOM SHEET -->
+  <div class="sheet-backdrop" id="consult-modal" onclick="closeSheet('consult-modal')">
+    <div class="sheet-card" onclick="event.stopPropagation()">
+      <div class="sheet-grab-handle"></div>
+      <h3>استعلام قیمت و مشاوره</h3>
+      <p id="modal-car-info">تماس با خانم بیگی جهت استعلام</p>
+      <div class="sheet-btns">
+        <a id="modal-call-btn" href="tel:09961061800" class="btn-emerald-main" style="width:100%;">📞 تماس با خانم بیگی جهت استعلام</a>
+        <a id="modal-landline-btn" href="tel:02133314601" class="btn-glass-secondary" style="width:100%;">☎️ خط ثابت دفتر: 02133314601</a>
+        <a id="modal-tg-btn" href="https://t.me/" target="_blank" class="btn-glass-secondary" style="width:100%;border-color:rgba(42,171,238,0.45);color:#7dd3fc;">✈️ مشاهده آگهی در تلگرام</a>
+        <button class="btn-glass-secondary" style="width:100%;" onclick="closeSheet('consult-modal')">بستن</button>
       </div>
     </div>
   </div>
 
   <!-- IMAGE ZOOM LIGHTBOX -->
-  <div class="modal-backdrop" id="lightbox-modal" onclick="closeModal('lightbox-modal')">
-    <img id="lightbox-img" src="" alt="نمای بزرگ خودرو" class="lightbox-img" />
+  <div class="sheet-backdrop" id="lightbox-modal" onclick="closeSheet('lightbox-modal')" style="align-items:center;padding:20px;">
+    <img id="lightbox-img" src="" alt="تصویر بزرگ خودرو" class="lightbox-photo" />
   </div>
 
   <script>
@@ -1319,8 +1729,16 @@
     let carLibrary = [];
     let siteSettings = {};
     let currentSlide = 0;
+    let totalSlides = 0;
     let currentFilter = 'all';
-    let autoSlideTimer = null;
+    let autoTimer = null;
+
+    // Swipe / Drag Engine State
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let deltaX = 0;
+    let dragLockedHorizontal = false;
 
     function normalizeFa(str) {
       if (!str) return '';
@@ -1335,17 +1753,26 @@
         .trim();
     }
 
+    function sanitizeNoParking(str) {
+      if (!str) return '';
+      return str
+        .replace(/داخل\s*پارکینگ(\s*اختصاصی)?(\s*مجموعه)?/g, '')
+        .replace(/در\s*پارکینگ(\s*اختصاصی)?(\s*مجموعه)?/g, '')
+        .replace(/پارکینگ\s*مجموعه/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     function resolveCarImage(post) {
       if (post.customImage) return post.customImage;
-      const haystack = normalizeFa((post.title || '') + ' ' + (post.details || '') + ' ' + (post.rawText || ''));
+      const hay = normalizeFa((post.title || '') + ' ' + (post.details || '') + ' ' + (post.rawText || ''));
       let bestMatch = null;
       let bestLen = 0;
-
       for (const item of carLibrary) {
         const kws = (item.keywords || item.name || '').split(/[,،\n]+/);
         for (const rawKw of kws) {
           const kw = normalizeFa(rawKw);
-          if (kw.length >= 2 && haystack.includes(kw) && kw.length > bestLen) {
+          if (kw.length >= 2 && hay.includes(kw) && kw.length > bestLen) {
             bestLen = kw.length;
             bestMatch = item.imagePath;
           }
@@ -1360,39 +1787,43 @@
       document.getElementById('lightbox-modal').classList.add('open');
     }
 
-    function closeModal(id) {
+    function closeSheet(id) {
       document.getElementById(id).classList.remove('open');
     }
 
-    function getPlaceholderSvg(title) {
-      return `
-        <div class="hero-empty-frame">
-          <svg width="108" height="52" viewBox="0 0 120 60" fill="none" stroke="#d4af37" stroke-width="1.8">
-            <path d="M15 40h90M22 40l8-18h52l14 18M34 40a8 8 0 1 0 16 0M74 40a8 8 0 1 0 16 0"/>
-          </svg>
-          <strong style="color:#fff;font-size:16px;">${title || 'خودرو موجود در مجموعه'}</strong>
-          <small style="font-size:12px;color:#d4af37;">به شرط کارشناسی رنگ و آبرنگ داخل پارکینگ</small>
-        </div>
-      `;
+    function highlightDock(el) {
+      document.querySelectorAll('.dock-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function setViewMode(mode) {
+      const grid = document.getElementById('cars-grid');
+      document.getElementById('v-grid-btn').classList.toggle('active', mode === 'grid');
+      document.getElementById('v-swipe-btn').classList.toggle('active', mode === 'swipe');
+      grid.classList.toggle('swipe-mode', mode === 'swipe');
     }
 
     function applySettings() {
-      const s = siteSettings;
-      if (!s) return;
+      const s = siteSettings || {};
       if (s.siteTitle) {
         document.getElementById('ui-site-title').textContent = s.siteTitle;
         document.getElementById('ui-footer-title').textContent = s.siteTitle;
-        document.title = s.siteTitle + ' | فروش انواع خودرو صفر و کارکرده';
+        document.title = s.siteTitle + ' | ویترین آنلاین خودرو';
       }
       if (s.siteSubtitle) {
         document.getElementById('ui-site-subtitle').textContent = s.siteSubtitle;
         document.getElementById('ui-footer-sub').textContent = s.siteSubtitle;
       }
-      if (s.announcement) document.getElementById('ui-announcement').textContent = s.announcement;
+      if (s.announcement) {
+        document.getElementById('ui-announcement').textContent = sanitizeNoParking(s.announcement);
+      }
       if (s.announcementBadge) document.getElementById('ui-announcement-badge').textContent = s.announcementBadge;
+
+      const salesPhone = s.secondaryPhone || '09961061800';
+      document.getElementById('ui-header-phone').textContent = salesPhone;
+      document.getElementById('ui-header-phone-link').href = 'tel:' + salesPhone;
+
       if (s.mainPhone) {
-        document.getElementById('ui-header-phone').textContent = s.mainPhone;
-        document.getElementById('ui-header-phone-link').href = 'tel:' + s.mainPhone;
         document.getElementById('ui-dept1-p1').href = 'tel:' + s.mainPhone;
         document.getElementById('ui-dept1-p1').querySelector('strong').textContent = s.mainPhone;
       }
@@ -1401,8 +1832,6 @@
         document.getElementById('ui-dept1-p2').querySelector('strong').textContent = s.managerPhone2;
       }
       if (s.landlinePhone) {
-        document.getElementById('ui-top-landline').href = 'tel:' + s.landlinePhone;
-        document.getElementById('ui-top-landline').querySelector('strong').textContent = s.landlinePhone;
         ['ui-dept1-land', 'ui-dept2-land', 'ui-dept3-land'].forEach(id => {
           const el = document.getElementById(id);
           if (el) {
@@ -1410,6 +1839,11 @@
             el.querySelector('strong').textContent = s.landlinePhone;
           }
         });
+        const mapLand = document.getElementById('ui-map-landline');
+        if (mapLand) {
+          mapLand.href = 'tel:' + s.landlinePhone;
+          mapLand.textContent = '☎️ ' + s.landlinePhone;
+        }
       }
       if (s.secondaryPhone) {
         document.getElementById('ui-dept2-p1').href = 'tel:' + s.secondaryPhone;
@@ -1420,129 +1854,278 @@
         document.getElementById('ui-dept3-p1').querySelector('strong').textContent = s.docsPhone;
       }
       if (s.telegramLink) document.getElementById('ui-tg-join-link').href = s.telegramLink;
-      if (s.telegramMembers) document.getElementById('ui-tg-members').textContent = '(' + s.telegramMembers + ')';
-      if (s.inspectionTitle) document.getElementById('ui-inspection-title').textContent = s.inspectionTitle;
-      if (s.inspectionText) document.getElementById('ui-inspection-text').textContent = s.inspectionText;
+      if (s.inspectionTitle) document.getElementById('ui-inspection-title').textContent = sanitizeNoParking(s.inspectionTitle);
+      if (s.inspectionText) document.getElementById('ui-inspection-text').textContent = sanitizeNoParking(s.inspectionText);
       if (s.aboutTitle) document.getElementById('ui-about-title').textContent = s.aboutTitle;
-      if (s.aboutText) document.getElementById('ui-about-text').textContent = s.aboutText;
+      if (s.aboutText) document.getElementById('ui-about-text').textContent = sanitizeNoParking(s.aboutText);
       if (s.address) {
-        document.getElementById('ui-top-address').textContent = '📍 ' + s.address;
         document.getElementById('ui-address-full').textContent = s.address;
         document.getElementById('ui-footer-address').textContent = '📌 ' + s.address;
       }
     }
 
-    function buildSpecTags(details) {
-      if (!details) return '<span class="spec-tag">تحویل فوری</span><span class="spec-tag">به شرط کارشناسی</span>';
-      const parts = details.split(/[•|،\n]+/).map(p => p.trim()).filter(Boolean);
-      return parts.map(p => `<span class="spec-tag">${p}</span>`).join('');
+    function buildSpecChips(details) {
+      if (!details) return '<span class="spec-chip">قابل تحویل</span><span class="spec-chip">به شرط کارشناسی</span>';
+      return details
+        .split(/[•|،\n]+/)
+        .map(p => sanitizeNoParking(p))
+        .filter(Boolean)
+        .slice(0, 6)
+        .map(p => `<span class="spec-chip">${p}</span>`)
+        .join('');
     }
 
-    function renderSlider() {
-      const container = document.getElementById('hero-slide-content');
-      const thumbsEl = document.getElementById('hero-thumbs');
-      const counterEl = document.getElementById('slide-counter');
+    function buildDeck() {
+      const track = document.getElementById('deck-track');
+      const bars = document.getElementById('deck-progress-bars');
+      const thumbs = document.getElementById('hero-thumbs');
 
       const slides = allPosts.slice(0, 8);
-      if (!slides.length) {
-        container.innerHTML = '<div style="padding:40px;text-align:center;grid-column:1/-1;color:#94a3b8;">در حال بارگذاری ویترین خودروها...</div>';
+      totalSlides = slides.length;
+
+      if (!totalSlides) {
+        track.innerHTML = '<div style="min-width:100%;padding:60px 20px;text-align:center;color:#8b98ad;">در حال بارگذاری خودروهای مجموعه...</div>';
         return;
       }
 
-      if (currentSlide >= slides.length) currentSlide = 0;
-      if (currentSlide < 0) currentSlide = slides.length - 1;
+      if (currentSlide >= totalSlides) currentSlide = 0;
 
-      const car = slides[currentSlide];
-      const imgUrl = resolveCarImage(car);
-      const phone = car.phone || siteSettings.mainPhone || '09121461271';
-      const agent = car.agentName || 'خانم حبیبی';
-      const tgUrl = car.telegramPostUrl || siteSettings.telegramLink || 'https://t.me/';
+      track.innerHTML = slides.map((car, idx) => {
+        const imgUrl = resolveCarImage(car);
+        const salesPhone = siteSettings.secondaryPhone || '09961061800';
+        const phone = car.phone || salesPhone;
+        const agent = car.agentName || 'خانم بیگی';
+        const tgUrl = car.telegramPostUrl || siteSettings.telegramLink || 'https://t.me/';
+        const safeTitle = (car.title || '').replace(/'/g, '');
 
-      let roleLabel = 'کارشناس فروش مجموعه';
-      if (normalizeFa(agent).includes('حبیبی')) roleLabel = 'مدیریت و امور مالی';
-      else if (normalizeFa(agent).includes('رزاقی')) roleLabel = 'واحد اسناد و مدارک';
+        let role = 'کارشناس فروش';
+        if (normalizeFa(agent).includes('حبیبی')) role = 'مدیریت و امور مالی';
+        else if (normalizeFa(agent).includes('رزاقی')) role = 'اسناد و مدارک';
 
-      container.innerHTML = `
-        <div class="spec-glass-card">
-          <div class="status-chip-row">
-            <div class="status-chip ${car.sold ? 'sold' : ''}">
-              ${car.sold ? '🔴 فروخته شد' : (currentSlide === 0 ? '✨ جدیدترین فایل کانال' : '✅ موجود در پارکینگ مجموعه')}
-            </div>
-            <span class="time-chip">🕒 ${car.timeLabel || 'امروز'}</span>
-          </div>
+        return `
+          <div class="deck-slide ${idx === currentSlide ? 'is-active' : ''}" data-idx="${idx}">
+            <div class="slide-info-card">
+              <div class="card-badges-row">
+                <div class="pill-status ${car.sold ? 'sold' : ''}">
+                  ${car.sold ? '🔴 فروخته شد' : (idx === 0 ? '✨ جدیدترین فایل کانال' : '✅ موجود و آماده تحویل')}
+                </div>
+                <span class="pill-time">🕒 ${car.timeLabel || 'امروز'}</span>
+              </div>
 
-          <h2 class="car-headline"><span class="verified-tick">✓</span>${car.title}</h2>
+              <h2 class="slide-car-title"><span class="tick-accent">✓</span>${car.title}</h2>
 
-          <div class="spec-tags-wrap">
-            ${buildSpecTags(car.details)}
-          </div>
+              <div class="spec-chips">
+                ${buildSpecChips(car.details)}
+              </div>
 
-          <div class="delivery-badge">🛡️ تحویل فوری به شرط کارشناسی رنگ و آبرنگ داخل پارکینگ</div>
+              <div class="agent-strip">
+                <div class="agent-identity">
+                  <div class="agent-badge-ico">👤</div>
+                  <div>
+                    <strong>${agent}</strong>
+                    <small>${role}</small>
+                  </div>
+                </div>
+                <a href="tel:${phone}" class="agent-tel-display">${phone}</a>
+              </div>
 
-          <div class="specialist-bar">
-            <div class="specialist-info">
-              <div class="specialist-avatar">👤</div>
-              <div>
-                <strong>${agent}</strong>
-                <small>${roleLabel}</small>
+              <div class="cta-stack">
+                <a href="tel:${salesPhone}" class="btn-emerald-main">📞 تماس با خانم بیگی جهت استعلام</a>
+                <button class="btn-glass-secondary" onclick="openConsult('${safeTitle}', '${agent}', '${phone}', '${tgUrl}')">اطلاعات تماس</button>
               </div>
             </div>
-            <a href="tel:${phone}" class="specialist-number">📞 ${phone}</a>
-          </div>
 
-          <div class="action-buttons-row">
-            <a href="tel:${phone}" class="btn-call-now">📞 تماس فوری ${phone}</a>
-            <a href="${tgUrl}" target="_blank" class="btn-tg-view">✈️ مشاهده در تلگرام</a>
-            <button class="btn-inquiry" onclick="openConsult('${car.title.replace(/'/g, '')}', '${agent}', '${phone}', '${tgUrl}')">استعلام و مشاوره</button>
-          </div>
-        </div>
-
-        <div class="car-stage-visual" onclick="${imgUrl ? `openLightbox('${imgUrl}')` : ''}">
-          ${car.sold ? '<div class="sold-ribbon-hero">فروخته شد</div>' : ''}
-          <div class="stage-spotlight"></div>
-          <div class="stage-floor-reflection"></div>
-          ${imgUrl
-            ? `<img src="${imgUrl}" alt="${car.title}" class="hero-car-photo" />`
-            : getPlaceholderSvg(car.title)
-          }
-        </div>
-      `;
-
-      thumbsEl.innerHTML = slides.map((item, idx) => {
-        const tImg = resolveCarImage(item);
-        return `
-          <div class="thumb-tile ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})">
-            ${tImg
-              ? `<img src="${tImg}" alt="${item.title}" />`
-              : `<div class="thumb-icon-box" style="display:flex;align-items:center;justify-content:center;color:#d4af37;font-size:18px;">🚘</div>`
-            }
-            <div class="thumb-info">
-              <h4>${item.title}</h4>
-              <p>${item.details || ''}</p>
-              <span>${item.agentName || ''} • ${item.phone || ''}</span>
+            <div class="slide-visual-stage" onclick="${imgUrl ? `if(!isDragging) openLightbox('${imgUrl}')` : ''}">
+              ${car.sold ? '<div class="sold-stamp-lg">فروخته شد</div>' : ''}
+              <div class="studio-ring"></div>
+              <div class="studio-shadow"></div>
+              ${imgUrl
+                ? `<img src="${imgUrl}" alt="${car.title}" class="stage-car-img" draggable="false" />`
+                : `
+                  <div class="empty-studio-card">
+                    <svg width="96" height="48" viewBox="0 0 120 60" fill="none" stroke="#d9b45b" stroke-width="1.8">
+                      <path d="M15 40h90M22 40l8-18h52l14 18M34 40a8 8 0 1 0 16 0M74 40a8 8 0 1 0 16 0"/>
+                    </svg>
+                    <strong style="color:#fff;font-size:15.5px;">${car.title}</strong>
+                    <small style="font-size:12px;color:#d9b45b;">تماس با خانم بیگی جهت استعلام</small>
+                  </div>
+                `
+              }
             </div>
           </div>
         `;
       }).join('');
 
-      counterEl.textContent = `${currentSlide + 1} / ${slides.length}`;
+      bars.innerHTML = slides.map((_, idx) => `
+        <div class="prog-segment" onclick="goToSlide(${idx})"><div class="prog-fill"></div></div>
+      `).join('');
+
+      thumbs.innerHTML = slides.map((item, idx) => {
+        const tImg = resolveCarImage(item);
+        return `
+          <div class="thumb-chip ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})">
+            ${tImg
+              ? `<img src="${tImg}" alt="${item.title}" />`
+              : `<div class="thumb-fallback" style="display:flex;align-items:center;justify-content:center;color:#d9b45b;font-size:18px;">🚘</div>`
+            }
+            <div class="thumb-copy">
+              <h4>${item.title}</h4>
+              <span>${item.agentName || 'خانم بیگی'} • ${item.phone || '09961061800'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateDeckPosition(false);
+      restartAutoPlay();
     }
 
-    function nextSlide() { currentSlide++; renderSlider(); resetAutoSlide(); }
-    function prevSlide() { currentSlide--; renderSlider(); resetAutoSlide(); }
-    function goToSlide(idx) { currentSlide = idx; renderSlider(); resetAutoSlide(); }
+    function updateDeckPosition(animate = true) {
+      const track = document.getElementById('deck-track');
+      if (!totalSlides) return;
 
-    function resetAutoSlide() {
-      if (autoSlideTimer) clearInterval(autoSlideTimer);
-      autoSlideTimer = setInterval(() => {
-        currentSlide++;
-        renderSlider();
+      if (!animate) track.classList.add('dragging');
+      else track.classList.remove('dragging');
+
+      track.style.transform = `translate3d(${-currentSlide * 100}%, 0, 0)`;
+
+      // Active slide classes
+      document.querySelectorAll('.deck-slide').forEach((el, idx) => {
+        el.classList.toggle('is-active', idx === currentSlide);
+      });
+
+      // Progress segments
+      document.querySelectorAll('.prog-segment').forEach((seg, idx) => {
+        seg.classList.remove('active', 'done');
+        const fill = seg.querySelector('.prog-fill');
+        fill.style.animation = 'none';
+        void fill.offsetWidth; // trigger reflow
+        fill.style.animation = '';
+        if (idx < currentSlide) seg.classList.add('done');
+        else if (idx === currentSlide) seg.classList.add('active');
+      });
+
+      // Thumbs active & scroll into view
+      const thumbEls = document.querySelectorAll('.thumb-chip');
+      thumbEls.forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentSlide);
+        if (idx === currentSlide) {
+          el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+
+      document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+    }
+
+    function nextSlide() {
+      if (!totalSlides) return;
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateDeckPosition(true);
+      restartAutoPlay();
+    }
+
+    function prevSlide() {
+      if (!totalSlides) return;
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateDeckPosition(true);
+      restartAutoPlay();
+    }
+
+    function goToSlide(idx) {
+      if (!totalSlides) return;
+      currentSlide = idx;
+      updateDeckPosition(true);
+      restartAutoPlay();
+    }
+
+    function restartAutoPlay() {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(() => {
+        if (!isDragging) nextSlide();
       }, 6500);
+    }
+
+    // Real Touch & Pointer Drag-to-Swipe Physics
+    function initSwipeGestures() {
+      const viewport = document.getElementById('deck-viewport');
+      const track = document.getElementById('deck-track');
+
+      const onStart = (x, y) => {
+        if (!totalSlides || totalSlides < 2) return;
+        isDragging = true;
+        dragLockedHorizontal = false;
+        startX = x;
+        startY = y;
+        deltaX = 0;
+        viewport.classList.add('paused');
+        track.classList.add('dragging');
+      };
+
+      const onMove = (x, y, e) => {
+        if (!isDragging) return;
+        const dx = x - startX;
+        const dy = y - startY;
+
+        if (!dragLockedHorizontal) {
+          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+            isDragging = false;
+            track.classList.remove('dragging');
+            viewport.classList.remove('paused');
+            return;
+          }
+          if (Math.abs(dx) > 8) dragLockedHorizontal = true;
+        }
+
+        if (dragLockedHorizontal) {
+          if (e && e.cancelable) e.preventDefault();
+          deltaX = dx;
+          const width = viewport.offsetWidth || 1;
+          const percentShift = (deltaX / width) * 100;
+          track.style.transform = `translate3d(${(-currentSlide * 100) + percentShift}%, 0, 0)`;
+        }
+      };
+
+      const onEnd = () => {
+        if (!isDragging) return;
+        const moved = deltaX;
+        viewport.classList.remove('paused');
+        track.classList.remove('dragging');
+
+        const threshold = Math.min(85, (viewport.offsetWidth || 320) * 0.16);
+        if (moved < -threshold) {
+          currentSlide = (currentSlide + 1) % totalSlides;
+        } else if (moved > threshold) {
+          currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        }
+
+        updateDeckPosition(true);
+        restartAutoPlay();
+        setTimeout(() => { isDragging = false; deltaX = 0; }, 60);
+      };
+
+      // Touch events (Mobile)
+      track.addEventListener('touchstart', e => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      track.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+      track.addEventListener('touchend', onEnd);
+
+      // Mouse drag events (Desktop)
+      track.addEventListener('mousedown', e => {
+        if (e.target.closest('a, button')) return;
+        onStart(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY, e));
+      window.addEventListener('mouseup', onEnd);
+
+      // Pause autoplay on desktop hover
+      viewport.addEventListener('mouseenter', () => viewport.classList.add('paused'));
+      viewport.addEventListener('mouseleave', () => {
+        if (!isDragging) viewport.classList.remove('paused');
+      });
     }
 
     function setFilter(filter, btn) {
       currentFilter = filter;
-      document.querySelectorAll('.chip-filter').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.f-chip').forEach(el => el.classList.remove('active'));
       btn.classList.add('active');
       renderGrid();
     }
@@ -1564,31 +2147,41 @@
       });
 
       if (!filtered.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:34px;color:#94a3b8;background:var(--bg-surface);border-radius:18px;border:1px solid var(--border-line);">خودرویی با این مشخصات پیدا نشد.</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:38px;color:#8b98ad;background:var(--bg-2);border-radius:20px;border:1px solid var(--stroke);">خودرویی با این مشخصات پیدا نشد.</div>';
         return;
       }
 
+      const salesPhone = siteSettings.secondaryPhone || '09961061800';
+
       grid.innerHTML = filtered.map(car => {
         const imgUrl = resolveCarImage(car);
-        const phone = car.phone || siteSettings.mainPhone || '09121461271';
-        const agent = car.agentName || 'خانم حبیبی';
+        const phone = car.phone || salesPhone;
+        const agent = car.agentName || 'خانم بیگی';
+        const tgUrl = car.telegramPostUrl || siteSettings.telegramLink || 'https://t.me/';
+        const safeTitle = (car.title || '').replace(/'/g, '');
+        const cleanDetails = sanitizeNoParking(car.details || 'سند آماده انتقال • به شرط کارشناسی');
+
         return `
-          <article class="vehicle-card">
-            <div class="vehicle-thumb" onclick="${imgUrl ? `openLightbox('${imgUrl}')` : ''}">
+          <article class="bento-car-card">
+            <div class="bento-media" onclick="${imgUrl ? `openLightbox('${imgUrl}')` : ''}">
               ${imgUrl
                 ? `<img src="${imgUrl}" alt="${car.title}" loading="lazy" />`
-                : `<span style="font-size:32px;">🚘</span>`
+                : `<span style="font-size:44px;opacity:0.8;">🚘</span>`
               }
-              ${car.sold ? '<div class="sold-overlay-mini">فروخته شد</div>' : ''}
+              <span class="bento-time-tag">🕒 ${car.timeLabel || 'امروز'}</span>
+              ${car.sold ? '<div class="bento-sold-cover">فروخته شد</div>' : ''}
             </div>
-            <div class="vehicle-body">
+            <div class="bento-body">
               <div>
                 <h3>${car.title}</h3>
-                <p>${car.details || 'سند آماده انتقال • به شرط کارشناسی رنگ و آبرنگ'}</p>
+                <p>${cleanDetails}</p>
               </div>
-              <div class="vehicle-bottom">
-                <a href="tel:${phone}" class="agent-link">${agent} <span>${phone}</span></a>
-                <a href="tel:${phone}" class="call-mini-pill">📞 تماس • ${car.timeLabel || 'امروز'}</a>
+              <div class="bento-footer">
+                <a href="tel:${phone}" class="bento-agent">
+                  ${agent}
+                  <strong>${phone}</strong>
+                </a>
+                <button class="bento-inquiry-btn" onclick="openConsult('${safeTitle}', '${agent}', '${phone}', '${tgUrl}')">📞 استعلام قیمت</button>
               </div>
             </div>
           </article>
@@ -1597,17 +2190,38 @@
     }
 
     function openConsult(title, agent, phone, tgUrl) {
-      document.getElementById('modal-car-info').textContent =
-        `جهت استعلام قیمت روز و هماهنگی بازدید «${title}» در پارکینگ مجموعه (پلاک ۶) با ${agent} تماس بگیرید:`;
-      const callBtn = document.getElementById('modal-call-btn');
-      callBtn.href = 'tel:' + phone;
-      callBtn.textContent = `📞 تماس با ${agent}: ${phone}`;
-      const landBtn = document.getElementById('modal-landline-btn');
+      const salesPhone = siteSettings.secondaryPhone || '09961061800';
       const land = siteSettings.landlinePhone || '02133314601';
+
+      const infoEl = document.getElementById('modal-car-info');
+      if (title) {
+        infoEl.textContent = `جهت استعلام قیمت روز و شرایط خودرو «${title}» با خانم بیگی تماس بگیرید:`;
+      } else {
+        infoEl.textContent = `تماس با خانم بیگی جهت استعلام قیمت روز و موجودی خودروها:`;
+      }
+
+      const callBtn = document.getElementById('modal-call-btn');
+      callBtn.href = 'tel:' + salesPhone;
+      callBtn.textContent = `📞 تماس با خانم بیگی جهت استعلام (${salesPhone})`;
+
+      const landBtn = document.getElementById('modal-landline-btn');
       landBtn.href = 'tel:' + land;
       landBtn.textContent = `☎️ خط ثابت دفتر: ${land}`;
-      document.getElementById('modal-tg-btn').href = tgUrl;
+
+      document.getElementById('modal-tg-btn').href = tgUrl || siteSettings.telegramLink || 'https://t.me/';
       document.getElementById('consult-modal').classList.add('open');
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     }
 
     async function loadShowroomData() {
@@ -1618,24 +2232,27 @@
         carLibrary = data.carLibrary || [];
         siteSettings = data.settings || {};
         applySettings();
-        renderSlider();
+        buildDeck();
         renderGrid();
       } catch (err) {
         console.error('Error loading data.json:', err);
       }
     }
 
+    // Keyboard Support
     document.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') prevSlide();
       if (e.key === 'ArrowLeft') nextSlide();
       if (e.key === 'Escape') {
-        closeModal('consult-modal');
-        closeModal('lightbox-modal');
+        closeSheet('consult-modal');
+        closeSheet('lightbox-modal');
       }
     });
 
+    // Auto-select swipeable cards on small mobile screens if user prefers, default grid stays super clean
+    initSwipeGestures();
+    initScrollReveal();
     loadShowroomData();
-    resetAutoSlide();
   </script>
 </body>
 </html>
