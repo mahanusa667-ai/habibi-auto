@@ -393,6 +393,7 @@ jobs:
                       used_old.add(idx)
                       old = old_posts[idx]
                       car["customImage"] = old.get("customImage", "")
+                      car["customImages"] = old.get("customImages", [])
                       if old.get("sold") and not car["sold"]:
                           car["sold"] = True
                           car["soldNote"] = old.get("soldNote", "")
