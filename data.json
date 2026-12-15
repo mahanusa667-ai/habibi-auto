@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797335390772,
+  "_updatedAt": 1797335440643,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -51,54 +51,5 @@
     }
   },
   "carLibrary": [],
-  "posts": [
-    {
-      "id": 1797335381044,
-      "tgMsgId": null,
-      "parentTgMsgId": null,
-      "title": "|قابل",
-      "details": "تحویل",
-      "rawText": "|قابل تحویل\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "",
-      "timeLabel": "۱۱:۲۳",
-      "timestamp": 1797321180000,
-      "customImage": ""
-    },
-    {
-      "id": 1797335381023,
-      "tgMsgId": null,
-      "parentTgMsgId": null,
-      "title": "مشکی405/6|",
-      "details": "قابل • تحویل",
-      "rawText": "مشکی405/6| قابل تحویل\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "",
-      "timeLabel": "۱۱:۱۲",
-      "timestamp": 1797320520000,
-      "customImage": ""
-    },
-    {
-      "id": 1797335381001,
-      "tgMsgId": null,
-      "parentTgMsgId": null,
-      "title": "کارشناسی شده مرتب",
-      "details": "• ( تسویه دوروزه ویژه همکاران خوش حساب) • 🎖موجودی دفتر",
-      "rawText": "کارشناسی شده مرتب\n( تسویه دوروزه ویژه همکاران خوش حساب)\n🎖موجودی دفتر\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "",
-      "timeLabel": "۱۰:۴۶",
-      "timestamp": 1797318960000,
-      "customImage": ""
-    }
-  ]
+  "posts": []
 }
