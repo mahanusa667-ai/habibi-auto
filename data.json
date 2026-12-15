@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797334589544,
+  "_updatedAt": 1797334679029,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -51,48 +51,5 @@
     }
   },
   "carLibrary": [],
-  "posts": [
-    {
-      "id": 1001,
-      "title": "رسپکت سفید",
-      "details": "405 • برج 9 • فردایی",
-      "rawText": "✓ رسپکت سفید 405 برج 9 فردایی\nخانم بیگی 09961061800",
-      "agentName": "خانم بیگی",
-      "phone": "09961061800",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "",
-      "timeLabel": "۱۴:۴۸",
-      "timestamp": 1765797480000
-    },
-    {
-      "id": 1002,
-      "title": "رسپکت مشکی",
-      "details": "405 • برج 9 • فردایی",
-      "rawText": "✓ رسپکت مشکی 405 برج 9 فردایی\nخانم بیگی 09961061800",
-      "agentName": "خانم بیگی",
-      "phone": "09961061800",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "",
-      "timeLabel": "۱۴:۴۸",
-      "timestamp": 1765797470000
-    },
-    {
-      "id": 1003,
-      "title": "اطلس G سفید مشکی",
-      "details": "بدون سانروف • با رینگ و مانیتور • 405 برج 9 • پلاک تهران • قابل تحویل",
-      "rawText": "✓ اطلس g سفید مشکی بدون سانروف با رینگ و مانیتور 405 برج 9 پلاک تهران قابل تحویل\nخانم بیگی 09961061800",
-      "agentName": "خانم بیگی",
-      "phone": "09961061800",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "",
-      "timeLabel": "۱۱:۳۹",
-      "timestamp": 1765786140000
-    }
-  ]
+  "posts": []
 }
