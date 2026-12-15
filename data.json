@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797340330190,
+  "_updatedAt": 1797340335721,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -74,7 +74,7 @@
       "agentName": "خانم حبیبی",
       "phone": "09121461271",
       "customImage": "",
-      "sold": false,
+      "sold": true,
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129239",
       "timeLabel": "۱۶:۳۵",
