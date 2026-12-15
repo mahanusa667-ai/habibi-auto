@@ -1,0 +1,415 @@
+name: Auto Sync Telegram Channel
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync Telegram Channel (@Gallerykhodro_HaBiBi)
+        run: |
+          python3 - <<'EOF'
+          import html as html_mod
+          import json
+          import re
+          import time
+          import urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          CHANNEL = "Gallerykhodro_HaBiBi"
+          MAX_PAGES = 4
+          TEHRAN_TZ = timezone(timedelta(hours=3, minutes=30))
+          DATA_FILE = "data.json"
+
+          FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+          EN_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+
+          def to_en(s):
+              return (s or "").translate(EN_DIGITS)
+
+          def to_fa(s):
+              return str(s or "").translate(FA_DIGITS)
+
+          def norm_fa(s):
+              s = to_en(s).lower()
+              for a, b in [("ي", "ی"), ("ك", "ک"), ("ئ", "ی"), ("ؤ", "و"), ("ة", "ه")]:
+                  s = s.replace(a, b)
+              return re.sub(r"\s+", " ", s).strip()
+
+          def is_sold_phrase(s):
+              n = norm_fa(s)
+              return bool(re.search(
+                  r"(?:تمام\s*برکت|فروخته\s*شد|برکت\s*شد|واگذار\s*شد|موجود\s*نیست|اتمام\s*موجودی|(?:^|[\s❌✖️🔴🤝•|\-])تمام(?:$|[\s❌✖️🔴🤝•|\-]))",
+                  n
+              ))
+
+          def clean_sold_note(s):
+              c = re.sub(r"[❌✖️🔴🤝✅✓✔]", " ", s or "")
+              c = re.sub(r"\s+", " ", c).strip()
+              return c[:48] if c else "تمام برکت"
+
+          def is_noise_line(line):
+              t = line.strip()
+              if not t:
+                  return True
+              if re.match(r"^[oO0°•·.\-_=~*➖─═\s]{4,}$", t):
+                  return True
+              if re.match(r"^\d{1,5}(\.\d)?[kKmM]?$", to_en(t)):
+                  return True
+              if re.match(r"^فروش خودرو\s*[\"«(].*[\"»)]$", t):
+                  return True
+              return False
+
+          def strip_tags_preserve_br(frag):
+              if not frag:
+                  return ""
+              s = re.sub(r"<br\s*/?>", "\n", frag, flags=re.I)
+              s = re.sub(r"<[^>]+>", "", s)
+              return html_mod.unescape(s).strip()
+
+          def fetch_html(url):
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+                      "Accept-Language": "fa-IR,fa;q=0.9,en;q=0.8"
+                  }
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  return resp.read().decode("utf-8", errors="ignore")
+
+          def extract_messages_from_page(html_text):
+              parts = re.split(r'(?=<div class="tgme_widget_message\b)', html_text)
+              messages = []
+              for chunk in parts[1:]:
+                  m_post = re.search(r'data-post="([^"]+)"', chunk)
+                  if not m_post or "/" not in m_post.group(1):
+                      continue
+                  try:
+                      msg_id = int(m_post.group(1).split("/")[-1])
+                  except ValueError:
+                      continue
+
+                  unix_ms = int(time.time() * 1000)
+                  time_label = to_fa(datetime.now(TEHRAN_TZ).strftime("%H:%M"))
+                  m_time = re.search(r'<time[^>]+datetime="([^"]+)"', chunk)
+                  if m_time:
+                      try:
+                          iso = m_time.group(1).replace("Z", "+00:00")
+                          dt = datetime.fromisoformat(iso).astimezone(TEHRAN_TZ)
+                          unix_ms = int(dt.timestamp() * 1000)
+                          time_label = to_fa(dt.strftime("%H:%M"))
+                      except Exception:
+                          pass
+
+                  reply_msg_id = None
+                  reply_text = ""
+                  m_reply = re.search(r'<a class="tgme_widget_message_reply"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', chunk, flags=re.S)
+                  if m_reply:
+                      m_rid = re.search(r"/(\d+)$", m_reply.group(1))
+                      if m_rid:
+                          reply_msg_id = int(m_rid.group(1))
+                      m_rtxt = re.search(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', m_reply.group(2), flags=re.S)
+                      if m_rtxt:
+                          reply_text = strip_tags_preserve_br(m_rtxt.group(1))
+
+                  chunk_no_reply = re.sub(r'<a class="tgme_widget_message_reply".*?</a>', "", chunk, flags=re.S)
+                  m_text = re.search(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', chunk_no_reply, flags=re.S)
+                  if not m_text:
+                      continue
+                  text_html = m_text.group(1)
+
+                  strike_chars = sum(len(strip_tags_preserve_br(x)) for x in re.findall(r"<(?:s|del)[^>]*>(.*?)</(?:s|del)>", text_html, flags=re.S | re.I))
+                  raw_text = strip_tags_preserve_br(text_html)
+                  if not raw_text:
+                      continue
+                  is_strike = len(raw_text) > 0 and (strike_chars / len(raw_text)) >= 0.45
+
+                  messages.append({
+                      "msg_id": msg_id,
+                      "raw_text": raw_text,
+                      "unix_ms": unix_ms,
+                      "time_label": time_label,
+                      "is_strike": is_strike,
+                      "reply_msg_id": reply_msg_id,
+                      "reply_text": reply_text,
+                      "url": f"https://t.me/{CHANNEL}/{msg_id}"
+                  })
+              return messages
+
+          def extract_title_details(main_line, extra_lines):
+              clean_main = re.sub(r"^[✓✔✅🔹🔸•\-🚘🚗✨]+\s*", "", main_line)
+              clean_main = re.sub(r"📞?\s*09\d{9}.*", "", clean_main)
+              clean_main = re.sub(r"📞?\s*[۰-۹]{11}.*", "", clean_main).strip()
+
+              split_re = r"\s+(?=(?:بدون\s*سانروف|با\s*سانروف|با\s*رینگ|رینگ|مانیتور|40[0-9]|140[0-9]|۴۰[۰-۹]|۱۴۰[۰-۹]|برج\s*\d|برج\s*[۰-۹]|پلاک|روز\s*تهران|روز|فردایی|سند\s*آماده|قابل\s*تحویل|(?<!قابل\s)تحویل|کاردکس|کارکرد|بی\s*رنگ|بدون\s*رنگ|قیمت|نقد|اقساط|\|))"
+              parts = [p.strip() for p in re.split(split_re, clean_main) if p.strip()]
+
+              title = clean_main
+              first_specs = ""
+              if len(parts) >= 2 and 4 <= len(parts[0]) <= 42:
+                  title = parts[0]
+                  first_specs = " • ".join(parts[1:])
+              else:
+                  words = clean_main.split()
+                  if len(words) > 4:
+                      title = " ".join(words[:4])
+                      first_specs = " ".join(words[4:])
+
+              all_details = " • ".join([x for x in [first_specs] + extra_lines if x])
+              all_details = re.sub(r"\s*\|\s*", " • ", all_details)
+              all_details = re.sub(r"(?:\s*•\s*){2,}", " • ", all_details)
+              all_details = re.sub(r"^•\s*|\s*•$", "", all_details).strip()
+              return title or "خودرو جدید", all_details
+
+          def parse_message(msg, settings):
+              raw_lines = [l.strip() for l in msg["raw_text"].splitlines() if not is_noise_line(l)]
+              if not raw_lines:
+                  return [], []
+              cleaned = "\n".join(raw_lines).strip()
+              if re.search(r"کلیه خودرو\s*های این مجموعه به شرط کارشناسی", cleaned):
+                  return [], []
+              if "مدیریت و امور مالی" in cleaned and "اسناد و مدارک" in cleaned:
+                  return [], []
+
+              if (msg["reply_msg_id"] or msg["reply_text"]) and is_sold_phrase(cleaned):
+                  return [], [{
+                      "target_msg_id": msg["reply_msg_id"],
+                      "target_text": msg["reply_text"],
+                      "sold_note": clean_sold_note(cleaned),
+                      "timestamp": msg["unix_ms"]
+                  }]
+
+              has_car_hint = bool(re.search(
+                  r"(?:40[0-9]|140[0-9]|برج|سفید|مشکی|رینگ|دنا|اطلس|کوییک|سورن|رسپکت|پژو|207|206|پارس|تارا|شاهین|ساینا|رانا|هایما|فیدلیتی|تیگو|جک|کی\s*ام\s*سی|چانگان|سهند|دیگنیتی|لاماری|فونیکس)",
+                  norm_fa(cleaned)
+              ))
+              if is_sold_phrase(cleaned) and not has_car_hint:
+                  return [], []
+              if re.search(r"(^|\s)#?(حذف|پاک\s*شد)(\s|$)", cleaned):
+                  return [], []
+
+              en_text = to_en(cleaned)
+              m_phone = re.search(r"09\d{9}", en_text)
+              phone = m_phone.group(0) if m_phone else settings.get("secondaryPhone", "09961061800")
+
+              agent_name = settings.get("salesName", "خانم بیگی")
+              m_agent = re.search(r"(خانم|آقای)\s+[\u0600-\u06FF]+", cleaned)
+              if m_agent:
+                  agent_name = m_agent.group(0).strip()
+              elif phone in (settings.get("mainPhone"), settings.get("managerPhone2")):
+                  agent_name = settings.get("managerName", "خانم حبیبی")
+              elif phone == settings.get("docsPhone"):
+                  agent_name = settings.get("docsName", "خانم رزاقی")
+
+              sold = msg["is_strike"] or is_sold_phrase(cleaned)
+              sold_note = ""
+              if sold:
+                  sold_line = next((l for l in raw_lines if is_sold_phrase(l)), "")
+                  sold_note = clean_sold_note(sold_line) if sold_line else "تمام برکت (خط‌خورده)"
+
+              content_lines = []
+              for line in raw_lines:
+                  if phone and phone in to_en(line) and len(line) < 44:
+                      continue
+                  if is_sold_phrase(line) and len(line) < 36 and len(raw_lines) > 1:
+                      continue
+                  content_lines.append(line)
+              if not content_lines:
+                  return [], []
+
+              joined = "\n".join(content_lines)
+              segs = [s.strip() for s in re.split(r"(?=[✓✔✅])", joined) if len(s.strip()) >= 6]
+              if len(segs) < 2:
+                  segs = [joined]
+
+              cars = []
+              for sub_idx, seg in enumerate(segs):
+                  s_lines = [l.strip() for l in seg.splitlines() if l.strip()]
+                  if not s_lines:
+                      continue
+                  title, details = extract_title_details(s_lines[0], s_lines[1:])
+                  cid = msg["msg_id"] * 100 + (sub_idx + 1) if len(segs) > 1 else msg["msg_id"]
+                  cars.append({
+                      "id": cid,
+                      "tgMsgId": cid,
+                      "parentTgMsgId": msg["msg_id"],
+                      "title": title,
+                      "details": details,
+                      "rawText": f"{seg}\n{agent_name} {phone}",
+                      "agentName": agent_name,
+                      "phone": phone,
+                      "customImage": "",
+                      "sold": sold,
+                      "soldNote": sold_note,
+                      "telegramPostUrl": msg["url"],
+                      "timeLabel": msg["time_label"],
+                      "timestamp": msg["unix_ms"] - sub_idx
+                  })
+              return cars, []
+
+          STOP_WORDS = {"با", "بدون", "و", "در", "به", "از", "مدل", "برج", "پلاک", "تهران", "قابل", "تحویل", "سند", "آماده", "روز", "صفر", "فوری", "خانم", "آقای", "فروش", "خودرو", "حبیبی"}
+
+          def tokenize(s):
+              toks = re.sub(r"[^\u0600-\u06FFa-z0-9\s]", " ", norm_fa(s)).split()
+              return [t for t in toks if len(t) >= 2 and t not in STOP_WORDS and not re.match(r"^09\d{9}$", t)]
+
+          def similarity(a, b):
+              at, bt = tokenize(a), tokenize(b)
+              if not at or not bt:
+                  return 0.0
+              bset = set(bt)
+              return sum(1 for t in at if t in bset) / max(1, min(len(at), len(bt)))
+
+          def find_match(pool, q_id, q_text, q_title="", q_phone="", used=None):
+              used = used or set()
+              if q_id:
+                  for i, p in enumerate(pool):
+                      if i not in used and q_id in (p.get("tgMsgId"), p.get("parentTgMsgId"), p.get("id")):
+                          return i
+              if q_text:
+                  nq = re.sub(r"\.{2,}$|…$", "", norm_fa(q_text)).strip()
+                  for i, p in enumerate(pool):
+                      if i not in used:
+                          np = norm_fa(p.get("rawText", ""))
+                          if np == nq or (len(nq) >= 10 and nq in np):
+                              return i
+              if q_title:
+                  nt = norm_fa(q_title)
+                  for i, p in enumerate(pool):
+                      if i not in used and norm_fa(p.get("title", "")) == nt and (not q_phone or p.get("phone") == q_phone):
+                          return i
+              basis = q_text or q_title
+              if basis:
+                  best_i, best_s = -1, 0.0
+                  for i, p in enumerate(pool):
+                      if i in used:
+                          continue
+                      sc = similarity(basis, f"{p.get('title','')} {p.get('details','')} {p.get('rawText','')}")
+                      if sc >= 0.65 and sc > best_s:
+                          best_s, best_i = sc, i
+                  return best_i
+              return -1
+
+          def run_sync():
+              with open(DATA_FILE, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+
+              settings = data.setdefault("settings", {})
+              settings["telegramLink"] = f"https://t.me/{CHANNEL}"
+              if not settings.get("neshanMapUrl") or "neshan.org/maps/search" in settings.get("neshanMapUrl", ""):
+                  settings["neshanMapUrl"] = "https://nshn.ir/Qbv8pQIxud9q"
+              if not settings.get("baladMapUrl") or "balad.ir/search" in settings.get("baladMapUrl", ""):
+                  settings["baladMapUrl"] = "https://balad.ir/location?latitude=35.675784&longitude=51.446885&zoom=16.500000"
+
+              raw_msgs = {}
+              before_id = None
+              for _ in range(MAX_PAGES):
+                  url = f"https://t.me/s/{CHANNEL}?before={before_id}" if before_id else f"https://t.me/s/{CHANNEL}"
+                  try:
+                      html_text = fetch_html(url)
+                  except Exception as e:
+                      print("Fetch error:", e)
+                      break
+                  page_msgs = extract_messages_from_page(html_text)
+                  if not page_msgs:
+                      break
+                  oldest = min(m["msg_id"] for m in page_msgs)
+                  added_any = False
+                  for m in page_msgs:
+                      if m["msg_id"] not in raw_msgs:
+                          raw_msgs[m["msg_id"]] = m
+                          added_any = True
+                  if not added_any or oldest <= 1:
+                      break
+                  before_id = oldest
+
+              if not raw_msgs:
+                  print("No messages fetched; keeping existing data.json.")
+                  return
+
+              incoming_cars = []
+              sold_signals = []
+              for mid in sorted(raw_msgs.keys()):
+                  cars, sigs = parse_message(raw_msgs[mid], settings)
+                  incoming_cars.extend(cars)
+                  sold_signals.extend(sigs)
+
+              remaining_signals = []
+              for sig in sold_signals:
+                  idx = find_match(incoming_cars, sig["target_msg_id"], sig["target_text"])
+                  if idx != -1:
+                      incoming_cars[idx]["sold"] = True
+                      incoming_cars[idx]["soldNote"] = sig["sold_note"]
+                  else:
+                      remaining_signals.append(sig)
+
+              old_posts = data.get("posts", [])
+              used_old = set()
+              final_posts = []
+              min_tg_id = min((c["parentTgMsgId"] for c in incoming_cars if c.get("parentTgMsgId")), default=0)
+
+              for car in reversed(incoming_cars):
+                  idx = find_match(old_posts, car.get("tgMsgId"), car.get("rawText"), car.get("title"), car.get("phone"), used_old)
+                  if idx != -1:
+                      used_old.add(idx)
+                      old = old_posts[idx]
+                      car["customImage"] = old.get("customImage", "")
+                      if old.get("sold") and not car["sold"]:
+                          car["sold"] = True
+                          car["soldNote"] = old.get("soldNote", "")
+                  final_posts.append(car)
+
+              for i, old in enumerate(old_posts):
+                  if i in used_old:
+                      continue
+                  old_parent = old.get("parentTgMsgId") or old.get("tgMsgId")
+                  is_sample = old.get("id") in (1001, 1002, 1003)
+                  if not is_sample and (not old_parent or (min_tg_id and old_parent < min_tg_id)):
+                      final_posts.append(old)
+
+              for sig in remaining_signals:
+                  idx = find_match(final_posts, sig["target_msg_id"], sig["target_text"])
+                  if idx != -1:
+                      final_posts[idx]["sold"] = True
+                      final_posts[idx]["soldNote"] = sig["sold_note"]
+
+              final_posts.sort(key=lambda x: int(x.get("timestamp") or 0), reverse=True)
+              final_posts = final_posts[:80]
+
+              old_clean = json.dumps(data.get("posts", []), ensure_ascii=False, sort_keys=True)
+              new_clean = json.dumps(final_posts, ensure_ascii=False, sort_keys=True)
+              if old_clean == new_clean and data.get("settings", {}).get("telegramLink") == f"https://t.me/{CHANNEL}":
+                  print("No changes detected.")
+                  return
+
+              data["posts"] = final_posts
+              data["_updatedAt"] = int(time.time() * 1000)
+              with open(DATA_FILE, "w", encoding="utf-8") as f:
+                  json.dump(data, f, ensure_ascii=False, indent=2)
+              print(f"Synced {len(final_posts)} cars successfully!")
+
+          if __name__ == "__main__":
+              run_sync()
+          EOF
+
+      - name: Commit & Push updated data.json
+        run: |
+          git config user.name "Auto Showroom Bot"
+          git config user.email "bot@users.noreply.github.com"
+          if ! git diff --quiet data.json; then
+            git add data.json
+            git commit -m "Auto sync from Telegram @Gallerykhodro_HaBiBi"
+            git push
+          else
+            echo "No changes to push."
+          fi
