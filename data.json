@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797351627645,
+  "_updatedAt": 1797357716741,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -78,7 +78,8 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129253",
       "timeLabel": "۱۹:۲۹",
-      "timestamp": 1797350358000
+      "timestamp": 1797350358000,
+      "customImages": []
     },
     {
       "id": 12925302,
@@ -94,57 +95,7 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129253",
       "timeLabel": "۱۹:۲۹",
-      "timestamp": 1797350357999
-    },
-    {
-      "id": 129250,
-      "tgMsgId": 129250,
-      "parentTgMsgId": 129250,
-      "title": "شاهین gl سفید سفید",
-      "details": "405/8قابل تحویل",
-      "rawText": "✓شاهین gl سفید سفید 405/8قابل تحویل\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129250",
-      "timeLabel": "۱۸:۵۱",
-      "timestamp": 1797348110000,
-      "customImages": []
-    },
-    {
-      "id": 129248,
-      "tgMsgId": 129248,
-      "parentTgMsgId": 129248,
-      "title": "سورن پارس سفید",
-      "details": "405 • روز • فردایی",
-      "rawText": "✓سورن پارس سفید 405 روز  | فردایی\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": true,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129248",
-      "timeLabel": "۱۸:۴۵",
-      "timestamp": 1797347721000,
-      "customImages": []
-    },
-    {
-      "id": 129247,
-      "tgMsgId": 129247,
-      "parentTgMsgId": 129247,
-      "title": "پراید وانت gx  پاششی",
-      "details": "405/9 • پلاک تهران",
-      "rawText": "✓پراید وانت gx  پاششی 405/9 پلاک تهران\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129247",
-      "timeLabel": "۱۸:۴۴",
-      "timestamp": 1797347653000,
+      "timestamp": 1797350357999,
       "customImages": []
     },
     {
@@ -178,7 +129,8 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129245",
       "timeLabel": "۱۸:۴۱",
-      "timestamp": 1797347507000
+      "timestamp": 1797347507000,
+      "customImages": []
     },
     {
       "id": 129244,
@@ -211,7 +163,8 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129243",
       "timeLabel": "۱۸:۰۹",
-      "timestamp": 1797345546000
+      "timestamp": 1797345546000,
+      "customImages": []
     },
     {
       "id": 129242,
@@ -482,7 +435,8 @@
       "soldNote": "تمام برکت (خط‌خورده)",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129219",
       "timeLabel": "۱۱:۴۸",
-      "timestamp": 1797322716000
+      "timestamp": 1797322716000,
+      "customImages": []
     },
     {
       "id": 129217,
@@ -532,7 +486,8 @@
       "soldNote": "تمام برکت (خط‌خورده)",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129212",
       "timeLabel": "۱۱:۱۲",
-      "timestamp": 1797320533000
+      "timestamp": 1797320533000,
+      "customImages": []
     },
     {
       "id": 129207,
@@ -633,7 +588,8 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129200",
       "timeLabel": "۰۷:۲۶",
-      "timestamp": 1797307010000
+      "timestamp": 1797307010000,
+      "customImages": []
     },
     {
       "id": 129198,
