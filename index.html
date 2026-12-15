@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#050608" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>اتوگالری خانم حبیبی | ویترین آنلاین خودرو</title>
+  <title>دفتر فروش خودرو خانم حبیبی | ویترین آنلاین خودرو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -16,14 +16,12 @@
       --bg-1: #0a0c10;
       --bg-2: #11151d;
       --bg-3: #181e2a;
-      --surface-glass: rgba(17, 21, 29, 0.72);
-      --surface-glass-strong: rgba(14, 18, 25, 0.9);
       --stroke: rgba(255, 255, 255, 0.08);
       --stroke-light: rgba(255, 255, 255, 0.14);
       --gold: #d9b45b;
       --gold-bright: #f6dc92;
-      --gold-soft: rgba(217, 180, 91, 0.14);
-      --gold-border: rgba(217, 180, 91, 0.4);
+      --gold-soft: rgba(217, 180, 91, 0.15);
+      --gold-border: rgba(217, 180, 91, 0.42);
       --emerald: #10b981;
       --emerald-glow: rgba(16, 185, 129, 0.32);
       --tg: #2aabee;
@@ -31,10 +29,22 @@
       --text-1: #f8fafc;
       --text-2: #cbd5e1;
       --text-3: #8b98ad;
+      --glass-card: rgba(13, 17, 24, 0.78);
+      --glass-header: rgba(11, 14, 20, 0.8);
       --radius-xl: 28px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --custom-bg-overlay: 0.76;
+      --custom-bg-blur: 4px;
+    }
+
+    body[data-theme-mode="light"] {
+      --stroke: rgba(15, 23, 42, 0.09);
+      --stroke-light: rgba(15, 23, 42, 0.15);
+      --text-1: #0f172a;
+      --text-2: #334155;
+      --text-3: #64748b;
+      --glass-card: rgba(255, 255, 255, 0.86);
+      --glass-header: rgba(255, 255, 255, 0.85);
     }
 
     * {
@@ -45,10 +55,7 @@
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg-0);
-    }
+    html { scroll-behavior: smooth; background: var(--bg-0); }
 
     body {
       background: var(--bg-0);
@@ -57,20 +64,42 @@
       overflow-x: hidden;
       line-height: 1.6;
       position: relative;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Ambient Animated Luxury Backdrop */
+    /* Ambient / Custom Background Layer */
     .ambient-bg {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -3;
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 90% 50% at 50% -15%, rgba(217, 180, 91, 0.14), transparent 65%),
+        radial-gradient(ellipse 90% 50% at 50% -15%, var(--gold-soft), transparent 65%),
         radial-gradient(circle at 88% 28%, rgba(42, 171, 238, 0.07), transparent 40%),
         radial-gradient(circle at 10% 72%, rgba(16, 185, 129, 0.06), transparent 42%),
-        linear-gradient(180deg, #050608 0%, #090b10 55%, #050608 100%);
+        var(--bg-0);
+    }
+
+    .custom-bg-photo {
+      position: fixed;
+      inset: -16px;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(var(--custom-bg-blur));
+      display: none;
+      pointer-events: none;
+    }
+
+    .custom-bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(5, 6, 8, var(--custom-bg-overlay));
+      display: none;
+      pointer-events: none;
     }
 
     .ambient-orb {
@@ -78,8 +107,8 @@
       width: 480px;
       height: 480px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 180, 91, 0.09) 0%, transparent 70%);
-      filter: blur(45px);
+      background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+      filter: blur(48px);
       top: -120px;
       right: -100px;
       animation: floatOrb 14s ease-in-out infinite alternate;
@@ -90,38 +119,25 @@
       100% { transform: translate(-80px, 60px) scale(1.15); }
     }
 
-    /* Fine Noise Texture */
-    .noise-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.025;
-      pointer-events: none;
-      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
-      background-size: 16px 16px;
-    }
-
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg-0); }
-    ::-webkit-scrollbar-thumb { background: rgba(217, 180, 91, 0.3); border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gold-border); border-radius: 99px; }
 
-    /* ==================== FLOATING HEADER ==================== */
+    /* ==================== HEADER ==================== */
     .header-wrap {
       position: sticky;
       top: 0;
       z-index: 80;
       padding: 12px 18px 0;
-      transition: padding 0.3s var(--ease-spring);
     }
 
     .header-bar {
       max-width: 1360px;
       margin: 0 auto;
-      background: rgba(11, 14, 20, 0.78);
+      background: var(--glass-header);
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--stroke-light);
@@ -131,40 +147,31 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.32);
     }
 
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .brand-box { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
     .brand-crest {
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      background: linear-gradient(145deg, rgba(246, 220, 146, 0.24), rgba(217, 180, 91, 0.04));
+      background: linear-gradient(145deg, var(--gold-soft), transparent);
       border: 1px solid var(--gold-border);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 8px 20px rgba(217, 180, 91, 0.14);
     }
 
     .brand-meta { min-width: 0; }
-
     .brand-meta h1 {
       font-size: 16.5px;
       font-weight: 900;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      background: linear-gradient(95deg, #ffffff 30%, var(--gold-bright) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--text-1);
     }
 
     .brand-sub-row {
@@ -195,7 +202,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(128, 128, 128, 0.08);
       border: 1px solid var(--stroke);
       padding: 4px;
       border-radius: 14px;
@@ -215,12 +222,7 @@
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     .btn-ghost-phone {
       display: inline-flex;
@@ -228,50 +230,38 @@
       gap: 7px;
       padding: 9px 14px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(128, 128, 128, 0.08);
       border: 1px solid var(--stroke-light);
       font-size: 13.5px;
       font-weight: 800;
-      color: #fff;
+      color: var(--text-1);
       direction: ltr;
       transition: 0.25s;
     }
-
-    .btn-ghost-phone:hover {
-      border-color: var(--gold);
-      color: var(--gold-bright);
-    }
+    .btn-ghost-phone:hover { border-color: var(--gold); color: var(--gold); }
 
     .btn-tg-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       padding: 8px 14px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(42, 171, 238, 0.25), rgba(42, 171, 238, 0.08));
+      background: linear-gradient(135deg, rgba(42, 171, 238, 0.22), rgba(42, 171, 238, 0.08));
       border: 1px solid rgba(42, 171, 238, 0.5);
-      color: #bae6fd;
+      color: #38bdf8;
       font-size: 12.5px;
       font-weight: 800;
+      cursor: pointer;
       transition: 0.25s var(--ease-spring);
     }
+    .btn-tg-pill:hover { transform: translateY(-2px); background: rgba(42, 171, 238, 0.3); }
 
-    .btn-tg-pill:hover {
-      transform: translateY(-2px);
-      background: rgba(42, 171, 238, 0.34);
-      box-shadow: 0 8px 22px rgba(42, 171, 238, 0.24);
-    }
-
-    /* ==================== ANNOUNCEMENT TICKER ==================== */
-    .ticker-wrap {
-      max-width: 1360px;
-      margin: 12px auto 0;
-      padding: 0 18px;
-    }
+    /* ==================== TICKER ==================== */
+    .ticker-wrap { max-width: 1360px; margin: 12px auto 0; padding: 0 18px; }
 
     .ticker-pill {
-      background: linear-gradient(90deg, rgba(217, 180, 91, 0.05), rgba(217, 180, 91, 0.13), rgba(217, 180, 91, 0.05));
-      border: 1px solid rgba(217, 180, 91, 0.28);
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+      border: 1px solid var(--gold-border);
       border-radius: 14px;
       padding: 9px 16px;
       display: flex;
@@ -291,15 +281,10 @@
       border-radius: 99px;
       font-size: 11px;
       font-weight: 900;
-      flex-shrink: 0;
     }
 
-    /* ==================== INTERACTIVE SWIPEABLE SHOWROOM DECK ==================== */
-    .showcase-section {
-      max-width: 1360px;
-      margin: 22px auto 46px;
-      padding: 0 18px;
-    }
+    /* ==================== SWIPEABLE SHOWROOM DECK ==================== */
+    .showcase-section { max-width: 1360px; margin: 22px auto 46px; padding: 0 18px; }
 
     .showcase-top-bar {
       display: flex;
@@ -314,9 +299,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: var(--gold);
     }
 
     .swipe-hint-pill {
@@ -325,41 +310,27 @@
       gap: 7px;
       font-size: 12px;
       color: var(--text-3);
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(128, 128, 128, 0.08);
       border: 1px solid var(--stroke);
       padding: 5px 12px;
       border-radius: 99px;
     }
 
-    .swipe-hint-pill .hand-anim {
-      display: inline-block;
-      animation: swipeHand 2.2s ease-in-out infinite;
-    }
+    .swipe-hint-pill .hand-anim { display: inline-block; animation: swipeHand 2.2s ease-in-out infinite; }
+    @keyframes swipeHand { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
 
-    @keyframes swipeHand {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(-6px); }
-    }
-
-    /* Main Swipe Viewport */
     .deck-viewport {
       position: relative;
       border-radius: var(--radius-xl);
       overflow: hidden;
-      border: 1px solid rgba(217, 180, 91, 0.25);
-      background:
-        radial-gradient(circle at 25% 35%, rgba(217, 180, 91, 0.12), transparent 48%),
-        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.06), transparent 45%),
-        linear-gradient(155deg, #121722 0%, #090c12 58%, #0e131d 100%);
-      box-shadow:
-        0 32px 75px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--gold-border);
+      background: linear-gradient(155deg, var(--bg-2), var(--bg-0));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
       touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
     }
 
-    /* Progress Bar across top of deck */
     .deck-progress-bars {
       position: absolute;
       top: 12px;
@@ -374,7 +345,7 @@
       flex: 1;
       height: 3.5px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(128, 128, 128, 0.25);
       overflow: hidden;
       cursor: pointer;
     }
@@ -384,36 +355,21 @@
       width: 0%;
       background: linear-gradient(90deg, var(--gold), var(--gold-bright));
       border-radius: 99px;
-      transition: width 0.15s linear;
     }
 
     .prog-segment.done .prog-fill { width: 100%; }
-    .prog-segment.active .prog-fill {
-      animation: fillSegment 6.5s linear forwards;
-    }
+    .prog-segment.active .prog-fill { animation: fillSegment 6.5s linear forwards; }
+    .deck-viewport.paused .prog-segment.active .prog-fill { animation-play-state: paused; }
+    @keyframes fillSegment { from { width: 0%; } to { width: 100%; } }
 
-    .deck-viewport.paused .prog-segment.active .prog-fill {
-      animation-play-state: paused;
-    }
-
-    @keyframes fillSegment {
-      from { width: 0%; }
-      to { width: 100%; }
-    }
-
-    /* Draggable Track */
     .deck-track {
       display: flex;
-      direction: ltr; /* Math simplicity for translateX */
+      direction: ltr;
       transition: transform 0.6s var(--ease-spring);
       will-change: transform;
       cursor: grab;
     }
-
-    .deck-track.dragging {
-      transition: none;
-      cursor: grabbing;
-    }
+    .deck-track.dragging { transition: none; cursor: grabbing; }
 
     .deck-slide {
       min-width: 100%;
@@ -423,10 +379,8 @@
       grid-template-columns: 1.05fr 1.15fr;
       align-items: center;
       gap: 32px;
-      position: relative;
     }
 
-    /* Slide Enter Micro-Animations */
     .deck-slide .slide-info-card,
     .deck-slide .slide-visual-stage {
       opacity: 0.45;
@@ -440,16 +394,15 @@
       transform: scale(1);
     }
 
-    /* Left Info Glass Panel */
     .slide-info-card {
-      background: rgba(13, 17, 24, 0.72);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-top-color: rgba(246, 220, 146, 0.35);
+      background: var(--glass-card);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--stroke-light);
+      border-top-color: var(--gold-border);
       border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.52);
+      padding: 26px;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.35);
     }
 
     .card-badges-row {
@@ -471,19 +424,14 @@
       font-weight: 800;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.42);
-      color: #34d399;
+      color: var(--emerald);
     }
-
-    .pill-status.sold {
-      background: rgba(244, 63, 94, 0.15);
-      border-color: rgba(244, 63, 94, 0.45);
-      color: #fb7185;
-    }
+    .pill-status.sold { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.45); color: var(--red); }
 
     .pill-time {
       font-size: 11.5px;
       color: var(--text-3);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(128, 128, 128, 0.1);
       border: 1px solid var(--stroke);
       padding: 4px 10px;
       border-radius: 9px;
@@ -493,30 +441,19 @@
       font-size: clamp(22px, 2.5vw, 30px);
       font-weight: 900;
       line-height: 1.35;
-      color: #fff;
-      margin-bottom: 14px;
-      letter-spacing: -0.3px;
+      color: var(--text-1);
+      margin-bottom: 12px;
     }
+    .slide-car-title .tick-accent { color: var(--emerald); margin-left: 6px; }
 
-    .slide-car-title .tick-accent {
-      color: var(--emerald);
-      margin-left: 6px;
-    }
-
-    .spec-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 18px;
-    }
-
+    .spec-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
     .spec-chip {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #e2e8f0;
+      background: rgba(128, 128, 128, 0.1);
+      border: 1px solid var(--stroke);
+      color: var(--text-2);
       padding: 5px 12px;
       border-radius: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
     }
 
@@ -525,68 +462,43 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 13px 15px;
+      padding: 12px 14px;
       border-radius: 15px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(128, 128, 128, 0.07);
       border: 1px solid var(--stroke);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
-    .agent-identity {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .agent-identity { display: flex; align-items: center; gap: 10px; }
     .agent-badge-ico {
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(145deg, rgba(217, 180, 91, 0.25), rgba(217, 180, 91, 0.05));
+      background: var(--gold-soft);
       border: 1px solid var(--gold-border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 17px;
     }
+    .agent-identity strong { display: block; font-size: 14px; font-weight: 800; color: var(--text-1); }
+    .agent-identity small { font-size: 11.5px; color: var(--gold); font-weight: 600; }
+    .agent-tel-display { font-size: 16px; font-weight: 900; color: var(--emerald); direction: ltr; }
 
-    .agent-identity strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .agent-identity small {
-      font-size: 11.5px;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .agent-tel-display {
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--emerald);
-      direction: ltr;
-    }
-
-    .cta-stack {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .cta-stack { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .btn-emerald-main {
       flex: 1.4;
-      min-width: 210px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      min-width: 205px;
+      background: var(--emerald);
       color: #fff;
       font-weight: 800;
       font-size: 13.5px;
       padding: 13px 16px;
       border-radius: 14px;
+      border: none;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -594,16 +506,12 @@
       box-shadow: 0 10px 26px var(--emerald-glow);
       transition: transform 0.25s var(--ease-spring), filter 0.25s;
     }
-
-    .btn-emerald-main:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
+    .btn-emerald-main:hover { transform: translateY(-2px); filter: brightness(1.08); }
 
     .btn-glass-secondary {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(128, 128, 128, 0.12);
       border: 1px solid var(--stroke-light);
-      color: #e2e8f0;
+      color: var(--text-1);
       font-weight: 700;
       font-size: 13px;
       padding: 13px 15px;
@@ -615,20 +523,15 @@
       gap: 6px;
       transition: 0.2s;
     }
+    .btn-glass-secondary:hover { border-color: var(--gold); color: var(--gold); }
 
-    .btn-glass-secondary:hover {
-      border-color: var(--gold);
-      color: var(--gold-bright);
-    }
-
-    /* Visual Car Stage */
     .slide-visual-stage {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 330px;
-      cursor: zoom-in;
+      cursor: pointer;
     }
 
     .studio-ring {
@@ -636,7 +539,7 @@
       width: 82%;
       aspect-ratio: 16 / 10;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(217, 180, 91, 0.18) 0%, transparent 68%);
+      background: radial-gradient(circle, var(--gold-soft) 0%, transparent 68%);
       filter: blur(22px);
       z-index: 1;
     }
@@ -646,7 +549,7 @@
       bottom: 8px;
       width: 84%;
       height: 28px;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(217, 180, 91, 0.14) 55%, transparent 80%);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 80%);
       filter: blur(7px);
       z-index: 1;
     }
@@ -658,14 +561,11 @@
       max-height: 360px;
       object-fit: contain;
       border-radius: 20px;
-      filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.8));
+      filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.68));
       transition: transform 0.5s var(--ease-spring);
       pointer-events: none;
     }
-
-    .slide-visual-stage:hover .stage-car-img {
-      transform: scale(1.035) translateY(-4px);
-    }
+    .slide-visual-stage:hover .stage-car-img { transform: scale(1.035) translateY(-4px); }
 
     .empty-studio-card {
       position: relative;
@@ -673,8 +573,8 @@
       width: 100%;
       height: 300px;
       border-radius: 22px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
-      border: 1px dashed rgba(217, 180, 91, 0.35);
+      background: rgba(128, 128, 128, 0.06);
+      border: 1px dashed var(--gold-border);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -695,12 +595,10 @@
       font-size: 16px;
       padding: 7px 18px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
       transform: rotate(-7deg);
       box-shadow: 0 12px 26px rgba(225, 29, 72, 0.5);
     }
 
-    /* Floating Side Arrows */
     .deck-nav-btn {
       position: absolute;
       top: 46%;
@@ -709,10 +607,10 @@
       width: 46px;
       height: 46px;
       border-radius: 15px;
-      background: rgba(10, 13, 19, 0.8);
+      background: var(--glass-header);
       backdrop-filter: blur(12px);
       border: 1px solid var(--gold-border);
-      color: var(--gold-bright);
+      color: var(--gold);
       font-size: 18px;
       cursor: pointer;
       display: flex;
@@ -720,20 +618,13 @@
       justify-content: center;
       transition: all 0.25s var(--ease-spring);
     }
-
-    .deck-nav-btn:hover {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #06080b;
-      transform: translateY(-50%) scale(1.06);
-    }
-
+    .deck-nav-btn:hover { background: var(--gold); color: #06080b; transform: translateY(-50%) scale(1.06); }
     .deck-nav-btn.prev { right: 14px; }
     .deck-nav-btn.next { left: 14px; }
 
-    /* Bottom Dock inside Deck */
     .deck-bottom-dock {
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(6, 8, 12, 0.72);
+      border-top: 1px solid var(--stroke);
+      background: rgba(0, 0, 0, 0.24);
       padding: 14px 24px 18px;
       display: flex;
       align-items: center;
@@ -741,19 +632,12 @@
       gap: 14px;
     }
 
-    .thumb-rail {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow-x: auto;
-      flex: 1;
-      scrollbar-width: none;
-    }
+    .thumb-rail { display: flex; align-items: center; gap: 10px; overflow-x: auto; flex: 1; scrollbar-width: none; }
     .thumb-rail::-webkit-scrollbar { display: none; }
 
     .thumb-chip {
       min-width: 215px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(128, 128, 128, 0.08);
       border: 1px solid var(--stroke);
       border-radius: 14px;
       padding: 8px 10px;
@@ -763,30 +647,16 @@
       cursor: pointer;
       transition: all 0.25s var(--ease-spring);
     }
-
-    .thumb-chip.active, .thumb-chip:hover {
-      border-color: var(--gold);
-      background: rgba(217, 180, 91, 0.11);
-      transform: translateY(-2px);
-    }
-
-    .thumb-chip img, .thumb-fallback {
-      width: 56px;
-      height: 42px;
-      border-radius: 9px;
-      object-fit: cover;
-      background: #171e2b;
-      flex-shrink: 0;
-    }
-
+    .thumb-chip.active, .thumb-chip:hover { border-color: var(--gold); background: var(--gold-soft); transform: translateY(-2px); }
+    .thumb-chip img, .thumb-fallback { width: 56px; height: 42px; border-radius: 9px; object-fit: cover; background: var(--bg-2); flex-shrink: 0; }
     .thumb-copy { overflow: hidden; }
-    .thumb-copy h4 { font-size: 12px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .thumb-copy h4 { font-size: 12px; font-weight: 800; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .thumb-copy span { font-size: 11px; color: var(--emerald); display: block; margin-top: 2px; font-weight: 600; }
 
     .deck-counter {
       font-size: 13px;
       font-weight: 900;
-      color: var(--gold-bright);
+      color: var(--gold);
       background: var(--gold-soft);
       border: 1px solid var(--gold-border);
       padding: 7px 14px;
@@ -795,100 +665,34 @@
       flex-shrink: 0;
     }
 
-    /* ==================== SECTION WRAPPERS & SCROLL REVEAL ==================== */
-    .container {
-      max-width: 1360px;
-      margin: 0 auto 58px;
-      padding: 0 18px;
-    }
+    /* ==================== CONTAINERS & TOOLBAR ==================== */
+    .container { max-width: 1360px; margin: 0 auto 58px; padding: 0 18px; }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
-    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .sec-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .sec-title-group small { display: block; font-size: 11.5px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .sec-title-group h2 { font-size: clamp(20px, 2.2vw, 25px); font-weight: 900; color: var(--text-1); }
 
-    .sec-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .sec-title-group small {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .sec-title-group h2 {
-      font-size: clamp(20px, 2.2vw, 25px);
-      font-weight: 900;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Search & Filter Toolbar */
-    .toolbar-panel {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      width: 100%;
-      margin-bottom: 22px;
-    }
-
-    .search-field-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .search-field-wrap span {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      opacity: 0.6;
-      pointer-events: none;
-    }
+    .toolbar-panel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; margin-bottom: 22px; }
+    .search-field-wrap { position: relative; flex: 1; min-width: 240px; }
+    .search-field-wrap span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none; }
 
     .search-input {
       width: 100%;
       background: var(--bg-2);
       border: 1px solid var(--stroke-light);
-      color: #fff;
+      color: var(--text-1);
       padding: 12px 42px 12px 14px;
       border-radius: 14px;
       font-size: 13.5px;
       outline: none;
       transition: 0.25s;
     }
+    .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
 
-    .search-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(217, 180, 91, 0.14);
-    }
-
-    .filter-scroll {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 2px 0;
-    }
+    .filter-scroll { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
     .filter-scroll::-webkit-scrollbar { display: none; }
 
     .f-chip {
@@ -903,203 +707,307 @@
       white-space: nowrap;
       transition: all 0.25s var(--ease-spring);
     }
+    .f-chip.active, .f-chip:hover { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
 
-    .f-chip.active, .f-chip:hover {
-      background: linear-gradient(135deg, rgba(246, 220, 146, 0.18), rgba(217, 180, 91, 0.08));
-      border-color: var(--gold);
-      color: var(--gold-bright);
-    }
+    .view-toggle { display: inline-flex; background: var(--bg-2); border: 1px solid var(--stroke); padding: 4px; border-radius: 13px; gap: 4px; }
+    .v-btn { background: transparent; border: none; color: var(--text-3); padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .v-btn.active { background: var(--gold); color: #06080b; }
 
-    .view-toggle {
-      display: inline-flex;
-      background: var(--bg-2);
-      border: 1px solid var(--stroke);
-      padding: 4px;
-      border-radius: 13px;
-      gap: 4px;
-    }
-
-    .v-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-3);
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .v-btn.active {
-      background: var(--gold);
-      color: #06080b;
-    }
-
-    /* ==================== INVENTORY CARDS (GRID & SWIPE RAIL) ==================== */
-    .cars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 20px;
-    }
-
-    .cars-grid.swipe-mode {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      gap: 16px;
-      padding-bottom: 14px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .cars-grid.swipe-mode .bento-car-card {
-      min-width: 82vw;
-      max-width: 360px;
-      scroll-snap-align: center;
-      flex-shrink: 0;
-    }
+    /* ==================== BENTO INVENTORY CARDS ==================== */
+    .cars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+    .cars-grid.swipe-mode { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 14px; -webkit-overflow-scrolling: touch; }
+    .cars-grid.swipe-mode .bento-car-card { min-width: 82vw; max-width: 360px; scroll-snap-align: center; flex-shrink: 0; }
 
     .bento-car-card {
-      background: linear-gradient(165deg, rgba(20, 25, 36, 0.92), rgba(11, 14, 20, 0.96));
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--stroke);
       border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
       transition: transform 0.35s var(--ease-spring), border-color 0.3s, box-shadow 0.35s;
-      position: relative;
     }
-
-    .bento-car-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold-border);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.6);
-    }
+    .bento-car-card:hover { transform: translateY(-5px); border-color: var(--gold-border); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42); }
 
     .bento-media {
       position: relative;
-      height: 195px;
-      background:
-        radial-gradient(circle at 50% 60%, rgba(217, 180, 91, 0.12), transparent 68%),
-        linear-gradient(180deg, #151b26 0%, #0b0e14 100%);
+      height: 198px;
+      background: radial-gradient(circle at 50% 60%, var(--gold-soft), transparent 68%), var(--bg-2);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      cursor: zoom-in;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--stroke);
     }
+    .bento-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--ease-spring); }
+    .bento-car-card:hover .bento-media img { transform: scale(1.06); }
 
-    .bento-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s var(--ease-spring);
-    }
-
-    .bento-car-card:hover .bento-media img {
-      transform: scale(1.05);
-    }
-
-    .bento-time-tag {
+    .bento-badges-overlay {
       position: absolute;
       top: 12px;
       right: 12px;
+      left: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .bento-time-tag, .bento-year-tag {
       background: rgba(5, 6, 8, 0.72);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 99px;
     }
+    .bento-year-tag { color: var(--gold-bright); border-color: var(--gold-border); }
 
     .bento-sold-cover {
       position: absolute;
       inset: 0;
-      background: rgba(159, 18, 57, 0.76);
-      backdrop-filter: blur(2px);
+      background: rgba(159, 18, 57, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 18px;
       color: #fff;
-      letter-spacing: 0.5px;
     }
 
-    .bento-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 14px;
-    }
+    .bento-body { padding: 18px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 12px; }
+    .bento-body h3 { font-size: 17px; font-weight: 900; color: var(--text-1); margin-bottom: 6px; }
+    .bento-body p { font-size: 12.5px; color: var(--text-3); line-height: 1.7; }
 
-    .bento-body h3 {
-      font-size: 17px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .bento-body p {
-      font-size: 12.5px;
-      color: var(--text-3);
-      line-height: 1.75;
-    }
-
-    .bento-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .bento-agent {
-      font-size: 12.5px;
+    .bento-mini-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .mini-spec-pill {
+      font-size: 11px;
       font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(128, 128, 128, 0.1);
       color: var(--text-2);
     }
 
-    .bento-agent strong {
-      display: block;
-      color: var(--emerald);
-      font-size: 13.5px;
-      direction: ltr;
-      text-align: right;
-    }
+    .bento-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--stroke); }
+    .bento-agent { font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+    .bento-agent strong { display: block; color: var(--emerald); font-size: 13.5px; direction: ltr; text-align: right; }
 
-    .bento-inquiry-btn {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.08));
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #34d399;
-      padding: 8px 14px;
+    .bento-open-btn {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 8px 13px;
       border-radius: 11px;
       font-size: 12px;
       font-weight: 800;
-      cursor: pointer;
       transition: 0.2s;
     }
+    .bento-car-card:hover .bento-open-btn { background: var(--gold); color: #06080b; }
 
-    .bento-inquiry-btn:hover {
-      background: var(--emerald);
-      color: #fff;
+    /* ==================== FULL CAR DETAIL SHOWCASE MODAL (SPLIT VIEW) ==================== */
+    .detail-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(3, 5, 8, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s var(--ease-spring);
     }
 
-    /* ==================== TEAM & DEPARTMENTS BENTO ==================== */
-    .dept-grid {
+    .detail-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .detail-window {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-1);
+      border: 1px solid var(--gold-border);
+      border-radius: 28px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.88);
+      position: relative;
+      transform: translateY(28px) scale(0.95);
+      transition: transform 0.42s var(--ease-spring);
+    }
+
+    .detail-backdrop.open .detail-window { transform: translateY(0) scale(1); }
+
+    .detail-close-btn {
+      position: sticky;
+      top: 14px;
+      float: left;
+      margin: 14px 0 0 14px;
+      z-index: 25;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: rgba(15, 20, 30, 0.88);
+      border: 1px solid var(--gold-border);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .detail-close-btn:hover { background: var(--red); border-color: var(--red); }
+
+    .detail-split {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: 1.05fr 1.15fr;
+      min-height: 540px;
+    }
+
+    /* Visual Column */
+    .detail-media-col {
+      background:
+        radial-gradient(circle at 50% 45%, var(--gold-soft), transparent 65%),
+        linear-gradient(160deg, var(--bg-2), var(--bg-0));
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-left: 1px solid var(--stroke);
+    }
+
+    .detail-photo-frame {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .detail-photo-frame img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 20px;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.75));
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .detail-photo-frame:hover img { transform: scale(1.03); }
+
+    .detail-media-caption {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Specs & Contact Column */
+    .detail-info-col {
+      padding: 30px 28px 28px;
+      display: flex;
+      flex-direction: column;
       gap: 18px;
     }
 
+    .detail-title {
+      font-size: clamp(22px, 2.3vw, 28px);
+      font-weight: 900;
+      color: var(--text-1);
+      line-height: 1.35;
+    }
+
+    /* Auto-Extracted Smart Spec Bento */
+    .smart-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .smart-spec-box {
+      background: rgba(128, 128, 128, 0.08);
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .smart-spec-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .smart-spec-box small { display: block; font-size: 11px; color: var(--text-3); }
+    .smart-spec-box strong { display: block; font-size: 13.5px; font-weight: 800; color: var(--text-1); }
+
+    .detail-options-section h4 {
+      font-size: 12.5px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .detail-options-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .opt-pill {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    body[data-theme-mode="light"] .opt-pill { color: var(--text-1); }
+
+    .detail-raw-quote {
+      background: rgba(128, 128, 128, 0.06);
+      border-right: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .detail-actions-box {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: auto;
+    }
+
+    .detail-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* ==================== DEPARTMENTS, ADDRESS & FOOTER ==================== */
+    .dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .dept-card {
-      background: linear-gradient(160deg, var(--bg-2), #0b0e14);
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--stroke);
       border-top: 2px solid var(--gold);
       border-radius: 22px;
@@ -1109,238 +1017,79 @@
       gap: 16px;
       transition: 0.3s var(--ease-spring);
     }
+    .dept-card:hover { border-color: var(--gold-border); transform: translateY(-3px); }
+    .dept-top { display: flex; align-items: center; gap: 14px; }
+    .dept-ico { width: 48px; height: 48px; border-radius: 15px; background: var(--gold-soft); border: 1px solid var(--gold-border); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .dept-top small { display: block; font-size: 12px; color: var(--gold); font-weight: 700; }
+    .dept-top h3 { font-size: 18px; font-weight: 900; color: var(--text-1); }
 
-    .dept-card:hover {
-      border-color: var(--gold-border);
-      transform: translateY(-3px);
-    }
-
-    .dept-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .dept-ico {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      flex-shrink: 0;
-    }
-
-    .dept-top small {
-      display: block;
-      font-size: 12px;
-      color: var(--gold-bright);
-      font-weight: 700;
-    }
-
-    .dept-top h3 {
-      font-size: 18px;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .dept-links {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
+    .dept-links { display: flex; flex-direction: column; gap: 9px; }
     .dept-tel-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 11px 14px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(128, 128, 128, 0.07);
       border: 1px solid var(--stroke);
       font-size: 13.5px;
       font-weight: 700;
       transition: 0.2s;
     }
+    .dept-tel-row:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
+    .dept-tel-row strong { color: var(--emerald); direction: ltr; font-size: 15px; }
 
-    .dept-tel-row:hover {
-      border-color: var(--emerald);
-      background: rgba(16, 185, 129, 0.09);
-    }
+    .address-bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .glass-info-panel { background: var(--glass-card); backdrop-filter: blur(14px); border: 1px solid var(--stroke); border-radius: 22px; padding: 26px; }
+    .glass-info-panel h3 { font-size: 17.5px; font-weight: 900; color: var(--gold); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .glass-info-panel p { font-size: 13.5px; color: var(--text-2); line-height: 1.9; }
+    .map-btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .map-action { background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold); padding: 9px 15px; border-radius: 12px; font-size: 12.5px; font-weight: 800; transition: 0.2s; }
+    .map-action:hover { background: var(--gold); color: #06080b; }
 
-    .dept-tel-row strong {
-      color: var(--emerald);
-      direction: ltr;
-      font-size: 15px;
-    }
+    footer { border-top: 1px solid var(--stroke); background: rgba(0, 0, 0, 0.35); padding: 36px 20px 44px; text-align: center; color: var(--text-3); font-size: 13px; }
+    .footer-phones-wrap { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    .f-phone-pill { background: var(--bg-2); border: 1px solid var(--gold-border); color: var(--gold); padding: 7px 14px; border-radius: 11px; font-weight: 700; font-size: 12.5px; }
 
-    /* Address & Info Bento */
-    .address-bento {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
-    .glass-info-panel {
-      background: linear-gradient(155deg, var(--bg-2), #0a0d13);
-      border: 1px solid var(--stroke);
-      border-radius: 22px;
-      padding: 26px;
-    }
-
-    .glass-info-panel h3 {
-      font-size: 17.5px;
-      font-weight: 900;
-      color: var(--gold-bright);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .glass-info-panel p {
-      font-size: 13.5px;
-      color: var(--text-2);
-      line-height: 1.9;
-    }
-
-    .map-btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .map-action {
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-bright);
-      padding: 9px 15px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      transition: 0.2s;
-    }
-
-    .map-action:hover {
-      background: var(--gold);
-      color: #06080b;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--stroke);
-      background: #040507;
-      padding: 36px 20px 44px;
-      text-align: center;
-      color: var(--text-3);
-      font-size: 13px;
-    }
-
-    .footer-phones-wrap {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 16px 0;
-    }
-
-    .f-phone-pill {
-      background: var(--bg-2);
-      border: 1px solid var(--gold-border);
-      color: var(--gold-bright);
-      padding: 7px 14px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 12.5px;
-    }
-
-    /* ==================== ADAPTIVE MODAL / MOBILE BOTTOM SHEET ==================== */
-    .sheet-backdrop {
+    /* Lightbox & Toast */
+    .lightbox-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 150;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s var(--ease-spring);
+      transition: opacity 0.28s ease;
     }
+    .lightbox-backdrop.open { opacity: 1; pointer-events: auto; }
+    .lightbox-backdrop img { max-width: 94vw; max-height: 88vh; border-radius: 18px; border: 1px solid var(--gold-border); }
 
-    .sheet-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .sheet-card {
-      background: linear-gradient(165deg, #151b26, #0c1018);
+    .toast-msg {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 250;
+      background: var(--bg-2);
       border: 1px solid var(--gold-border);
-      border-radius: 26px;
-      max-width: 440px;
-      width: 100%;
-      padding: 26px;
-      text-align: center;
-      transform: translateY(28px) scale(0.96);
-      transition: transform 0.4s var(--ease-spring);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      color: var(--text-1);
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s var(--ease-spring);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .sheet-backdrop.open .sheet-card {
-      transform: translateY(0) scale(1);
-    }
-
-    .sheet-grab-handle {
-      display: none;
-      width: 44px;
-      height: 5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.22);
-      margin: 0 auto 16px;
-    }
-
-    .sheet-card h3 {
-      color: var(--gold-bright);
-      font-size: 19px;
-      font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .sheet-card p {
-      color: var(--text-2);
-      font-size: 14px;
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .sheet-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .lightbox-photo {
-      max-width: 94vw;
-      max-height: 86vh;
-      border-radius: 20px;
-      border: 1px solid var(--gold-border);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
-      transform: scale(0.92);
-      transition: transform 0.35s var(--ease-spring);
-    }
-
-    .sheet-backdrop.open .lightbox-photo {
-      transform: scale(1);
-    }
-
-    /* ==================== MOBILE FLOATING APP DOCK (AUTO-ACTIVATED ON PHONES) ==================== */
+    /* Mobile Dock */
     .mobile-dock {
       display: none;
       position: fixed;
@@ -1348,17 +1097,16 @@
       right: 14px;
       left: 14px;
       z-index: 100;
-      background: rgba(13, 17, 24, 0.88);
+      background: var(--glass-header);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--stroke-light);
       border-radius: 22px;
       padding: 8px 10px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
-
     .dock-item {
       display: flex;
       flex-direction: column;
@@ -1373,103 +1121,64 @@
       background: transparent;
       border: none;
       cursor: pointer;
-      transition: 0.2s;
     }
-
     .dock-item .d-ico { font-size: 18px; line-height: 1; }
+    .dock-item.active { color: var(--gold); background: var(--gold-soft); }
+    .dock-item.call-highlight { background: var(--emerald); color: #fff; }
 
-    .dock-item.active, .dock-item:active {
-      color: var(--gold-bright);
-      background: rgba(217, 180, 91, 0.14);
-    }
-
-    .dock-item.call-highlight {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-    }
-
-    /* ==================== RESPONSIVE MAGIC (MOBILE APP MODE) ==================== */
     @media (max-width: 960px) {
       body { padding-bottom: 88px; }
       .desktop-nav, .btn-ghost-phone { display: none; }
       .mobile-dock { display: grid; }
-
       .header-wrap { padding: 10px 12px 0; }
       .header-bar { padding: 10px 12px; border-radius: 16px; }
       .brand-crest { width: 38px; height: 38px; border-radius: 12px; }
       .brand-meta h1 { font-size: 14.5px; }
-      .btn-tg-pill { padding: 7px 11px; font-size: 11.5px; }
+      .ticker-wrap, .showcase-section, .container { padding: 0 12px; }
 
-      .ticker-wrap { padding: 0 12px; }
-      .showcase-section, .container { padding: 0 12px; }
-
-      .deck-viewport { border-radius: 24px; }
-      .deck-slide {
-        grid-template-columns: 1fr;
-        padding: 32px 16px 18px;
-        gap: 16px;
-      }
-
-      .slide-visual-stage {
-        order: -1;
-        min-height: 205px;
-      }
-
+      .deck-slide { grid-template-columns: 1fr; padding: 32px 16px 18px; gap: 16px; }
+      .slide-visual-stage { order: -1; min-height: 205px; }
       .stage-car-img { max-height: 225px; }
       .empty-studio-card { height: 195px; }
-
-      .slide-info-card {
-        padding: 18px;
-        border-radius: 20px;
-      }
-
+      .slide-info-card { padding: 18px; border-radius: 20px; }
       .slide-car-title { font-size: 21px; }
-
-      .deck-nav-btn {
-        top: 132px;
-        width: 36px;
-        height: 36px;
-        border-radius: 12px;
-        font-size: 15px;
-      }
+      .deck-nav-btn { top: 130px; width: 36px; height: 36px; border-radius: 12px; font-size: 15px; }
       .deck-nav-btn.prev { right: 10px; }
       .deck-nav-btn.next { left: 10px; }
-
       .deck-bottom-dock { padding: 12px 14px 14px; }
       .thumb-chip { min-width: 185px; }
+      .cars-grid { grid-template-columns: 1fr; }
 
-      /* Bottom Sheet Modal on Mobile */
-      .sheet-backdrop {
-        align-items: flex-end;
-        padding: 0;
-      }
-      .sheet-card {
+      /* Mobile Full-App Detail Sheet */
+      .detail-backdrop { padding: 0; align-items: flex-end; }
+      .detail-window {
         max-width: 100%;
+        max-height: 94vh;
         border-radius: 26px 26px 0 0;
         border-bottom: none;
-        padding: 16px 20px max(24px, env(safe-area-inset-bottom));
         transform: translateY(100%);
       }
-      .sheet-backdrop.open .sheet-card {
-        transform: translateY(0);
-      }
-      .sheet-grab-handle { display: block; }
-
-      .cars-grid { grid-template-columns: 1fr; }
+      .detail-backdrop.open .detail-window { transform: translateY(0); }
+      .detail-split { grid-template-columns: 1fr; }
+      .detail-media-col { border-left: none; border-bottom: 1px solid var(--stroke); padding: 24px 18px 18px; }
+      .detail-photo-frame img { max-height: 240px; }
+      .detail-info-col { padding: 20px 18px max(26px, env(safe-area-inset-bottom)); }
+      .detail-actions-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <div class="ambient-bg"><div class="ambient-orb"></div></div>
-  <div class="noise-layer"></div>
+  <div class="custom-bg-photo" id="custom-bg-photo"></div>
+  <div class="custom-bg-scrim" id="custom-bg-scrim"></div>
 
-  <!-- FLOATING GLASS HEADER -->
+  <!-- HEADER -->
   <div class="header-wrap">
     <header class="header-bar">
       <div class="brand-box">
         <div class="brand-crest">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f6dc92" stroke-width="1.9">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="color:var(--gold-bright);">
             <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
             <path d="M7.2 13.5l1.5-3h6.6l1.5 3M6.5 13.5h11v2.8h-11z"/>
           </svg>
@@ -1495,45 +1204,42 @@
           <span>📞</span>
           <span id="ui-header-phone">09961061800</span>
         </a>
-        <a id="ui-tg-join-link" href="https://t.me/" target="_blank" class="btn-tg-pill">
+        <button id="ui-tg-join-btn" class="btn-tg-pill" onclick="openTelegramUrl('')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#2aabee">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21 0 .33z"/>
           </svg>
           <span>کانال تلگرام</span>
-        </a>
+        </button>
       </div>
     </header>
   </div>
 
-  <!-- ANNOUNCEMENT TICKER -->
-  <div class="ticker-wrap">
+  <!-- ANNOUNCEMENT -->
+  <div class="ticker-wrap" id="ui-ticker-wrap">
     <div class="ticker-pill">
       <span class="ticker-tag" id="ui-announcement-badge">تضمین کارشناسی</span>
-      <span id="ui-announcement">کلیه خودروهای این مجموعه به شرط کارشناسی رنگ و فنی فروخته می‌شود.</span>
+      <span id="ui-announcement">کلیه خودروهای این مجموعه به شرط کارشناسی رنگ و آبرنگ فروخته می‌شود.</span>
     </div>
   </div>
 
-  <!-- SWIPEABLE LUXURY SHOWROOM DECK -->
+  <!-- SWIPEABLE SHOWROOM DECK -->
   <section class="showcase-section" id="top">
     <div class="showcase-top-bar">
       <div class="showcase-label">
         <span>✨</span>
-        <span>جدیدترین فایل‌های نمایشگاه</span>
+        <span id="ui-hero-heading">جدیدترین فایل‌های نمایشگاه</span>
       </div>
       <div class="swipe-hint-pill">
         <span class="hand-anim">👈</span>
-        <span>برای ورق زدن بکشید یا کلیک کنید</span>
+        <span id="ui-swipe-hint">برای ورق زدن بکشید یا کلیک کنید</span>
       </div>
     </div>
 
     <div class="deck-viewport" id="deck-viewport">
       <div class="deck-progress-bars" id="deck-progress-bars"></div>
-
       <button class="deck-nav-btn prev" onclick="prevSlide()" aria-label="قبلی">❯</button>
       <button class="deck-nav-btn next" onclick="nextSlide()" aria-label="بعدی">❮</button>
-
       <div class="deck-track" id="deck-track"></div>
-
       <div class="deck-bottom-dock">
         <div class="thumb-rail" id="hero-thumbs"></div>
         <div class="deck-counter" id="slide-counter">1 / 1</div>
@@ -1545,8 +1251,8 @@
   <section class="container reveal" id="available-cars">
     <div class="sec-header">
       <div class="sec-title-group">
-        <small>LIVE INVENTORY</small>
-        <h2>موجودی خودروها و فایل‌های کانال</h2>
+        <small id="ui-inv-small">LIVE INVENTORY</small>
+        <h2 id="ui-inv-title">موجودی خودروها و فایل‌های کانال</h2>
       </div>
       <div class="view-toggle">
         <button class="v-btn active" id="v-grid-btn" onclick="setViewMode('grid')">شبکه‌ای</button>
@@ -1557,26 +1263,26 @@
     <div class="toolbar-panel">
       <div class="search-field-wrap">
         <span>🔍</span>
-        <input type="text" id="search-box" class="search-input" placeholder="جستجوی نام خودرو (اطلس، دنا، کوییک، پلاک تهران...)" oninput="renderGrid()" />
+        <input type="text" id="search-box" class="search-input" placeholder="جستجوی خودرو (اطلس، دنا، کوییک، مدل، رنگ...)" oninput="renderGrid()" />
       </div>
       <div class="filter-scroll">
         <button class="f-chip active" onclick="setFilter('all', this)">همه خودروها</button>
         <button class="f-chip" onclick="setFilter('available', this)">فقط موجود</button>
-        <button class="f-chip" onclick="setFilter('beigi', this)">خانم بیگی</button>
-        <button class="f-chip" onclick="setFilter('habibi', this)">خانم حبیبی</button>
-        <button class="f-chip" onclick="setFilter('razaghi', this)">خانم رزاقی</button>
+        <button class="f-chip" onclick="setFilter('beigi', this)" id="f-chip-sales">خانم بیگی</button>
+        <button class="f-chip" onclick="setFilter('habibi', this)" id="f-chip-manager">خانم حبیبی</button>
+        <button class="f-chip" onclick="setFilter('razaghi', this)" id="f-chip-docs">خانم رزاقی</button>
       </div>
     </div>
 
     <div class="cars-grid" id="cars-grid"></div>
   </section>
 
-  <!-- SPECIALISTS & DEPARTMENTS -->
+  <!-- DEPARTMENTS -->
   <section class="container reveal" id="departments-section">
     <div class="sec-header">
       <div class="sec-title-group">
-        <small>DIRECT CONTACT</small>
-        <h2>واحدهای مجموعه و کارشناسان فروش</h2>
+        <small id="ui-dept-small">DIRECT CONTACT</small>
+        <h2 id="ui-dept-title">واحدهای مجموعه و کارشناسان فروش</h2>
       </div>
     </div>
 
@@ -1585,23 +1291,14 @@
         <div class="dept-top">
           <div class="dept-ico">👑</div>
           <div>
-            <small>مدیریت و امور مالی</small>
-            <h3>خانم حبیبی</h3>
+            <small id="ui-dept1-role">مدیریت و امور مالی</small>
+            <h3 id="ui-dept1-name">خانم حبیبی</h3>
           </div>
         </div>
         <div class="dept-links">
-          <a id="ui-dept1-p1" href="tel:09121461271" class="dept-tel-row">
-            <span>📲 همراه اول</span>
-            <strong>09121461271</strong>
-          </a>
-          <a id="ui-dept1-p2" href="tel:09352581355" class="dept-tel-row">
-            <span>📲 ایرانسل</span>
-            <strong>09352581355</strong>
-          </a>
-          <a id="ui-dept1-land" href="tel:02133314601" class="dept-tel-row">
-            <span>☎️ خط ثابت دفتر</span>
-            <strong>021-33314601</strong>
-          </a>
+          <a id="ui-dept1-p1" href="tel:09121461271" class="dept-tel-row"><span>📲 شماره اول</span><strong>09121461271</strong></a>
+          <a id="ui-dept1-p2" href="tel:09352581355" class="dept-tel-row"><span>📲 شماره دوم</span><strong>09352581355</strong></a>
+          <a id="ui-dept1-land" href="tel:02133314601" class="dept-tel-row"><span>☎️ خط ثابت دفتر</span><strong>021-33314601</strong></a>
         </div>
       </div>
 
@@ -1609,19 +1306,13 @@
         <div class="dept-top">
           <div class="dept-ico">🚘</div>
           <div>
-            <small>کارشناس فروش</small>
-            <h3>خانم بیگی</h3>
+            <small id="ui-dept2-role">کارشناس فروش</small>
+            <h3 id="ui-dept2-name">خانم بیگی</h3>
           </div>
         </div>
         <div class="dept-links">
-          <a id="ui-dept2-p1" href="tel:09961061800" class="dept-tel-row">
-            <span>📲 استعلام و فروش</span>
-            <strong>09961061800</strong>
-          </a>
-          <a id="ui-dept2-land" href="tel:02133314601" class="dept-tel-row">
-            <span>☎️ خط ثابت دفتر</span>
-            <strong>021-33314601</strong>
-          </a>
+          <a id="ui-dept2-p1" href="tel:09961061800" class="dept-tel-row"><span>📲 استعلام و فروش</span><strong>09961061800</strong></a>
+          <a id="ui-dept2-land" href="tel:02133314601" class="dept-tel-row"><span>☎️ خط ثابت دفتر</span><strong>021-33314601</strong></a>
         </div>
       </div>
 
@@ -1629,19 +1320,13 @@
         <div class="dept-top">
           <div class="dept-ico">📑</div>
           <div>
-            <small>اسناد و مدارک</small>
-            <h3>خانم رزاقی</h3>
+            <small id="ui-dept3-role">اسناد و مدارک</small>
+            <h3 id="ui-dept3-name">خانم رزاقی</h3>
           </div>
         </div>
         <div class="dept-links">
-          <a id="ui-dept3-p1" href="tel:09962203006" class="dept-tel-row">
-            <span>📱 پیگیری سند و مدارک</span>
-            <strong>09962203006</strong>
-          </a>
-          <a id="ui-dept3-land" href="tel:02133314601" class="dept-tel-row">
-            <span>☎️ خط ثابت دفتر</span>
-            <strong>021-33314601</strong>
-          </a>
+          <a id="ui-dept3-p1" href="tel:09962203006" class="dept-tel-row"><span>📱 پیگیری سند و مدارک</span><strong>09962203006</strong></a>
+          <a id="ui-dept3-land" href="tel:02133314601" class="dept-tel-row"><span>☎️ خط ثابت دفتر</span><strong>021-33314601</strong></a>
         </div>
       </div>
     </div>
@@ -1656,11 +1341,12 @@
       </div>
       <div class="glass-info-panel">
         <h3>📍 <span id="ui-about-title">آدرس دفتر فروش خودرو خانم حبیبی</span></h3>
-        <p id="ui-address-full" style="font-weight:800;color:#fff;margin-bottom:6px;">تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</p>
+        <p id="ui-address-full" style="font-weight:800;color:var(--text-1);margin-bottom:6px;">تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</p>
         <p id="ui-about-text">فروش انواع خودرو صفر و کارکرده با سند آماده انتقال و تحویل فوری.</p>
+        <p id="ui-hours-text" style="color:var(--gold);font-weight:700;margin-top:6px;">همه‌روزه از ساعت ۹ صبح تا ۸ شب</p>
         <div class="map-btn-row">
-          <a href="https://www.google.com/maps/search/?api=1&query=تهران+پل+آهنگ+کوچه+سید+علیا+پلاک+6" target="_blank" class="map-action">🗺️ مسیریابی گوگل مپ</a>
-          <a href="https://neshan.org/maps/search/تهران%20پل%20آهنگ%20کوچه%20سید%20علیا" target="_blank" class="map-action">🧭 مسیریابی نشان</a>
+          <a id="ui-google-map" href="https://www.google.com/maps/search/?api=1&query=تهران+پل+آهنگ+کوچه+سید+علیا+پلاک+6" target="_blank" class="map-action">🗺️ مسیریابی گوگل مپ</a>
+          <a id="ui-neshan-map" href="https://neshan.org/maps/search/تهران%20پل%20آهنگ%20کوچه%20سید%20علیا" target="_blank" class="map-action">🧭 مسیریابی نشان</a>
           <a id="ui-map-landline" href="tel:02133314601" class="map-action">☎️ 021-33314601</a>
         </div>
       </div>
@@ -1669,81 +1355,88 @@
 
   <!-- FOOTER -->
   <footer>
-    <div style="font-weight: 900; font-size: 16.5px; color: #fff;" id="ui-footer-title">دفتر فروش خودرو خانم حبیبی</div>
+    <div style="font-weight: 900; font-size: 16.5px; color: var(--text-1);" id="ui-footer-title">دفتر فروش خودرو خانم حبیبی</div>
     <p style="margin-top: 6px; color: var(--gold);" id="ui-footer-sub">فروش انواع خودرو صفر و کارکرده</p>
     <p style="margin-top: 6px;" id="ui-footer-address">📌 تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</p>
-    <div class="footer-phones-wrap">
-      <a href="tel:09961061800" class="f-phone-pill">خانم بیگی: 09961061800</a>
-      <a href="tel:09121461271" class="f-phone-pill">خانم حبیبی: 09121461271</a>
-      <a href="tel:09352581355" class="f-phone-pill">خانم حبیبی: 09352581355</a>
-      <a href="tel:09962203006" class="f-phone-pill">خانم رزاقی: 09962203006</a>
-      <a href="tel:02133314601" class="f-phone-pill">خط ثابت: 021-33314601</a>
-    </div>
-    <p style="font-size: 11.5px; opacity: 0.6; margin-top: 14px;">
-      ویترین آنلاین رسمی • <a href="admin.html" style="color:var(--gold-bright);text-decoration:underline;">پنل مدیریت</a>
+    <div class="footer-phones-wrap" id="ui-footer-phones"></div>
+    <p style="font-size: 11.5px; opacity: 0.7; margin-top: 14px;">
+      <span id="ui-footer-note">ویترین آنلاین رسمی</span> • <a href="admin.html" style="color:var(--gold);text-decoration:underline;">پنل مدیریت</a>
     </p>
   </footer>
 
-  <!-- MOBILE NATIVE APP FLOATING DOCK -->
+  <!-- MOBILE FLOATING DOCK -->
   <nav class="mobile-dock" aria-label="منوی سریع موبایل">
-    <a href="#top" class="dock-item active" onclick="highlightDock(this)">
-      <span class="d-ico">✨</span>
-      <span>ویترین</span>
-    </a>
-    <a href="#available-cars" class="dock-item" onclick="highlightDock(this)">
-      <span class="d-ico">🚘</span>
-      <span>موجودی</span>
-    </a>
-    <button class="dock-item call-highlight" onclick="openConsult('', 'خانم بیگی', siteSettings.secondaryPhone || '09961061800', siteSettings.telegramLink || 'https://t.me/')">
-      <span class="d-ico">📞</span>
-      <span>استعلام سریع</span>
-    </button>
-    <a href="#departments-section" class="dock-item" onclick="highlightDock(this)">
-      <span class="d-ico">📍</span>
-      <span>تماس و آدرس</span>
-    </a>
+    <a href="#top" class="dock-item active" onclick="highlightDock(this)"><span class="d-ico">✨</span><span>ویترین</span></a>
+    <a href="#available-cars" class="dock-item" onclick="highlightDock(this)"><span class="d-ico">🚘</span><span>موجودی</span></a>
+    <a id="ui-dock-call" href="tel:09961061800" class="dock-item call-highlight"><span class="d-ico">📞</span><span>استعلام سریع</span></a>
+    <a href="#departments-section" class="dock-item" onclick="highlightDock(this)"><span class="d-ico">📍</span><span>تماس و آدرس</span></a>
   </nav>
 
-  <!-- INQUIRY MODAL / MOBILE BOTTOM SHEET -->
-  <div class="sheet-backdrop" id="consult-modal" onclick="closeSheet('consult-modal')">
-    <div class="sheet-card" onclick="event.stopPropagation()">
-      <div class="sheet-grab-handle"></div>
-      <h3>استعلام قیمت و مشاوره</h3>
-      <p id="modal-car-info">تماس با خانم بیگی جهت استعلام</p>
-      <div class="sheet-btns">
-        <a id="modal-call-btn" href="tel:09961061800" class="btn-emerald-main" style="width:100%;">📞 تماس با خانم بیگی جهت استعلام</a>
-        <a id="modal-landline-btn" href="tel:02133314601" class="btn-glass-secondary" style="width:100%;">☎️ خط ثابت دفتر: 02133314601</a>
-        <a id="modal-tg-btn" href="https://t.me/" target="_blank" class="btn-glass-secondary" style="width:100%;border-color:rgba(42,171,238,0.45);color:#7dd3fc;">✈️ مشاهده آگهی در تلگرام</a>
-        <button class="btn-glass-secondary" style="width:100%;" onclick="closeSheet('consult-modal')">بستن</button>
-      </div>
+  <!-- SPLIT-SCREEN CAR DETAIL PAGE / MODAL -->
+  <div class="detail-backdrop" id="car-detail-modal" onclick="closeCarDetail()">
+    <div class="detail-window" onclick="event.stopPropagation()">
+      <button class="detail-close-btn" onclick="closeCarDetail()" aria-label="بستن">✕</button>
+      <div class="detail-split" id="car-detail-body"></div>
     </div>
   </div>
 
-  <!-- IMAGE ZOOM LIGHTBOX -->
-  <div class="sheet-backdrop" id="lightbox-modal" onclick="closeSheet('lightbox-modal')" style="align-items:center;padding:20px;">
-    <img id="lightbox-img" src="" alt="تصویر بزرگ خودرو" class="lightbox-photo" />
+  <!-- LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightbox-modal" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="تصویر بزرگ خودرو" />
   </div>
 
+  <div class="toast-msg" id="toast-msg"></div>
+
   <script>
+    // Auto-detect GitHub repository for ZERO-DELAY instant data & image loading!
+    function detectGitHubRepo() {
+      const host = window.location.hostname || '';
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const repo = pathParts[0] || (owner + '.github.io');
+        return { owner, repo };
+      }
+      return { owner: 'mahanusa667-ai', repo: 'habibi-auto' };
+    }
+
+    const GH = detectGitHubRepo();
+    const CACHE_KEY = 'habibi_showroom_live_v3';
+
     let allPosts = [];
     let carLibrary = [];
     let siteSettings = {};
+    let currentUpdatedAt = 0;
     let currentSlide = 0;
     let totalSlides = 0;
     let currentFilter = 'all';
     let autoTimer = null;
 
-    // Swipe / Drag Engine State
     let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let deltaX = 0;
-    let dragLockedHorizontal = false;
+    let startX = 0, startY = 0, deltaX = 0, dragLockedHorizontal = false;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3400);
+    }
+
+    function toEnglishDigits(str) {
+      if (!str) return '';
+      return str.toString()
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function toPersianDigits(str) {
+      if (!str) return '';
+      return str.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
 
     function normalizeFa(str) {
       if (!str) return '';
-      return str
-        .toString()
+      return toEnglishDigits(str)
         .toLowerCase()
         .replace(/ي/g, 'ی')
         .replace(/ك/g, 'ک')
@@ -1761,6 +1454,47 @@
         .replace(/پارکینگ\s*مجموعه/g, '')
         .replace(/\s{2,}/g, ' ')
         .trim();
+    }
+
+    // Bulletproof Telegram URL Normalizer (fixes Issue #1)
+    function cleanTelegramLink(raw) {
+      if (!raw) return '';
+      let s = raw.toString().trim();
+      if (!s || s === 'https://t.me/' || s === 'http://t.me/' || s === 't.me/') return '';
+      if (s.startsWith('@')) return 'https://t.me/' + s.slice(1);
+      if (/^t\.me\//i.test(s)) return 'https://' + s;
+      if (/^https?:\/\//i.test(s)) return s;
+      if (/^[a-zA-Z0-9_]{4,}$/.test(s)) return 'https://t.me/' + s;
+      if (s.startsWith('+')) return 'https://t.me/' + s;
+      return '';
+    }
+
+    function resolveBestTelegramUrl(postUrl) {
+      const channelUrl = cleanTelegramLink(siteSettings.telegramLink);
+      const cleanPost = cleanTelegramLink(postUrl);
+      // If postUrl is a private /c/ link and we have a channel invite link (+...), prefer invite link if user might not have joined, or post link if public
+      if (cleanPost && !cleanPost.includes('/c/')) return cleanPost;
+      if (channelUrl) return channelUrl;
+      if (cleanPost) return cleanPost;
+      return '';
+    }
+
+    function openTelegramUrl(postUrl) {
+      const target = resolveBestTelegramUrl(postUrl);
+      if (!target) {
+        showToast('لینک کانال تلگرام هنوز در پنل مدیریت (تب اطلاعات سایت) ثبت نشده است.');
+        return;
+      }
+      window.open(target, '_blank', 'noopener,noreferrer');
+    }
+
+    // Smart Image Fallback (so newly uploaded GitHub photos show up in < 1 second without waiting for Pages deploy!)
+    function imgFallback(imgEl, rawPath) {
+      if (!rawPath || imgEl.dataset.fallbackTried) return;
+      imgEl.dataset.fallbackTried = '1';
+      if (!/^https?:\/\//i.test(rawPath)) {
+        imgEl.src = `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/main/${rawPath}?t=${Date.now()}`;
+      }
     }
 
     function resolveCarImage(post) {
@@ -1781,30 +1515,170 @@
       return bestMatch || null;
     }
 
-    function openLightbox(src) {
-      if (!src) return;
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-modal').classList.add('open');
+    // Intelligent Persian Car Spec Extractor from Channel Text
+    function extractCarSpecs(car) {
+      const fullText = sanitizeNoParking([car.title, car.details, car.rawText].filter(Boolean).join(' \n '));
+      const norm = normalizeFa(fullText);
+
+      // 1. Year & Month (سال ساخت و برج)
+      let year = 'ثبت در آگهی';
+      const yFull = norm.match(/\b(140[0-9]|139[0-9])\b/);
+      const yShort = norm.match(/(?:^|[\s•|،-])(40[0-9])(?:$|[\s•|،-])/);
+      if (yFull) year = toPersianDigits(yFull[1]);
+      else if (yShort) year = toPersianDigits('1' + yShort[1]);
+
+      const monthMatch = norm.match(/برج\s*(\d{1,2})/);
+      if (monthMatch) {
+        year = (year !== 'ثبت در آگهی' ? year + ' • ' : '') + 'برج ' + toPersianDigits(monthMatch[1]);
+      }
+
+      // 2. Color (رنگ بدنه)
+      const colorPatterns = [
+        ['سفید مشکی', /سفید\s*(سقف\s*)?مشکی/],
+        ['مشکی سفید', /مشکی\s*سفید/],
+        ['قرمز سقف مشکی', /قرمز\s*(سقف\s*)?مشکی/],
+        ['سفید صدفی', /سفید\s*صدفی/],
+        ['سفید', /سفید/],
+        ['مشکی متالیک', /مشکی\s*متالیک/],
+        ['کربن بلک', /کربن\s*بلک/],
+        ['مشکی', /مشکی/],
+        ['تیتانیوم', /تیتانیوم/],
+        ['خاکستری', /خاکستری/],
+        ['نوک مدادی', /نوک\s*مدادی/],
+        ['نقره‌ای', /نقره\s*ای/],
+        ['اطلسی', /اطلسی/],
+        ['سرمه‌ای', /سرمه\s*ای/],
+        ['قرمز', /قرمز/],
+        ['آبی', /آبی/],
+        ['ذغالی', /ذغالی/],
+        ['سبز', /سبز/],
+        ['طلایی', /طلایی/],
+        ['نقرآبی', /نقرآبی/],
+        ['بژ', /\bبژ\b/]
+      ];
+      let color = 'استعلام از کارشناس';
+      for (const [label, regex] of colorPatterns) {
+        if (regex.test(norm)) { color = label; break; }
+      }
+
+      // 3. Gearbox / Trim (گیربکس و تیپ)
+      let gearbox = 'استاندارد کارخانه';
+      if (/اتوماتیک|اتومات|cvt|دوکلاچه/.test(norm)) gearbox = 'اتوماتیک';
+      else if (/6\s*سرعته/.test(norm)) gearbox = '۶ سرعته دنده‌ای';
+      else if (/5\s*سرعته/.test(norm)) gearbox = '۵ سرعته دنده‌ای';
+      else if (/دنده\s*ای|دستی/.test(norm)) gearbox = 'دنده‌ای';
+
+      // 4. Plate & City (پلاک)
+      let plate = 'تهران / قابل انتقال';
+      if (/پلاک\s*تهران|روز\s*تهران|تهران/.test(norm)) plate = 'پلاک تهران';
+      else if (/پلاک\s*شهرستان/.test(norm)) plate = 'پلاک شهرستان';
+      else if (/پلاک\s*کرج|البرز/.test(norm)) plate = 'پلاک البرز / کرج';
+
+      // 5. Delivery & Document (وضعیت تحویل و سند)
+      const deliveryParts = [];
+      if (/قابل\s*تحویل/.test(norm)) deliveryParts.push('قابل تحویل');
+      if (/تحویل\s*فوری/.test(norm)) deliveryParts.push('تحویل فوری');
+      if (/تحویل\s*غروب/.test(norm)) deliveryParts.push('تحویل غروب');
+      if (/سند\s*آماده/.test(norm)) deliveryParts.push('سند آماده');
+      if (/صفر|خشک|روز\s*تهران/.test(norm)) deliveryParts.push('صفر خشک');
+      const delivery = deliveryParts.length ? deliveryParts.slice(0, 2).join(' • ') : 'تحویل و انتقال فوری';
+
+      // 6. Options (آپشن‌ها و ویژگی‌ها)
+      const optionChecks = [
+        ['بدون سانروف', /بدون\s*سانروف/],
+        ['با سانروف', /(?:با\s*سانروف|سانروف\s*دار)/],
+        ['سقف پانوراما', /پانوراما|سقف\s*شیشه/],
+        ['رینگ آلومینیومی', /رینگ/],
+        ['مانیتور فابریک', /مانیتور/],
+        ['دارای ضبط', /ضبط/],
+        ['توربوشارژ', /توربو/],
+        ['کروز کنترل', /کروز/],
+        ['استاندارد ۸۵ گانه', /85\s*گانه/],
+        ['سیستم کنترل پایداری ESP', /esp|پایداری/],
+        ['فول آپشن', /فول/],
+        ['به شرط کارشناسی رنگ', /کارشناسی|بی\s*رنگ|بدون\s*رنگ/],
+        ['کاردکس', /کاردکس/]
+      ];
+      const options = [];
+      for (const [label, regex] of optionChecks) {
+        if (regex.test(norm)) options.push(label);
+      }
+      if (/سانروف/.test(norm) && !/بدون\s*سانروف/.test(norm) && !options.includes('با سانروف')) {
+        options.push('با سانروف');
+      }
+      if (!options.length) {
+        options.push('به شرط کارشناسی رنگ و آبرنگ');
+        options.push('تضمین اصالت مدارک');
+      }
+
+      // 7. Price (اگر قیمت نوشته شده باشد)
+      let price = 'تماس جهت استعلام روز';
+      const priceMatch = norm.match(/(\d[\d,.]*)\s*(میلیارد|میلیون|تومان)/);
+      if (priceMatch) {
+        price = toPersianDigits(priceMatch[1]) + ' ' + priceMatch[2];
+      }
+
+      return { year, color, gearbox, plate, delivery, options, price };
     }
 
-    function closeSheet(id) {
-      document.getElementById(id).classList.remove('open');
+    // Apply Theme, Colors & Full-Site Background Image
+    function applyTheme(theme) {
+      const t = theme || {};
+      const root = document.documentElement.style;
+      const mode = t.mode || 'dark';
+      document.body.setAttribute('data-theme-mode', mode);
+
+      if (t.bgBase) root.setProperty('--bg-0', t.bgBase);
+      if (t.bgCard) {
+        root.setProperty('--bg-2', t.bgCard);
+        root.setProperty('--bg-1', t.bgBase || '#0a0c10');
+      }
+      if (t.accent) {
+        root.setProperty('--gold', t.accent);
+        root.setProperty('--gold-soft', hexToRgba(t.accent, 0.16));
+        root.setProperty('--gold-border', hexToRgba(t.accent, 0.44));
+      }
+      if (t.accentLight) root.setProperty('--gold-bright', t.accentLight);
+      if (t.primaryBtn) {
+        root.setProperty('--emerald', t.primaryBtn);
+        root.setProperty('--emerald-glow', hexToRgba(t.primaryBtn, 0.34));
+      }
+      if (t.textColor) root.setProperty('--text-1', t.textColor);
+
+      const bgPhotoEl = document.getElementById('custom-bg-photo');
+      const bgScrimEl = document.getElementById('custom-bg-scrim');
+      if (t.bgMode === 'image' && t.bgImage) {
+        const bgUrl = /^https?:\/\//i.test(t.bgImage)
+          ? t.bgImage
+          : `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/main/${t.bgImage}`;
+        bgPhotoEl.style.backgroundImage = `url('${bgUrl}')`;
+        bgPhotoEl.style.display = 'block';
+        bgScrimEl.style.display = 'block';
+        const overlayAlpha = Math.max(0, Math.min(95, Number(t.bgOverlay ?? 76))) / 100;
+        const blurPx = Math.max(0, Math.min(20, Number(t.bgBlur ?? 4)));
+        root.setProperty('--custom-bg-overlay', overlayAlpha);
+        root.setProperty('--custom-bg-blur', blurPx + 'px');
+      } else {
+        bgPhotoEl.style.display = 'none';
+        bgScrimEl.style.display = 'none';
+      }
     }
 
-    function highlightDock(el) {
-      document.querySelectorAll('.dock-item').forEach(i => i.classList.remove('active'));
-      el.classList.add('active');
-    }
-
-    function setViewMode(mode) {
-      const grid = document.getElementById('cars-grid');
-      document.getElementById('v-grid-btn').classList.toggle('active', mode === 'grid');
-      document.getElementById('v-swipe-btn').classList.toggle('active', mode === 'swipe');
-      grid.classList.toggle('swipe-mode', mode === 'swipe');
+    function hexToRgba(hex, alpha) {
+      if (!hex || !hex.startsWith('#')) return `rgba(217, 180, 91, ${alpha})`;
+      const clean = hex.replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      const num = parseInt(full, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
     function applySettings() {
       const s = siteSettings || {};
+      applyTheme(s.theme);
+
       if (s.siteTitle) {
         document.getElementById('ui-site-title').textContent = s.siteTitle;
         document.getElementById('ui-footer-title').textContent = s.siteTitle;
@@ -1814,46 +1688,59 @@
         document.getElementById('ui-site-subtitle').textContent = s.siteSubtitle;
         document.getElementById('ui-footer-sub').textContent = s.siteSubtitle;
       }
-      if (s.announcement) {
-        document.getElementById('ui-announcement').textContent = sanitizeNoParking(s.announcement);
-      }
+
+      const tickerWrap = document.getElementById('ui-ticker-wrap');
+      tickerWrap.style.display = s.announcementVisible === false ? 'none' : 'block';
+      if (s.announcement) document.getElementById('ui-announcement').textContent = sanitizeNoParking(s.announcement);
       if (s.announcementBadge) document.getElementById('ui-announcement-badge').textContent = s.announcementBadge;
+      if (s.heroHeading) document.getElementById('ui-hero-heading').textContent = s.heroHeading;
+      if (s.swipeHint) document.getElementById('ui-swipe-hint').textContent = s.swipeHint;
+      if (s.inventorySmallTitle) document.getElementById('ui-inv-small').textContent = s.inventorySmallTitle;
+      if (s.inventoryTitle) document.getElementById('ui-inv-title').textContent = s.inventoryTitle;
+      if (s.departmentsSmallTitle) document.getElementById('ui-dept-small').textContent = s.departmentsSmallTitle;
+      if (s.departmentsTitle) document.getElementById('ui-dept-title').textContent = s.departmentsTitle;
 
       const salesPhone = s.secondaryPhone || '09961061800';
+      const managerPhone = s.mainPhone || '09121461271';
+      const managerPhone2 = s.managerPhone2 || '09352581355';
+      const docsPhone = s.docsPhone || '09962203006';
+      const landline = s.landlinePhone || '02133314601';
+
       document.getElementById('ui-header-phone').textContent = salesPhone;
       document.getElementById('ui-header-phone-link').href = 'tel:' + salesPhone;
+      document.getElementById('ui-dock-call').href = 'tel:' + salesPhone;
 
-      if (s.mainPhone) {
-        document.getElementById('ui-dept1-p1').href = 'tel:' + s.mainPhone;
-        document.getElementById('ui-dept1-p1').querySelector('strong').textContent = s.mainPhone;
+      // Departments
+      if (s.managerRole) document.getElementById('ui-dept1-role').textContent = s.managerRole;
+      if (s.managerName) {
+        document.getElementById('ui-dept1-name').textContent = s.managerName;
+        document.getElementById('f-chip-manager').textContent = s.managerName;
       }
-      if (s.managerPhone2) {
-        document.getElementById('ui-dept1-p2').href = 'tel:' + s.managerPhone2;
-        document.getElementById('ui-dept1-p2').querySelector('strong').textContent = s.managerPhone2;
+      if (s.salesRole) document.getElementById('ui-dept2-role').textContent = s.salesRole;
+      if (s.salesName) {
+        document.getElementById('ui-dept2-name').textContent = s.salesName;
+        document.getElementById('f-chip-sales').textContent = s.salesName;
       }
-      if (s.landlinePhone) {
-        ['ui-dept1-land', 'ui-dept2-land', 'ui-dept3-land'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.href = 'tel:' + s.landlinePhone;
-            el.querySelector('strong').textContent = s.landlinePhone;
-          }
-        });
-        const mapLand = document.getElementById('ui-map-landline');
-        if (mapLand) {
-          mapLand.href = 'tel:' + s.landlinePhone;
-          mapLand.textContent = '☎️ ' + s.landlinePhone;
-        }
+      if (s.docsRole) document.getElementById('ui-dept3-role').textContent = s.docsRole;
+      if (s.docsName) {
+        document.getElementById('ui-dept3-name').textContent = s.docsName;
+        document.getElementById('f-chip-docs').textContent = s.docsName;
       }
-      if (s.secondaryPhone) {
-        document.getElementById('ui-dept2-p1').href = 'tel:' + s.secondaryPhone;
-        document.getElementById('ui-dept2-p1').querySelector('strong').textContent = s.secondaryPhone;
-      }
-      if (s.docsPhone) {
-        document.getElementById('ui-dept3-p1').href = 'tel:' + s.docsPhone;
-        document.getElementById('ui-dept3-p1').querySelector('strong').textContent = s.docsPhone;
-      }
-      if (s.telegramLink) document.getElementById('ui-tg-join-link').href = s.telegramLink;
+
+      document.getElementById('ui-dept1-p1').href = 'tel:' + managerPhone;
+      document.getElementById('ui-dept1-p1').querySelector('strong').textContent = managerPhone;
+      document.getElementById('ui-dept1-p2').href = 'tel:' + managerPhone2;
+      document.getElementById('ui-dept1-p2').querySelector('strong').textContent = managerPhone2;
+      document.getElementById('ui-dept2-p1').href = 'tel:' + salesPhone;
+      document.getElementById('ui-dept2-p1').querySelector('strong').textContent = salesPhone;
+      document.getElementById('ui-dept3-p1').href = 'tel:' + docsPhone;
+      document.getElementById('ui-dept3-p1').querySelector('strong').textContent = docsPhone;
+
+      ['ui-dept1-land', 'ui-dept2-land', 'ui-dept3-land'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.href = 'tel:' + landline; el.querySelector('strong').textContent = landline; }
+      });
+
       if (s.inspectionTitle) document.getElementById('ui-inspection-title').textContent = sanitizeNoParking(s.inspectionTitle);
       if (s.inspectionText) document.getElementById('ui-inspection-text').textContent = sanitizeNoParking(s.inspectionText);
       if (s.aboutTitle) document.getElementById('ui-about-title').textContent = s.aboutTitle;
@@ -1862,6 +1749,24 @@
         document.getElementById('ui-address-full').textContent = s.address;
         document.getElementById('ui-footer-address').textContent = '📌 ' + s.address;
       }
+      if (s.workingHours) document.getElementById('ui-hours-text').textContent = '🕒 ' + s.workingHours;
+      if (s.googleMapUrl) document.getElementById('ui-google-map').href = s.googleMapUrl;
+      if (s.neshanMapUrl) document.getElementById('ui-neshan-map').href = s.neshanMapUrl;
+
+      const mapLand = document.getElementById('ui-map-landline');
+      mapLand.href = 'tel:' + landline;
+      mapLand.textContent = '☎️ ' + landline;
+
+      if (s.footerNote) document.getElementById('ui-footer-note').textContent = s.footerNote;
+
+      // Footer Phone Chips
+      document.getElementById('ui-footer-phones').innerHTML = `
+        <a href="tel:${salesPhone}" class="f-phone-pill">${s.salesName || 'خانم بیگی'}: ${salesPhone}</a>
+        <a href="tel:${managerPhone}" class="f-phone-pill">${s.managerName || 'خانم حبیبی'}: ${managerPhone}</a>
+        <a href="tel:${managerPhone2}" class="f-phone-pill">${s.managerName || 'خانم حبیبی'}: ${managerPhone2}</a>
+        <a href="tel:${docsPhone}" class="f-phone-pill">${s.docsName || 'خانم رزاقی'}: ${docsPhone}</a>
+        <a href="tel:${landline}" class="f-phone-pill">خط ثابت: ${landline}</a>
+      `;
     }
 
     function buildSpecChips(details) {
@@ -1882,28 +1787,26 @@
 
       const slides = allPosts.slice(0, 8);
       totalSlides = slides.length;
-
       if (!totalSlides) {
-        track.innerHTML = '<div style="min-width:100%;padding:60px 20px;text-align:center;color:#8b98ad;">در حال بارگذاری خودروهای مجموعه...</div>';
+        track.innerHTML = '<div style="min-width:100%;padding:60px 20px;text-align:center;color:var(--text-3);">در حال بارگذاری خودروهای مجموعه...</div>';
         return;
       }
 
       if (currentSlide >= totalSlides) currentSlide = 0;
+      const salesPhone = siteSettings.secondaryPhone || '09961061800';
+      const inquiryLabel = siteSettings.inquiryBtnText || 'تماس با خانم بیگی جهت استعلام';
 
       track.innerHTML = slides.map((car, idx) => {
         const imgUrl = resolveCarImage(car);
-        const salesPhone = siteSettings.secondaryPhone || '09961061800';
         const phone = car.phone || salesPhone;
-        const agent = car.agentName || 'خانم بیگی';
-        const tgUrl = car.telegramPostUrl || siteSettings.telegramLink || 'https://t.me/';
-        const safeTitle = (car.title || '').replace(/'/g, '');
+        const agent = car.agentName || siteSettings.salesName || 'خانم بیگی';
 
-        let role = 'کارشناس فروش';
-        if (normalizeFa(agent).includes('حبیبی')) role = 'مدیریت و امور مالی';
-        else if (normalizeFa(agent).includes('رزاقی')) role = 'اسناد و مدارک';
+        let role = siteSettings.salesRole || 'کارشناس فروش';
+        if (normalizeFa(agent).includes('حبیبی')) role = siteSettings.managerRole || 'مدیریت و امور مالی';
+        else if (normalizeFa(agent).includes('رزاقی')) role = siteSettings.docsRole || 'اسناد و مدارک';
 
         return `
-          <div class="deck-slide ${idx === currentSlide ? 'is-active' : ''}" data-idx="${idx}">
+          <div class="deck-slide ${idx === currentSlide ? 'is-active' : ''}">
             <div class="slide-info-card">
               <div class="card-badges-row">
                 <div class="pill-status ${car.sold ? 'sold' : ''}">
@@ -1913,41 +1816,35 @@
               </div>
 
               <h2 class="slide-car-title"><span class="tick-accent">✓</span>${car.title}</h2>
-
-              <div class="spec-chips">
-                ${buildSpecChips(car.details)}
-              </div>
+              <div class="spec-chips">${buildSpecChips(car.details)}</div>
 
               <div class="agent-strip">
                 <div class="agent-identity">
                   <div class="agent-badge-ico">👤</div>
-                  <div>
-                    <strong>${agent}</strong>
-                    <small>${role}</small>
-                  </div>
+                  <div><strong>${agent}</strong><small>${role}</small></div>
                 </div>
                 <a href="tel:${phone}" class="agent-tel-display">${phone}</a>
               </div>
 
               <div class="cta-stack">
-                <a href="tel:${salesPhone}" class="btn-emerald-main">📞 تماس با خانم بیگی جهت استعلام</a>
-                <button class="btn-glass-secondary" onclick="openConsult('${safeTitle}', '${agent}', '${phone}', '${tgUrl}')">اطلاعات تماس</button>
+                <a href="tel:${salesPhone}" class="btn-emerald-main">📞 ${inquiryLabel}</a>
+                <button class="btn-glass-secondary" onclick="openCarDetail(${car.id})">🔍 جزئیات و مشخصات کامل</button>
               </div>
             </div>
 
-            <div class="slide-visual-stage" onclick="${imgUrl ? `if(!isDragging) openLightbox('${imgUrl}')` : ''}">
+            <div class="slide-visual-stage" onclick="if(!isDragging) openCarDetail(${car.id})">
               ${car.sold ? '<div class="sold-stamp-lg">فروخته شد</div>' : ''}
               <div class="studio-ring"></div>
               <div class="studio-shadow"></div>
               ${imgUrl
-                ? `<img src="${imgUrl}" alt="${car.title}" class="stage-car-img" draggable="false" />`
+                ? `<img src="${imgUrl}" alt="${car.title}" class="stage-car-img" draggable="false" onerror="imgFallback(this, '${imgUrl}')" />`
                 : `
                   <div class="empty-studio-card">
-                    <svg width="96" height="48" viewBox="0 0 120 60" fill="none" stroke="#d9b45b" stroke-width="1.8">
+                    <svg width="96" height="48" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--gold);">
                       <path d="M15 40h90M22 40l8-18h52l14 18M34 40a8 8 0 1 0 16 0M74 40a8 8 0 1 0 16 0"/>
                     </svg>
-                    <strong style="color:#fff;font-size:15.5px;">${car.title}</strong>
-                    <small style="font-size:12px;color:#d9b45b;">تماس با خانم بیگی جهت استعلام</small>
+                    <strong style="color:var(--text-1);font-size:15.5px;">${car.title}</strong>
+                    <small style="font-size:12px;color:var(--gold);">${inquiryLabel}</small>
                   </div>
                 `
               }
@@ -1956,21 +1853,19 @@
         `;
       }).join('');
 
-      bars.innerHTML = slides.map((_, idx) => `
-        <div class="prog-segment" onclick="goToSlide(${idx})"><div class="prog-fill"></div></div>
-      `).join('');
+      bars.innerHTML = slides.map((_, idx) => `<div class="prog-segment" onclick="goToSlide(${idx})"><div class="prog-fill"></div></div>`).join('');
 
       thumbs.innerHTML = slides.map((item, idx) => {
         const tImg = resolveCarImage(item);
         return `
           <div class="thumb-chip ${idx === currentSlide ? 'active' : ''}" onclick="goToSlide(${idx})">
             ${tImg
-              ? `<img src="${tImg}" alt="${item.title}" />`
-              : `<div class="thumb-fallback" style="display:flex;align-items:center;justify-content:center;color:#d9b45b;font-size:18px;">🚘</div>`
+              ? `<img src="${tImg}" alt="${item.title}" onerror="imgFallback(this, '${tImg}')" />`
+              : `<div class="thumb-fallback" style="display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;">🚘</div>`
             }
             <div class="thumb-copy">
               <h4>${item.title}</h4>
-              <span>${item.agentName || 'خانم بیگی'} • ${item.phone || '09961061800'}</span>
+              <span>${item.agentName || 'خانم بیگی'} • ${item.phone || salesPhone}</span>
             </div>
           </div>
         `;
@@ -1983,69 +1878,38 @@
     function updateDeckPosition(animate = true) {
       const track = document.getElementById('deck-track');
       if (!totalSlides) return;
-
       if (!animate) track.classList.add('dragging');
       else track.classList.remove('dragging');
-
       track.style.transform = `translate3d(${-currentSlide * 100}%, 0, 0)`;
 
-      // Active slide classes
-      document.querySelectorAll('.deck-slide').forEach((el, idx) => {
-        el.classList.toggle('is-active', idx === currentSlide);
-      });
-
-      // Progress segments
+      document.querySelectorAll('.deck-slide').forEach((el, idx) => el.classList.toggle('is-active', idx === currentSlide));
       document.querySelectorAll('.prog-segment').forEach((seg, idx) => {
         seg.classList.remove('active', 'done');
         const fill = seg.querySelector('.prog-fill');
         fill.style.animation = 'none';
-        void fill.offsetWidth; // trigger reflow
+        void fill.offsetWidth;
         fill.style.animation = '';
         if (idx < currentSlide) seg.classList.add('done');
         else if (idx === currentSlide) seg.classList.add('active');
       });
 
-      // Thumbs active & scroll into view
-      const thumbEls = document.querySelectorAll('.thumb-chip');
-      thumbEls.forEach((el, idx) => {
+      document.querySelectorAll('.thumb-chip').forEach((el, idx) => {
         el.classList.toggle('active', idx === currentSlide);
-        if (idx === currentSlide) {
-          el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
+        if (idx === currentSlide) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
 
       document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
     }
 
-    function nextSlide() {
-      if (!totalSlides) return;
-      currentSlide = (currentSlide + 1) % totalSlides;
-      updateDeckPosition(true);
-      restartAutoPlay();
-    }
-
-    function prevSlide() {
-      if (!totalSlides) return;
-      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-      updateDeckPosition(true);
-      restartAutoPlay();
-    }
-
-    function goToSlide(idx) {
-      if (!totalSlides) return;
-      currentSlide = idx;
-      updateDeckPosition(true);
-      restartAutoPlay();
-    }
+    function nextSlide() { if (!totalSlides) return; currentSlide = (currentSlide + 1) % totalSlides; updateDeckPosition(true); restartAutoPlay(); }
+    function prevSlide() { if (!totalSlides) return; currentSlide = (currentSlide - 1 + totalSlides) % totalSlides; updateDeckPosition(true); restartAutoPlay(); }
+    function goToSlide(idx) { if (!totalSlides) return; currentSlide = idx; updateDeckPosition(true); restartAutoPlay(); }
 
     function restartAutoPlay() {
       if (autoTimer) clearInterval(autoTimer);
-      autoTimer = setInterval(() => {
-        if (!isDragging) nextSlide();
-      }, 6500);
+      autoTimer = setInterval(() => { if (!isDragging) nextSlide(); }, 6500);
     }
 
-    // Real Touch & Pointer Drag-to-Swipe Physics
     function initSwipeGestures() {
       const viewport = document.getElementById('deck-viewport');
       const track = document.getElementById('deck-track');
@@ -2054,9 +1918,7 @@
         if (!totalSlides || totalSlides < 2) return;
         isDragging = true;
         dragLockedHorizontal = false;
-        startX = x;
-        startY = y;
-        deltaX = 0;
+        startX = x; startY = y; deltaX = 0;
         viewport.classList.add('paused');
         track.classList.add('dragging');
       };
@@ -2065,7 +1927,6 @@
         if (!isDragging) return;
         const dx = x - startX;
         const dy = y - startY;
-
         if (!dragLockedHorizontal) {
           if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
             isDragging = false;
@@ -2075,13 +1936,11 @@
           }
           if (Math.abs(dx) > 8) dragLockedHorizontal = true;
         }
-
         if (dragLockedHorizontal) {
           if (e && e.cancelable) e.preventDefault();
           deltaX = dx;
-          const width = viewport.offsetWidth || 1;
-          const percentShift = (deltaX / width) * 100;
-          track.style.transform = `translate3d(${(-currentSlide * 100) + percentShift}%, 0, 0)`;
+          const pct = (deltaX / (viewport.offsetWidth || 1)) * 100;
+          track.style.transform = `translate3d(${(-currentSlide * 100) + pct}%, 0, 0)`;
         }
       };
 
@@ -2090,37 +1949,29 @@
         const moved = deltaX;
         viewport.classList.remove('paused');
         track.classList.remove('dragging');
-
         const threshold = Math.min(85, (viewport.offsetWidth || 320) * 0.16);
-        if (moved < -threshold) {
-          currentSlide = (currentSlide + 1) % totalSlides;
-        } else if (moved > threshold) {
-          currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-        }
-
+        if (moved < -threshold) currentSlide = (currentSlide + 1) % totalSlides;
+        else if (moved > threshold) currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
         updateDeckPosition(true);
         restartAutoPlay();
         setTimeout(() => { isDragging = false; deltaX = 0; }, 60);
       };
 
-      // Touch events (Mobile)
       track.addEventListener('touchstart', e => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
       track.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
       track.addEventListener('touchend', onEnd);
-
-      // Mouse drag events (Desktop)
-      track.addEventListener('mousedown', e => {
-        if (e.target.closest('a, button')) return;
-        onStart(e.clientX, e.clientY);
-      });
+      track.addEventListener('mousedown', e => { if (!e.target.closest('a, button')) onStart(e.clientX, e.clientY); });
       window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY, e));
       window.addEventListener('mouseup', onEnd);
-
-      // Pause autoplay on desktop hover
       viewport.addEventListener('mouseenter', () => viewport.classList.add('paused'));
-      viewport.addEventListener('mouseleave', () => {
-        if (!isDragging) viewport.classList.remove('paused');
-      });
+      viewport.addEventListener('mouseleave', () => { if (!isDragging) viewport.classList.remove('paused'); });
+    }
+
+    function setViewMode(mode) {
+      const grid = document.getElementById('cars-grid');
+      document.getElementById('v-grid-btn').classList.toggle('active', mode === 'grid');
+      document.getElementById('v-swipe-btn').classList.toggle('active', mode === 'swipe');
+      grid.classList.toggle('swipe-mode', mode === 'swipe');
     }
 
     function setFilter(filter, btn) {
@@ -2140,14 +1991,14 @@
         if (currentFilter === 'beigi' && !normalizeFa(car.agentName).includes('بیگی')) return false;
         if (currentFilter === 'razaghi' && !normalizeFa(car.agentName).includes('رزاقی')) return false;
         if (query) {
-          const hay = normalizeFa(car.title + ' ' + car.details + ' ' + car.agentName);
+          const hay = normalizeFa(car.title + ' ' + car.details + ' ' + car.rawText + ' ' + car.agentName);
           if (!hay.includes(query)) return false;
         }
         return true;
       });
 
       if (!filtered.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:38px;color:#8b98ad;background:var(--bg-2);border-radius:20px;border:1px solid var(--stroke);">خودرویی با این مشخصات پیدا نشد.</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:38px;color:var(--text-3);background:var(--bg-2);border-radius:20px;border:1px solid var(--stroke);">خودرویی با این مشخصات پیدا نشد.</div>';
         return;
       }
 
@@ -2155,33 +2006,39 @@
 
       grid.innerHTML = filtered.map(car => {
         const imgUrl = resolveCarImage(car);
+        const specs = extractCarSpecs(car);
         const phone = car.phone || salesPhone;
-        const agent = car.agentName || 'خانم بیگی';
-        const tgUrl = car.telegramPostUrl || siteSettings.telegramLink || 'https://t.me/';
-        const safeTitle = (car.title || '').replace(/'/g, '');
+        const agent = car.agentName || siteSettings.salesName || 'خانم بیگی';
         const cleanDetails = sanitizeNoParking(car.details || 'سند آماده انتقال • به شرط کارشناسی');
 
         return `
-          <article class="bento-car-card">
-            <div class="bento-media" onclick="${imgUrl ? `openLightbox('${imgUrl}')` : ''}">
+          <article class="bento-car-card" onclick="openCarDetail(${car.id})">
+            <div class="bento-media">
               ${imgUrl
-                ? `<img src="${imgUrl}" alt="${car.title}" loading="lazy" />`
-                : `<span style="font-size:44px;opacity:0.8;">🚘</span>`
+                ? `<img src="${imgUrl}" alt="${car.title}" loading="lazy" onerror="imgFallback(this, '${imgUrl}')" />`
+                : `<span style="font-size:46px;opacity:0.8;">🚘</span>`
               }
-              <span class="bento-time-tag">🕒 ${car.timeLabel || 'امروز'}</span>
+              <div class="bento-badges-overlay">
+                <span class="bento-time-tag">🕒 ${car.timeLabel || 'امروز'}</span>
+                ${specs.year !== 'ثبت در آگهی' ? `<span class="bento-year-tag">📅 ${specs.year}</span>` : ''}
+              </div>
               ${car.sold ? '<div class="bento-sold-cover">فروخته شد</div>' : ''}
             </div>
             <div class="bento-body">
               <div>
                 <h3>${car.title}</h3>
                 <p>${cleanDetails}</p>
+                <div class="bento-mini-tags">
+                  ${specs.color !== 'استعلام از کارشناس' ? `<span class="mini-spec-pill">🎨 ${specs.color}</span>` : ''}
+                  <span class="mini-spec-pill">📄 ${specs.delivery}</span>
+                </div>
               </div>
               <div class="bento-footer">
-                <a href="tel:${phone}" class="bento-agent">
+                <a href="tel:${phone}" class="bento-agent" onclick="event.stopPropagation()">
                   ${agent}
                   <strong>${phone}</strong>
                 </a>
-                <button class="bento-inquiry-btn" onclick="openConsult('${safeTitle}', '${agent}', '${phone}', '${tgUrl}')">📞 استعلام قیمت</button>
+                <span class="bento-open-btn">مشاهده صفحه خودرو ←</span>
               </div>
             </div>
           </article>
@@ -2189,67 +2046,232 @@
       }).join('');
     }
 
-    function openConsult(title, agent, phone, tgUrl) {
+    // OPEN FULL SPLIT-SCREEN CAR DETAIL PAGE
+    function openCarDetail(carId) {
+      const car = allPosts.find(p => String(p.id) === String(carId));
+      if (!car) return;
+
+      const imgUrl = resolveCarImage(car);
+      const specs = extractCarSpecs(car);
       const salesPhone = siteSettings.secondaryPhone || '09961061800';
-      const land = siteSettings.landlinePhone || '02133314601';
+      const salesName = siteSettings.salesName || 'خانم بیگی';
+      const landline = siteSettings.landlinePhone || '02133314601';
+      const inquiryLabel = siteSettings.inquiryBtnText || `تماس با ${salesName} جهت استعلام`;
+      const carPhone = car.phone || salesPhone;
+      const carAgent = car.agentName || salesName;
+      const tgTarget = resolveBestTelegramUrl(car.telegramPostUrl);
 
-      const infoEl = document.getElementById('modal-car-info');
-      if (title) {
-        infoEl.textContent = `جهت استعلام قیمت روز و شرایط خودرو «${title}» با خانم بیگی تماس بگیرید:`;
-      } else {
-        infoEl.textContent = `تماس با خانم بیگی جهت استعلام قیمت روز و موجودی خودروها:`;
+      const cleanRawText = sanitizeNoParking(car.rawText || (car.title + '\n' + (car.details || '')));
+
+      document.getElementById('car-detail-body').innerHTML = `
+        <div class="detail-media-col">
+          ${car.sold ? '<div class="sold-stamp-lg">فروخته شد</div>' : ''}
+          <div class="detail-photo-frame" onclick="${imgUrl ? `openLightbox('${imgUrl}')` : ''}">
+            ${imgUrl
+              ? `<img src="${imgUrl}" alt="${car.title}" onerror="imgFallback(this, '${imgUrl}')" />`
+              : `
+                <div class="empty-studio-card">
+                  <svg width="104" height="52" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--gold);">
+                    <path d="M15 40h90M22 40l8-18h52l14 18M34 40a8 8 0 1 0 16 0M74 40a8 8 0 1 0 16 0"/>
+                  </svg>
+                  <strong style="color:var(--text-1);font-size:16px;">${car.title}</strong>
+                  <small style="color:var(--gold);">${inquiryLabel}</small>
+                </div>
+              `
+            }
+          </div>
+          <div class="detail-media-caption">
+            <span class="pill-status ${car.sold ? 'sold' : ''}">${car.sold ? '🔴 فروخته شد' : '✅ موجود در مجموعه'}</span>
+            <span class="pill-time">🕒 ثبت: ${car.timeLabel || 'امروز'}</span>
+            ${imgUrl ? `<button class="pill-time" style="cursor:pointer;color:var(--gold);" onclick="openLightbox('${imgUrl}')">🔎 بزرگ‌نمایی عکس</button>` : ''}
+          </div>
+        </div>
+
+        <div class="detail-info-col">
+          <h2 class="detail-title">${car.title}</h2>
+
+          <div class="smart-specs-grid">
+            <div class="smart-spec-box">
+              <div class="smart-spec-ico">📅</div>
+              <div><small>سال ساخت / مدل</small><strong>${specs.year}</strong></div>
+            </div>
+            <div class="smart-spec-box">
+              <div class="smart-spec-ico">🎨</div>
+              <div><small>رنگ بدنه</small><strong>${specs.color}</strong></div>
+            </div>
+            <div class="smart-spec-box">
+              <div class="smart-spec-ico">⚙️</div>
+              <div><small>گیربکس و تیپ</small><strong>${specs.gearbox}</strong></div>
+            </div>
+            <div class="smart-spec-box">
+              <div class="smart-spec-ico">📄</div>
+              <div><small>وضعیت تحویل و سند</small><strong>${specs.delivery}</strong></div>
+            </div>
+            <div class="smart-spec-box">
+              <div class="smart-spec-ico">🚘</div>
+              <div><small>پلاک</small><strong>${specs.plate}</strong></div>
+            </div>
+            <div class="smart-spec-box">
+              <div class="smart-spec-ico">💰</div>
+              <div><small>وضعیت قیمت</small><strong style="color:var(--emerald);">${specs.price}</strong></div>
+            </div>
+          </div>
+
+          <div class="detail-options-section">
+            <h4>✨ امکانات و ویژگی‌های تشخیص داده‌شده از آگهی</h4>
+            <div class="detail-options-wrap">
+              ${specs.options.map(o => `<span class="opt-pill">✓ ${o}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="detail-raw-quote">${cleanRawText}</div>
+
+          <div class="detail-actions-box">
+            <a href="tel:${salesPhone}" class="btn-emerald-main" style="width:100%;">
+              📞 ${inquiryLabel} (${salesPhone})
+            </a>
+
+            ${carPhone !== salesPhone ? `
+              <a href="tel:${carPhone}" class="btn-glass-secondary" style="width:100%;border-color:var(--emerald);color:var(--emerald);">
+                📲 تماس مستقیم با ${carAgent}: ${carPhone}
+              </a>
+            ` : ''}
+
+            <div class="detail-actions-row">
+              <button class="btn-glass-secondary" style="border-color:rgba(42,171,238,0.5);color:#38bdf8;" onclick="openTelegramUrl('${car.telegramPostUrl || ''}')">
+                ✈️ ${tgTarget ? 'مشاهده آگهی در تلگرام' : 'ورود به کانال تلگرام'}
+              </button>
+              <a href="tel:${landline}" class="btn-glass-secondary">
+                ☎️ خط ثابت: ${landline}
+              </a>
+            </div>
+
+            <button class="btn-glass-secondary" style="width:100%;font-size:12.5px;" onclick="shareCarLink(${car.id}, '${car.title.replace(/'/g, '')}')">
+              🔗 کپی / اشتراک‌گذاری لینک مستقیم این خودرو
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('car-detail-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      try { history.replaceState(null, '', '#car=' + car.id); } catch (e) {}
+    }
+
+    function closeCarDetail() {
+      document.getElementById('car-detail-modal').classList.remove('open');
+      document.body.style.overflow = '';
+      if (window.location.hash.startsWith('#car=')) {
+        try { history.replaceState(null, '', window.location.pathname); } catch (e) {}
       }
+    }
 
-      const callBtn = document.getElementById('modal-call-btn');
-      callBtn.href = 'tel:' + salesPhone;
-      callBtn.textContent = `📞 تماس با خانم بیگی جهت استعلام (${salesPhone})`;
+    function shareCarLink(carId, title) {
+      const shareUrl = window.location.origin + window.location.pathname + '#car=' + carId;
+      if (navigator.share) {
+        navigator.share({ title: title, text: `${title} - ${siteSettings.siteTitle || ''}`, url: shareUrl }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).then(() => showToast('✅ لینک مستقیم این خودرو کپی شد!'));
+      } else {
+        showToast(shareUrl);
+      }
+    }
 
-      const landBtn = document.getElementById('modal-landline-btn');
-      landBtn.href = 'tel:' + land;
-      landBtn.textContent = `☎️ خط ثابت دفتر: ${land}`;
+    function openLightbox(src) {
+      if (!src) return;
+      const img = document.getElementById('lightbox-img');
+      img.dataset.fallbackTried = '';
+      img.onerror = () => imgFallback(img, src);
+      img.src = src;
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
 
-      document.getElementById('modal-tg-btn').href = tgUrl || siteSettings.telegramLink || 'https://t.me/';
-      document.getElementById('consult-modal').classList.add('open');
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+    }
+
+    function highlightDock(el) {
+      document.querySelectorAll('.dock-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
     }
 
     function initScrollReveal() {
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.08 });
-
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.07 });
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     }
 
-    async function loadShowroomData() {
-      try {
-        const res = await fetch('data.json?t=' + Date.now());
-        const data = await res.json();
-        allPosts = data.posts || [];
-        carLibrary = data.carLibrary || [];
-        siteSettings = data.settings || {};
-        applySettings();
-        buildDeck();
-        renderGrid();
-      } catch (err) {
-        console.error('Error loading data.json:', err);
+    function applyDataState(data) {
+      if (!data) return;
+      const incomingTs = Number(data._updatedAt || 0);
+      if (currentUpdatedAt && incomingTs && incomingTs < currentUpdatedAt) return;
+      if (incomingTs) currentUpdatedAt = incomingTs;
+
+      allPosts = data.posts || [];
+      carLibrary = data.carLibrary || [];
+      siteSettings = data.settings || {};
+
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+
+      applySettings();
+      buildDeck();
+      renderGrid();
+
+      // Open deep-linked car if hash has #car=ID
+      if (window.location.hash.startsWith('#car=')) {
+        const targetId = window.location.hash.replace('#car=', '');
+        if (!document.getElementById('car-detail-modal').classList.contains('open')) {
+          openCarDetail(targetId);
+        }
       }
     }
 
-    // Keyboard Support
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    // ULTRA-FAST ZERO-WAIT DATA LOADER:
+    // 1) Paints instantly from cache (0ms)
+    // 2) Fetches LIVE directly from GitHub API (updates in < 1 second after Admin Save!)
+    // 3) Parallel backup fetch from local data.json
+    async function loadShowroomData() {
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) applyDataState(JSON.parse(cached));
+      } catch (e) {}
+
+      const liveApiUrl = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/data.json?t=${Date.now()}`;
+      const localUrl = `data.json?t=${Date.now()}`;
+
+      // Fetch live GitHub API (zero GitHub Pages rebuild delay!)
+      fetch(liveApiUrl, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(json => {
+          if (json && json.content) {
+            const parsed = JSON.parse(base64ToUtf8(json.content));
+            applyDataState(parsed);
+          }
+        })
+        .catch(() => {});
+
+      // Parallel local fallback (works offline / if rate-limited)
+      fetch(localUrl, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => { if (data) applyDataState(data); })
+        .catch(() => {});
+    }
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') prevSlide();
-      if (e.key === 'ArrowLeft') nextSlide();
-      if (e.key === 'Escape') {
-        closeSheet('consult-modal');
-        closeSheet('lightbox-modal');
+      if (e.key === 'Escape') { closeLightbox(); closeCarDetail(); }
+      else if (!document.getElementById('car-detail-modal').classList.contains('open')) {
+        if (e.key === 'ArrowRight') prevSlide();
+        if (e.key === 'ArrowLeft') nextSlide();
       }
     });
 
-    // Auto-select swipeable cards on small mobile screens if user prefers, default grid stays super clean
     initSwipeGestures();
     initScrollReveal();
     loadShowroomData();
