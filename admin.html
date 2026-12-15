@@ -32,7 +32,7 @@
     .login-card h2 { color: var(--gold); margin-bottom: 8px; text-align: center; }
     .login-card p { color: var(--muted); font-size: 13px; margin-bottom: 18px; text-align: center; line-height: 1.7; }
 
-    input, textarea, select {
+    input[type="text"], input[type="password"], input[type="file"], textarea, select {
       width: 100%;
       background: #0d1015;
       border: 1px solid var(--border);
@@ -45,6 +45,14 @@
     }
     input:focus, textarea:focus { border-color: var(--gold); }
     .ltr-input { direction: ltr; text-align: left; }
+
+    .car-checkbox, .sync-checkbox {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
     .btn {
       background: var(--gold);
@@ -95,8 +103,8 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-    .sync-banner h3 { color: #7dd3fc; font-size: 16px; margin-bottom: 4px; }
-    .sync-banner p { color: #d1d5db; font-size: 13px; line-height: 1.65; }
+    .sync-banner h3 { color: #7dd3fc; font-size: 16px; margin-bottom: 6px; }
+    .sync-banner p { color: #d1d5db; font-size: 13px; line-height: 1.7; }
 
     .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
     .tab-btn {
@@ -126,6 +134,19 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
 
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(229, 185, 76, 0.08);
+      border: 1px solid rgba(229, 185, 76, 0.3);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .check-row span { font-size: 13px; color: #f3f4f6; font-weight: 600; }
+
     .item-row {
       display: flex;
       align-items: center;
@@ -148,12 +169,13 @@
       left: 20px;
       background: var(--green);
       color: #fff;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 12px;
       font-weight: 700;
       display: none;
       z-index: 999;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      max-width: 90vw;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.55);
     }
   </style>
 </head>
@@ -189,20 +211,20 @@
         </div>
       </div>
 
-      <!-- ONE-CLICK TELEGRAM SYNC (NEW + FORWARDED) -->
+      <!-- SMART 3-WAY SYNC BANNER -->
       <div class="sync-banner">
         <div style="max-width:680px;">
-          <h3>✈️ دریافت خودکار از تلگرام (پست‌های جدید کانال + پست‌های فوروارد شده به ربات)</h3>
+          <h3>🎯 تطبیق دقیق و سه‌جانبه با کانال تلگرام (افزودن جدید + ویرایش + حذف موارد پاک‌شده)</h3>
           <p>
-            برای آوردن <b>پست‌های قبلی کانال</b>، کافیست در تلگرام پست‌های قبلی را انتخاب و برای خودِ ربات <b>Forward</b> کنید، سپس دکمه آبی را بزنید!
+            با زدن این دکمه، موجودی فعلی کانال با سایت مقایسه می‌شود: <b>جدیدها اضافه می‌شوند</b>، <b>ویرایش‌شده‌ها آپدیت می‌شوند</b> (بدون پاک شدن عکس‌شان) و <b>مواردی که از کانال حذف شده‌اند از سایت هم حذف می‌شوند!</b>
           </p>
         </div>
-        <button class="btn btn-blue" id="sync-tg-btn" onclick="syncFromTelegram()">🔄 دریافت پست‌ها از تلگرام</button>
+        <button class="btn btn-blue" id="sync-tg-btn" onclick="smartSyncTelegram()">🔄 تطبیق دقیق با تلگرام</button>
       </div>
 
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('cars', this)">📋 مدیریت آگهی‌های خودرو</button>
-        <button class="tab-btn" onclick="switchTab('bulk', this)">📥 ورود دسته‌جمعی (کپی‌پیست از تلگرام)</button>
+        <button class="tab-btn" onclick="switchTab('bulk', this)">📥 تطبیق / ورود دستی موجودی کانال</button>
         <button class="tab-btn" onclick="switchTab('library', this)">🖼️ بانک عکس خودروها (هوشمند)</button>
         <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ تغییر بخش‌های سایت</button>
       </div>
@@ -238,22 +260,30 @@
 
         <div class="panel-box">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-            <h3 style="margin:0;">لیست خودروهای فعلی سایت</h3>
-            <button class="btn btn-red btn-sm" onclick="clearSamplePosts()">🗑️ حذف ۳ آگهی نمونه اولیه</button>
+            <h3 style="margin:0;">لیست خودروهای فعلی سایت (<span id="cars-count-badge">0</span>)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-dark btn-sm" onclick="toggleSelectAll()">☑️ انتخاب همه</button>
+              <button class="btn btn-red btn-sm" onclick="deleteSelectedCars()">🗑️ حذف انتخاب‌شده‌ها</button>
+              <button class="btn btn-red btn-sm" onclick="clearSamplePosts()">حذف ۳ نمونه اولیه</button>
+            </div>
           </div>
           <div id="admin-cars-list">در حال بارگذاری...</div>
         </div>
       </div>
 
-      <!-- TAB 2: BULK PASTE FROM TELEGRAM -->
+      <!-- TAB 2: EXACT INVENTORY DIFF / BULK PASTE -->
       <div id="tab-bulk" style="display:none;">
         <div class="panel-box">
-          <h3>📥 ورود یکجای پست‌های قبلی کانال (کپی و پیست)</h3>
+          <h3>📥 تطبیق دقیق موجودی کانال (کپی و پیست لیست موجودی)</h3>
           <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.7;">
-            در تلگرام دسکتاپ یا گوشی، هر تعداد پست قدیمی کانال را که می‌خواهید انتخاب و <b>کپی (Copy)</b> کنید، اینجا <b>پیست (Paste)</b> کنید و دکمه سبز را بزنید تا همه یکجا وارد سایت شوند:
+            اگر کانال خصوصی است یا می‌خواهید کل موجودی فعلی را یکجا با سایت تطبیق دهید، پست‌های موجود در کانال را انتخاب و <b>کپی (Copy)</b> کنید و اینجا <b>پیست (Paste)</b> کنید:
           </p>
-          <textarea id="bulk-paste-box" rows="10" placeholder="متن پست‌های کپی‌شده از کانال تلگرام را اینجا پیست کنید..."></textarea>
-          <button class="btn btn-green" onclick="importBulkText()">🚀 تبدیل خودکار و انتشار همه در سایت</button>
+          <label class="check-row">
+            <input type="checkbox" id="exact-reconcile-check" class="sync-checkbox" checked />
+            <span>🎯 تطبیق دقیق موجودی: خودروهایی که در این لیست نیستند را از سایت حذف کن، ویرایش‌شده‌ها را آپدیت کن و جدیدها را اضافه کن.</span>
+          </label>
+          <textarea id="bulk-paste-box" rows="10" placeholder="متن پست‌های موجود در کانال تلگرام را اینجا پیست کنید..."></textarea>
+          <button class="btn btn-green" onclick="reconcileBulkText()">🚀 اجرای تطبیق دقیق و انتشار در سایت</button>
         </div>
       </div>
 
@@ -309,8 +339,8 @@
               <input type="text" id="set-secondaryPhone" />
             </div>
             <div>
-              <label>لینک کانال تلگرام</label>
-              <input type="text" id="set-telegramLink" placeholder="https://t.me/..." />
+              <label>لینک یا یوزرنیم کانال تلگرام (برای تطبیق خودکار مهم است)</label>
+              <input type="text" id="set-telegramLink" class="ltr-input" placeholder="https://t.me/your_channel" />
             </div>
             <div>
               <label>تعداد اعضای نمایش داده شده کانال</label>
@@ -360,7 +390,7 @@
       t.textContent = msg;
       t.style.background = isErr ? '#ef4444' : '#10b981';
       t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 4000);
+      setTimeout(() => t.style.display = 'none', 4800);
     }
 
     function utf8ToBase64(str) {
@@ -381,6 +411,19 @@
       return str
         .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
         .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function normalizeFa(str) {
+      if (!str) return '';
+      return toEnglishDigits(str)
+        .toLowerCase()
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/ئ/g, 'ی')
+        .replace(/ؤ/g, 'و')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
     async function fetchRepoData() {
@@ -518,11 +561,15 @@
       });
     }
 
-    function parseRawCarText(raw, customId = null, telegramPostUrl = '', timeLabel = 'امروز') {
+    function parseRawCarText(raw, customId = null, telegramPostUrl = '', timeLabel = 'امروز', source = 'text') {
       if (!raw) return null;
       const cleaned = raw.trim();
       if (cleaned.length < 4) return null;
 
+      // Ignore pinned announcement messages
+      if (/کلیه خودرو\s*های این مجموعه به شرط کارشناسی/.test(cleaned)) return null;
+
+      const shouldDelete = /(^|\s)#?(حذف|پاک\s*شد)(\s|$)/.test(cleaned);
       const normalizedDigits = toEnglishDigits(cleaned);
       const lines = cleaned.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
@@ -548,7 +595,7 @@
 
       let mainLine = (contentLines[0] || lines[0] || 'خودرو جدید').replace(/^[✓✔✅🔹🔸•\-]+\s*/, '').trim();
       mainLine = mainLine.replace(/📞?\s*09\d{9}.*/, '').replace(/📞?\s*[۰-۹]{11}.*/, '').trim();
-      if (!mainLine) return null;
+      if (!mainLine && !shouldDelete) return null;
 
       const words = mainLine.split(/\s+/);
       let title = mainLine;
@@ -562,24 +609,191 @@
 
       return {
         id: customId || (Date.now() + Math.floor(Math.random() * 100000)),
+        tgMsgId: customId ? Number(customId) : null,
         title,
         details,
         rawText: cleaned,
         agentName,
         phone,
         sold,
+        shouldDelete,
         telegramPostUrl,
-        timeLabel
+        timeLabel,
+        source
       };
     }
 
-    function parseTelegramMsg(msg) {
+    // Core 3-Way Exact Reconciliation Engine (Add + Edit + Delete Missing)
+    function applyThreeWaySync(incomingItems, deleteMissingMode = true) {
+      let addedCount = 0;
+      let editedCount = 0;
+      let deletedCount = 0;
+
+      const oldPosts = [...state.posts];
+      const matchedOldIndices = new Set();
+      const finalPosts = [];
+
+      // Find minimum tgMsgId in incoming if doing partial window sync from public web preview
+      const incomingTgIds = incomingItems.filter(i => i.tgMsgId).map(i => i.tgMsgId);
+      const minIncomingTgId = incomingTgIds.length ? Math.min(...incomingTgIds) : 0;
+
+      for (const item of incomingItems) {
+        if (item.shouldDelete) {
+          if (item.tgMsgId) {
+            const idx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && (p.tgMsgId === item.tgMsgId || p.id === item.tgMsgId));
+            if (idx !== -1) {
+              matchedOldIndices.add(idx);
+              deletedCount++;
+            }
+          }
+          continue;
+        }
+
+        // 1. Match by Telegram Message ID (Exact)
+        let matchIdx = -1;
+        if (item.tgMsgId) {
+          matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && (p.tgMsgId === item.tgMsgId || p.id === item.tgMsgId));
+        }
+
+        // 2. Match by Exact Normalized Raw Text
+        if (matchIdx === -1) {
+          const normNew = normalizeFa(item.rawText);
+          matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && normalizeFa(p.rawText) === normNew);
+        }
+
+        // 3. Fuzzy Match for Edited Post (Same normalized Title + Phone)
+        if (matchIdx === -1) {
+          const normTitle = normalizeFa(item.title);
+          matchIdx = oldPosts.findIndex((p, i) =>
+            !matchedOldIndices.has(i) &&
+            normalizeFa(p.title) === normTitle &&
+            p.phone === item.phone
+          );
+        }
+
+        const cleanItem = { ...item };
+        delete cleanItem.shouldDelete;
+
+        if (matchIdx !== -1) {
+          matchedOldIndices.add(matchIdx);
+          const existing = oldPosts[matchIdx];
+          // Check if text/details/sold status was edited
+          const changed =
+            normalizeFa(existing.rawText) !== normalizeFa(cleanItem.rawText) ||
+            existing.sold !== cleanItem.sold;
+
+          finalPosts.push({
+            ...existing,
+            title: cleanItem.title,
+            details: cleanItem.details,
+            rawText: cleanItem.rawText,
+            agentName: cleanItem.agentName,
+            phone: cleanItem.phone,
+            sold: cleanItem.sold,
+            tgMsgId: cleanItem.tgMsgId || existing.tgMsgId || null,
+            telegramPostUrl: cleanItem.telegramPostUrl || existing.telegramPostUrl || '',
+            timeLabel: cleanItem.timeLabel || existing.timeLabel
+          });
+          if (changed) editedCount++;
+        } else {
+          cleanItem.customImage = '';
+          finalPosts.push(cleanItem);
+          addedCount++;
+        }
+      }
+
+      // Handle unmatched old posts
+      oldPosts.forEach((oldCar, idx) => {
+        if (matchedOldIndices.has(idx)) return;
+
+        if (deleteMissingMode) {
+          // If syncing via public web preview window, only delete posts inside that message ID range (or non-tg posts if full sync)
+          if (minIncomingTgId > 0 && oldCar.tgMsgId && oldCar.tgMsgId < minIncomingTgId) {
+            finalPosts.push(oldCar);
+          } else {
+            deletedCount++;
+          }
+        } else {
+          finalPosts.push(oldCar);
+        }
+      });
+
+      state.posts = finalPosts.slice(0, 80);
+      return { addedCount, editedCount, deletedCount };
+    }
+
+    function extractChannelUsername(link) {
+      if (!link) return null;
+      const clean = link.trim().replace(/^@/, '');
+      if (/^[a-zA-Z0-9_]{4,}$/.test(clean)) return clean;
+      const m = clean.match(/t\.me\/(s\/)?([a-zA-Z0-9_]{4,})/);
+      if (m && m[2] && m[2] !== 'joinchat' && !m[2].startsWith('+')) {
+        return m[2];
+      }
+      return null;
+    }
+
+    async function fetchPublicChannelWebPosts(username) {
+      const targetUrl = `https://t.me/s/${username}`;
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+      ];
+
+      let html = null;
+      for (const proxyUrl of proxies) {
+        try {
+          const res = await fetch(proxyUrl, { cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            if (text && text.includes('tgme_widget_message')) {
+              html = text;
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!html) return null;
+
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const msgEls = Array.from(doc.querySelectorAll('.tgme_widget_message'));
+      if (!msgEls.length) return null;
+
+      const parsedList = [];
+      for (const el of msgEls) {
+        const dataPost = el.getAttribute('data-post') || '';
+        const parts = dataPost.split('/');
+        const msgId = parts[1] ? Number(parts[1]) : null;
+        const textEl = el.querySelector('.tgme_widget_message_text');
+        if (!textEl || !msgId) continue;
+
+        // Preserve line breaks from <br> tags
+        textEl.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+        const rawText = textEl.textContent.trim();
+        if (!rawText) continue;
+
+        let timeLabel = 'امروز';
+        const timeEl = el.querySelector('time[datetime]');
+        if (timeEl) {
+          try {
+            timeLabel = new Date(timeEl.getAttribute('datetime')).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+          } catch (e) {}
+        }
+
+        const parsed = parseRawCarText(rawText, msgId, `https://t.me/${username}/${msgId}`, timeLabel, 'tg_web');
+        if (parsed) parsedList.push(parsed);
+      }
+
+      // Return newest first
+      return parsedList.reverse();
+    }
+
+    function parseBotUpdateMsg(msg) {
       const raw = (msg.text || msg.caption || '').trim();
       if (!raw || raw.startsWith('/')) return null;
 
-      // Determine original post ID (if forwarded from channel, use forward_from_message_id!)
       const postId = msg.forward_from_message_id || msg.message_id;
-
       let telegramPostUrl = '';
       const sourceChat = msg.forward_from_chat || msg.chat;
       if (sourceChat && sourceChat.username) {
@@ -597,85 +811,97 @@
         } catch (e) {}
       }
 
-      return parseRawCarText(raw, postId, telegramPostUrl, timeLabel);
+      return parseRawCarText(raw, postId, telegramPostUrl, timeLabel, 'tg_bot');
     }
 
-    async function syncFromTelegram() {
+    async function smartSyncTelegram() {
       const btn = document.getElementById('sync-tg-btn');
       btn.disabled = true;
-      btn.textContent = '⏳ در حال اتصال به تلگرام...';
+      btn.textContent = '⏳ در حال تطبیق دقیق با تلگرام...';
 
       try {
-        await fetch(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`);
+        await fetchRepoData();
+        const username = extractChannelUsername(state.settings.telegramLink);
 
+        // 1. Try full live channel inventory fetch if public username is available
+        if (username) {
+          const webPosts = await fetchPublicChannelWebPosts(username);
+          if (webPosts && webPosts.length > 0) {
+            const { addedCount, editedCount, deletedCount } = applyThreeWaySync(webPosts, true);
+            await saveRepoData(`Exact channel sync: +${addedCount}, ~${editedCount}, -${deletedCount}`);
+            renderAll();
+            showToast(`🎯 تطبیق دقیق با کانال انجام شد! (+${addedCount} جدید | ${editedCount} ویرایش | ${deletedCount} حذف‌شده پاک شد)`);
+            return;
+          }
+        }
+
+        // 2. Fallback / Bot API getUpdates (for private channels or forwarded batches)
+        await fetch(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`);
         const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post', 'message']));
         const res = await fetch(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?allowed_updates=${allowed}`);
         const tgData = await res.json();
 
         if (!tgData.ok) {
-          throw new Error('خطا از سمت تلگرام: توکن ربات را چک کنید یا فیلترشکن را روشن کنید.');
+          throw new Error('خطا در اتصال به تلگرام! فیلترشکن را روشن کنید یا توکن ربات را چک کنید.');
         }
 
         const updates = tgData.result || [];
         if (!updates.length) {
-          showToast('پیامی در صف ربات نبود! برای پست‌های قبلی، آن‌ها را در تلگرام به ربات Forward کنید.', true);
+          showToast('پست جدیدی در صف ربات نبود. برای تطبیق و حذف موارد پاک‌شده، از تب «تطبیق / ورود دستی موجودی» استفاده کنید یا لینک عمومی کانال را در تنظیمات وارد کنید.', true);
           return;
         }
 
-        await fetchRepoData();
-        let addedCount = 0;
         let maxUpdateId = 0;
+        const botItemsMap = new Map();
+        let hasForwardedBatch = false;
 
         for (const upd of updates) {
           if (upd.update_id > maxUpdateId) maxUpdateId = upd.update_id;
           const msg = upd.channel_post || upd.edited_channel_post || upd.message;
           if (!msg) continue;
 
+          if (msg.forward_from_chat || msg.forward_date) hasForwardedBatch = true;
+
           const sourceChat = msg.forward_from_chat || msg.chat;
           if (sourceChat && sourceChat.username && state.settings.telegramLink === 'https://t.me/') {
             state.settings.telegramLink = `https://t.me/${sourceChat.username}`;
           }
 
-          const parsed = parseTelegramMsg(msg);
-          if (!parsed) continue;
-
-          const existingIdx = state.posts.findIndex(p => p.id === parsed.id);
-          if (existingIdx !== -1) {
-            parsed.customImage = state.posts[existingIdx].customImage || '';
-            state.posts[existingIdx] = parsed;
-          } else {
-            parsed.customImage = '';
-            state.posts.unshift(parsed);
-            addedCount++;
+          const parsed = parseBotUpdateMsg(msg);
+          if (parsed) {
+            botItemsMap.set(parsed.id, parsed);
           }
         }
 
-        state.posts = state.posts.slice(0, 80);
-        await saveRepoData(`Sync ${addedCount} posts from Telegram`);
+        const botItems = Array.from(botItemsMap.values()).reverse();
+        // If user forwarded a batch of >= 2 active posts to the bot, treat it as full inventory reconcile
+        const deleteMissing = hasForwardedBatch && botItems.length >= 2;
+        const { addedCount, editedCount, deletedCount } = applyThreeWaySync(botItems, deleteMissing);
 
+        await saveRepoData(`Bot sync: +${addedCount}, ~${editedCount}, -${deletedCount}`);
         if (maxUpdateId > 0) {
           await fetch(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?offset=${maxUpdateId + 1}`);
         }
 
         renderAll();
-        showToast(`✅ عالی! ${addedCount} پست دریافت و روی سایت منتشر شد (۳۰ ثانیه بعد روی سایت دیده می‌شود).`);
+        showToast(`✅ تطبیق انجام شد! (+${addedCount} جدید | ${editedCount} ویرایش | ${deletedCount} حذف‌شده)`);
       } catch (err) {
-        showToast(err.message || 'خطا در اتصال به تلگرام (فیلترشکن را چک کنید)', true);
+        showToast(err.message || 'خطا در اتصال به تلگرام', true);
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔄 دریافت پست‌ها از تلگرام';
+        btn.textContent = '🔄 تطبیق دقیق با تلگرام';
       }
     }
 
-    async function importBulkText() {
+    async function reconcileBulkText() {
       const text = document.getElementById('bulk-paste-box').value.trim();
-      if (!text) return showToast('ابتدا متن پست‌های کانال را اینجا پیست کنید!', true);
+      if (!text) return showToast('ابتدا متن پست‌های موجود در کانال را اینجا پیست کنید!', true);
 
-      // Remove Telegram Desktop export headers like: فروش خودرو"(خانم حبیبی)", [12/15/2026 11:48 AM]
+      const deleteMissing = document.getElementById('exact-reconcile-check').checked;
+
       const cleanedText = text.replace(/^.*\[.*?\d{1,2}:\d{2}.*\].*$/gm, '---SPLIT---');
       let chunks = cleanedText.split('---SPLIT---').map(c => c.trim()).filter(Boolean);
 
-      // If no desktop headers existed, split after lines containing phone numbers (09xxxxxxxxx)
       if (chunks.length <= 1) {
         const lines = text.split(/\r?\n/);
         chunks = [];
@@ -683,7 +909,6 @@
         for (const line of lines) {
           const trimmed = line.trim();
           if (!trimmed) continue;
-          // Skip bare channel title lines
           if (/^فروش خودرو/.test(trimmed)) continue;
           currentBlock.push(trimmed);
           if (/09\d{9}/.test(toEnglishDigits(trimmed))) {
@@ -694,23 +919,44 @@
         if (currentBlock.length) chunks.push(currentBlock.join('\n'));
       }
 
-      const parsedItems = chunks.map((c, idx) => parseRawCarText(c, Date.now() + idx)).filter(Boolean);
+      const parsedItems = chunks
+        .map((c, idx) => parseRawCarText(c, Date.now() + idx, '', 'امروز', 'bulk'))
+        .filter(Boolean);
+
       if (!parsedItems.length) {
         return showToast('هیچ آگهی معتبری در متن پیست‌شده تشخیص داده نشد.', true);
       }
 
       try {
         await fetchRepoData();
-        // Add in reverse so top item stays first
-        for (let i = parsedItems.length - 1; i >= 0; i--) {
-          parsedItems[i].customImage = '';
-          state.posts.unshift(parsedItems[i]);
-        }
-        state.posts = state.posts.slice(0, 80);
-        await saveRepoData(`Bulk import ${parsedItems.length} cars`);
+        const { addedCount, editedCount, deletedCount } = applyThreeWaySync(parsedItems, deleteMissing);
+        await saveRepoData(`Reconcile inventory: +${addedCount}, ~${editedCount}, -${deletedCount}`);
         document.getElementById('bulk-paste-box').value = '';
         renderAll();
-        showToast(`✅ ${parsedItems.length} خودرو از متن پیست‌شده استخراج و منتشر شد!`);
+        showToast(`🎯 تطبیق کامل انجام شد! (+${addedCount} جدید | ${editedCount} ویرایش | ${deletedCount} حذف‌شده از سایت پاک شد)`);
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    function toggleSelectAll() {
+      const boxes = document.querySelectorAll('.car-checkbox');
+      const allChecked = Array.from(boxes).every(b => b.checked);
+      boxes.forEach(b => b.checked = !allChecked);
+    }
+
+    async function deleteSelectedCars() {
+      const checkedIds = Array.from(document.querySelectorAll('.car-checkbox:checked')).map(b => Number(b.value));
+      if (!checkedIds.length) {
+        return showToast('ابتدا تیک خودروهایی که می‌خواهید حذف شوند را بزنید!', true);
+      }
+      if (!confirm(`آیا ${checkedIds.length} خودروی انتخاب‌شده از سایت حذف شوند؟`)) return;
+      try {
+        await fetchRepoData();
+        state.posts = state.posts.filter(p => !checkedIds.includes(p.id));
+        await saveRepoData(`Bulk delete ${checkedIds.length} cars`);
+        renderAll();
+        showToast(`🗑️ ${checkedIds.length} خودرو از سایت حذف شد.`);
       } catch (e) {
         showToast(e.message, true);
       }
@@ -737,6 +983,9 @@
 
     function renderCarsList() {
       const el = document.getElementById('admin-cars-list');
+      const countBadge = document.getElementById('cars-count-badge');
+      if (countBadge) countBadge.textContent = state.posts.length;
+
       if (!state.posts.length) {
         el.innerHTML = '<p style="color:#9ca3af;">هیچ خودرویی ثبت نشده است.</p>';
         return;
@@ -744,6 +993,7 @@
       el.innerHTML = state.posts.map(car => `
         <div class="item-row">
           <div class="item-left">
+            <input type="checkbox" class="car-checkbox" value="${car.id}" />
             ${car.customImage
               ? `<img src="${car.customImage}" class="item-thumb" />`
               : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:22px;">🚘</div>`
@@ -875,13 +1125,13 @@
     }
 
     async function deleteCar(id) {
-      if (!confirm('این آگهی حذف شود؟')) return;
+      if (!confirm('این آگهی از سایت حذف شود؟')) return;
       try {
         await fetchRepoData();
         state.posts = state.posts.filter(p => p.id !== id);
         await saveRepoData(`Delete car ${id}`);
         renderAll();
-        showToast('آگهی حذف شد.');
+        showToast('آگهی از سایت حذف شد.');
       } catch (e) {
         showToast(e.message, true);
       }
