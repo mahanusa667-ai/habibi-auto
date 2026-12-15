@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797332104582,
+  "_updatedAt": 1797332276866,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -67,7 +67,7 @@
       "rawText": "✓دنا ۶ سرعته رینگ شرکتی سفید 405 روز  با کفی\n09121461271📞 خانم حبیبی",
       "agentName": "خانم حبیبی",
       "phone": "09121461271",
-      "sold": false,
+      "sold": true,
       "telegramPostUrl": "",
       "timeLabel": "امروز",
       "customImage": ""
