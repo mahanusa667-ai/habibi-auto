@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>پنل مدیریت جامع دفتر فروش خودرو خانم حبیبی</title>
+  <title>پنل مدیریت هوشمند دفتر فروش خودرو خانم حبیبی</title>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07090e;
-      --card: #111622;
+      --bg: #06080d;
+      --card: #101521;
+      --card-2: #0b0f18;
       --border: rgba(255, 255, 255, 0.09);
-      --gold: #d9b45b;
-      --gold-light: #f6dc92;
+      --gold: #dfc070;
+      --gold-light: #f7e3a8;
       --green: #10b981;
+      --amber: #f59e0b;
       --blue: #2aabee;
       --red: #f43f5e;
       --text: #f8fafc;
@@ -20,13 +22,13 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 18px; }
-    .wrap { max-width: 1160px; margin: 0 auto; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
 
     .login-card {
       max-width: 450px;
       margin: 56px auto;
       background: var(--card);
-      border: 1px solid rgba(217, 180, 91, 0.4);
+      border: 1px solid rgba(223, 192, 112, 0.42);
       border-radius: 22px;
       padding: 30px;
     }
@@ -35,7 +37,7 @@
 
     input[type="text"], input[type="password"], input[type="file"], textarea, select {
       width: 100%;
-      background: #0a0e16;
+      background: #090d15;
       border: 1px solid var(--border);
       color: #fff;
       padding: 10px 14px;
@@ -44,16 +46,7 @@
       margin-bottom: 12px;
       outline: none;
     }
-    input[type="color"] {
-      width: 100%;
-      height: 44px;
-      background: #0a0e16;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 4px;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
+    input[type="color"] { width: 100%; height: 44px; background: #090d15; border: 1px solid var(--border); border-radius: 10px; padding: 4px; cursor: pointer; margin-bottom: 12px; }
     input[type="range"] { width: 100%; accent-color: var(--gold); margin-bottom: 12px; }
     input:focus, textarea:focus, select:focus { border-color: var(--gold); }
     .ltr-input { direction: ltr; text-align: left; }
@@ -62,7 +55,7 @@
 
     .btn {
       background: var(--gold);
-      color: #06080b;
+      color: #05070a;
       border: none;
       padding: 10px 18px;
       border-radius: 11px;
@@ -80,6 +73,7 @@
     .btn-green { background: var(--green); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-red { background: var(--red); color: #fff; }
+    .btn-amber { background: var(--amber); color: #05070a; }
     .btn-dark { background: #1c2434; color: #fff; border: 1px solid var(--border); }
     .btn-sm { padding: 6px 11px; font-size: 12px; }
 
@@ -112,9 +106,9 @@
     }
 
     .sync-banner {
-      background: linear-gradient(135deg, rgba(42, 171, 238, 0.16), rgba(16, 185, 129, 0.12));
+      background: linear-gradient(135deg, rgba(42, 171, 238, 0.15), rgba(16, 185, 129, 0.12));
       border: 1px solid rgba(42, 171, 238, 0.45);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px 20px;
       margin-bottom: 18px;
       display: flex;
@@ -125,6 +119,17 @@
     }
     .sync-banner h3 { color: #7dd3fc; font-size: 15.5px; margin-bottom: 5px; }
     .sync-banner p { color: #cbd5e1; font-size: 12.5px; line-height: 1.7; }
+
+    .diag-box {
+      display: none;
+      background: #0a0f18;
+      border: 1px solid rgba(42, 171, 238, 0.4);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .tab-btn {
@@ -137,7 +142,7 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .tab-btn.active { background: rgba(217, 180, 91, 0.18); border-color: var(--gold); color: var(--gold-light); }
+    .tab-btn.active { background: rgba(223, 192, 112, 0.18); border-color: var(--gold); color: var(--gold-light); }
 
     .panel-box {
       background: var(--card);
@@ -146,8 +151,8 @@
       padding: 22px;
       margin-bottom: 18px;
     }
-    .panel-box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 16px; }
-    .panel-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.7; }
+    .panel-box h3 { color: var(--gold-light); margin-bottom: 10px; font-size: 16px; }
+    .panel-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.75; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
@@ -157,8 +162,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(217, 180, 91, 0.09);
-      border: 1px solid rgba(217, 180, 91, 0.35);
+      background: rgba(223, 192, 112, 0.09);
+      border: 1px solid rgba(223, 192, 112, 0.35);
       padding: 10px 14px;
       border-radius: 12px;
       margin-bottom: 14px;
@@ -166,34 +171,83 @@
     }
     .check-row span { font-size: 13px; color: #f8fafc; font-weight: 600; }
 
-    .presets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .preset-card {
-      border-radius: 14px;
-      padding: 14px;
-      border: 2px solid var(--border);
-      cursor: pointer;
-      transition: 0.2s;
-      text-align: center;
+    /* ==================== LIVE 3-WAY DIFF PREVIEW STUDIO ==================== */
+    .diff-studio {
+      display: none;
+      margin-top: 18px;
+      border: 1px solid rgba(223, 192, 112, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      background: #0a0e17;
     }
-    .preset-card:hover, .preset-card.active { border-color: var(--gold-light); transform: translateY(-2px); }
+    .diff-studio.visible { display: block; }
+
+    .diff-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .diff-stat {
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .diff-stat strong { display: block; font-size: 22px; font-weight: 900; }
+    .diff-stat small { font-size: 11.5px; font-weight: 700; }
+
+    .stat-add { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .stat-edit { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
+    .stat-del { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.45); color: #fb7185; }
+    .stat-same { background: rgba(148, 163, 184, 0.1); border-color: rgba(148, 163, 184, 0.35); color: #cbd5e1; }
+
+    .diff-group-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .diff-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      margin-bottom: 8px;
+      background: #101622;
+      border: 1px solid var(--border);
+    }
+    .diff-row.is-add { border-right: 4px solid var(--green); }
+    .diff-row.is-edit { border-right: 4px solid var(--amber); }
+    .diff-row.is-del { border-right: 4px solid var(--red); }
+    .diff-row.is-same { border-right: 4px solid #64748b; opacity: 0.78; }
+
+    .diff-old-text {
+      font-size: 11.5px;
+      color: #f87171;
+      text-decoration: line-through;
+      margin-top: 4px;
+    }
+    .diff-new-text {
+      font-size: 12px;
+      color: #34d399;
+      margin-top: 2px;
+    }
+
+    /* Theme Presets */
+    .presets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .preset-card { border-radius: 14px; padding: 14px; border: 2px solid var(--border); cursor: pointer; transition: 0.2s; text-align: center; }
+    .preset-card:hover { border-color: var(--gold-light); transform: translateY(-2px); }
     .preset-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
     .preset-dots span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); }
     .preset-card strong { font-size: 13px; display: block; }
 
-    .theme-preview-box {
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
-      min-height: 130px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .theme-preview-box { border-radius: 16px; padding: 20px; border: 1px solid var(--border); margin-bottom: 16px; min-height: 130px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 
     .item-row {
       display: flex;
@@ -201,96 +255,30 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      background: #0b0f17;
+      background: var(--card-2);
       border: 1px solid var(--border);
       padding: 14px;
       border-radius: 14px;
       margin-bottom: 10px;
     }
     .item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 240px; }
-    .item-thumb {
-      width: 92px;
-      height: 66px;
-      border-radius: 11px;
-      object-fit: contain;
-      background: #171e2b;
-      border: 1px solid rgba(255,255,255,0.08);
-      flex-shrink: 0;
-    }
+    .item-thumb { width: 92px; height: 66px; border-radius: 11px; object-fit: contain; background: #171e2b; border: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; }
     .item-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
-    .img-source-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 99px;
-      margin-top: 5px;
-    }
-    .badge-exception {
-      background: rgba(217, 180, 91, 0.16);
-      border: 1px solid rgba(217, 180, 91, 0.45);
-      color: var(--gold-light);
-    }
-    .badge-keyword {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #34d399;
-    }
-    .badge-none {
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      color: #94a3b8;
-    }
+    .img-source-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; margin-top: 5px; }
+    .badge-exception { background: rgba(223, 192, 112, 0.16); border: 1px solid rgba(223, 192, 112, 0.45); color: var(--gold-light); }
+    .badge-keyword { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; }
+    .badge-none { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #94a3b8; }
 
-    /* Edit Car Modal */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .modal-bg { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
-    .modal-panel {
-      background: var(--card);
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      max-width: 640px;
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 24px;
-    }
+    .modal-panel { background: var(--card); border: 1px solid var(--gold); border-radius: 20px; max-width: 640px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px; }
+    .exception-box { background: rgba(223, 192, 112, 0.07); border: 1px dashed rgba(223, 192, 112, 0.45); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
 
-    .exception-box {
-      background: rgba(217, 180, 91, 0.07);
-      border: 1px dashed rgba(217, 180, 91, 0.45);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
+    .toast { position: fixed; bottom: 20px; left: 20px; background: var(--green); color: #fff; padding: 13px 22px; border-radius: 12px; font-weight: 700; display: none; z-index: 999; max-width: 90vw; line-height: 1.6; box-shadow: 0 12px 28px rgba(0,0,0,0.6); }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: var(--green);
-      color: #fff;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-weight: 700;
-      display: none;
-      z-index: 999;
-      max-width: 90vw;
-      line-height: 1.6;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+    @media (max-width: 720px) {
+      .diff-summary-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -300,62 +288,109 @@
     <div id="login-screen" class="login-card">
       <h2>🔐 ورود به پنل مدیریت نمایشگاه</h2>
       <p>فیلترشکن را روشن کنید و اطلاعات اتصال را یک بار وارد کنید (روی دستگاه شما ذخیره می‌شود).</p>
-
       <label>نام کاربری گیت‌هاب (GitHub Username)</label>
       <input type="text" id="cfg-gh-user" class="ltr-input" placeholder="مثلاً: mahanusa667-ai" />
-
       <label>نام مخزن گیت‌هاب (Repository Name)</label>
       <input type="text" id="cfg-gh-repo" class="ltr-input" placeholder="مثلاً: habibi-auto" />
-
       <label>توکن دسترسی گیت‌هاب (GitHub Token)</label>
       <input type="password" id="cfg-gh-token" class="ltr-input" placeholder="ghp_xxxxxxxxxxxx" />
-
       <label>توکن ربات تلگرام (BotFather Token)</label>
       <input type="password" id="cfg-tg-token" class="ltr-input" placeholder="123456789:AAFxxxxxxxxxxxx" />
-
       <button class="btn" style="width:100%" id="connect-btn" onclick="connectPanel()">اتصال و ورود به پنل مدیریت</button>
     </div>
 
     <!-- DASHBOARD -->
     <div id="dashboard-screen" style="display:none;">
       <div class="topbar">
-        <h1>🚘 پنل مدیریت جامع دفتر فروش خودرو خانم حبیبی</h1>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <h1>🚘 پنل مدیریت هوشمند دفتر فروش خودرو خانم حبیبی</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a href="index.html" target="_blank" class="btn btn-dark btn-sm">👁️ مشاهده سایت زنده</a>
           <button class="btn btn-red btn-sm" onclick="logout()">خروج / تغییر توکن‌ها</button>
         </div>
       </div>
 
-      <!-- WARNING IF TELEGRAM CHANNEL LINK IS NOT SET -->
       <div class="alert-tg-missing" id="tg-missing-alert">
-        <span>⚠️ <b>لینک کانال تلگرام هنوز ثبت نشده!</b> برای اینکه دکمه «مشاهده آگهی در تلگرام» کانال را باز کند و تطبیق خودکار کار کند، لینک کانال (مثل <code>https://t.me/+...</code> یا <code>@id</code>) را وارد کنید.</span>
+        <span>⚠️ <b>لینک کانال تلگرام هنوز ثبت نشده!</b> لینک کانال (عمومی مثل <code>@id</code> یا خصوصی مثل <code>https://t.me/+...</code>) را ثبت کنید تا دکمه مشاهده در تلگرام باز شود.</span>
         <button class="btn btn-sm" onclick="openSettingsForTg()">ثبت سریع لینک کانال</button>
       </div>
 
-      <!-- SMART 3-WAY SYNC BANNER -->
+      <!-- SYNC BANNER -->
       <div class="sync-banner">
-        <div style="max-width:680px;">
-          <h3>⚡ تطبیق دقیق و هوشمند با تلگرام (حفظ عکس‌ها + تطبیق کلمات کلیدی)</h3>
+        <div style="max-width:650px;">
+          <h3>🎯 موتور تطبیق هوشمند سه‌جانبه (مقایسه دقیق با موجودی سایت)</h3>
           <p>
-            پست‌های جدید را اضافه می‌کند، ویرایش‌شده‌ها را آپدیت می‌کند (<b>بدون اینکه عکس اختصاصی یا استثناء آن‌ها پاک شود</b>)، موارد حذف‌شده را پاک می‌کند و عکس‌های بانک کلمات کلیدی را خودکار روی همه ماشین‌ها می‌اندازد!
+            پست‌های تلگرام را با موجودی فعلی سایت مقایسه می‌کند: <b>جدیدها اضافه می‌شوند</b>، <b>ویرایش‌شده‌ها آپدیت می‌شوند (با حفظ عکس)</b>، و <b>حذف‌شده‌ها با تایید شما پاک می‌شوند</b>.
           </p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-blue" id="sync-tg-btn" onclick="smartSyncTelegram()">🔄 تطبیق دقیق با تلگرام</button>
-          <button class="btn btn-dark btn-sm" onclick="openBulkTab()" title="اگر کانال خصوصی است از این روش استفاده کنید">📥 تطبیق با کپی‌پیست</button>
+          <button class="btn btn-blue" id="sync-tg-btn" onclick="smartSyncTelegram()">🔄 تطبیق مستقیم از تلگرام</button>
+          <button class="btn btn-green btn-sm" onclick="openBulkTab()">📥 تطبیق هوشمند با کپی‌پیست</button>
+          <button class="btn btn-dark btn-sm" id="diag-btn" onclick="runTelegramDiagnostic()">🩺 تست ربات</button>
         </div>
       </div>
 
+      <div class="diag-box" id="diag-box"></div>
+
       <div class="tabs">
-        <button class="tab-btn active" id="btn-tab-cars" onclick="switchTab('cars', this)">📋 مدیریت خودروها</button>
-        <button class="tab-btn" id="btn-tab-bulk" onclick="switchTab('bulk', this)">📥 تطبیق موجودی کانال</button>
-        <button class="tab-btn" id="btn-tab-library" onclick="switchTab('library', this)">🖼️ بانک عکس خودروها (کلمات کلیدی)</button>
+        <button class="tab-btn active" id="btn-tab-bulk" onclick="switchTab('bulk', this)">🎯 استودیوی تطبیق هوشمند (کپی‌پیست و تلگرام)</button>
+        <button class="tab-btn" id="btn-tab-cars" onclick="switchTab('cars', this)">📋 مدیریت خودروها (<span id="tab-cars-count">0</span>)</button>
+        <button class="tab-btn" id="btn-tab-library" onclick="switchTab('library', this)">🖼️ بانک عکس (کلمات کلیدی)</button>
         <button class="tab-btn" id="btn-tab-theme" onclick="switchTab('theme', this)">🎨 تم، رنگ‌ها و پس‌زمینه</button>
         <button class="tab-btn" id="btn-tab-settings" onclick="switchTab('settings', this)">⚙️ تمام اطلاعات سایت</button>
       </div>
 
-      <!-- TAB 1: CARS -->
-      <div id="tab-cars">
+      <!-- TAB 1 (FEATURED): SMART PASTE & LIVE 3-WAY DIFF STUDIO -->
+      <div id="tab-bulk">
+        <div class="panel-box">
+          <h3>🎯 استودیوی تشخیص خودکار و تطبیق دقیق موجودی کانال با سایت</h3>
+          <p class="panel-sub">
+            متن یک یا ۵۰ پست از کانال تلگرام را هر مدلی که هست (حتی با خطوط <code>ooooooooo</code>، ساعت، تعداد بازدید یا اسم کانال) اینجا <b>پیست (Paste)</b> کنید. سیستم همان لحظه هوشمندانه ماشین‌ها را جدا می‌کند، با موجودی فعلی سایت مقایسه می‌کند و قبل از ذخیره دقیقاً نشانتان می‌دهد <b>کدام جدید است، کدام ویرایش شده، و کدام دیگر در لیست نیست!</b>
+          </p>
+
+          <div class="grid-2" style="margin-bottom:10px;">
+            <label class="check-row" style="margin:0;">
+              <input type="radio" name="sync-mode" value="reconcile" checked onchange="recomputeLiveDiff()" />
+              <span>🎯 <b>تطبیق کامل موجودی:</b> جدیدها بیایند + ویرایش‌ها آپدیت شوند + مواردی که در لیست نیستند حذف شوند</span>
+            </label>
+            <label class="check-row" style="margin:0;">
+              <input type="radio" name="sync-mode" value="merge" onchange="recomputeLiveDiff()" />
+              <span>➕ <b>فقط افزودن و ویرایش:</b> جدیدها بیایند + ویرایش‌ها آپدیت شوند (قدیمی‌های سایت حذف نشوند)</span>
+            </label>
+          </div>
+
+          <textarea id="bulk-paste-box" rows="9" placeholder="اینجا پست‌های کپی‌شده از کانال تلگرام را پیست کنید (Ctrl + V)... به محض پیست کردن، تحلیل دقیق پایین ظاهر می‌شود!" oninput="scheduleLiveDiff()"></textarea>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-amber" onclick="recomputeLiveDiff(true)">🔍 تحلیل و نمایش پیش‌نمایش تطبیق</button>
+            <button class="btn btn-dark btn-sm" onclick="document.getElementById('bulk-paste-box').value=''; hideDiffStudio();">پاک کردن کادر</button>
+          </div>
+
+          <!-- LIVE VISUAL DIFF PREVIEW -->
+          <div class="diff-studio" id="diff-studio">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <h3 style="margin:0;color:var(--gold-light);" id="diff-studio-title">📊 نتیجه تحلیل و تطبیق با موجودی فعلی سایت</h3>
+              <button class="btn btn-green" id="apply-diff-btn" onclick="commitPendingDiff()">⚡ تایید و اعمال دقیق این تغییرات روی سایت</button>
+            </div>
+
+            <div class="diff-summary-grid">
+              <div class="diff-stat stat-add"><strong id="cnt-add">0</strong><small>🟢 جدید (اضافه می‌شود)</small></div>
+              <div class="diff-stat stat-edit"><strong id="cnt-edit">0</strong><small>🟡 ویرایش‌شده (با حفظ عکس)</small></div>
+              <div class="diff-stat stat-del"><strong id="cnt-del">0</strong><small>🔴 حذف از سایت</small></div>
+              <div class="diff-stat stat-same"><strong id="cnt-same">0</strong><small>⚪ ثابت و بدون تغییر</small></div>
+            </div>
+
+            <div id="diff-lists-container"></div>
+
+            <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-dark" onclick="hideDiffStudio()">لغو پیش‌نمایش</button>
+              <button class="btn btn-green" onclick="commitPendingDiff()">⚡ تایید و انتشار آنی روی سایت</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CARS MANAGEMENT -->
+      <div id="tab-cars" style="display:none;">
         <div class="panel-box">
           <h3>➕ ثبت دستی خودروی جدید</h3>
           <div class="grid-2">
@@ -365,7 +400,7 @@
             <div><label>شماره تماس</label><input type="text" id="new-car-phone" value="09961061800" /></div>
           </div>
           <div class="grid-2">
-            <div><label>⭐ عکس استثناء اختصاصی (اختیاری - اگر خالی باشد خودکار عکس کلمه کلیدی بانک را می‌گیرد)</label><input type="file" id="new-car-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" /></div>
+            <div><label>⭐ عکس استثناء اختصاصی (اختیاری - خالی = عکس بانک کلمات کلیدی)</label><input type="file" id="new-car-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" /></div>
             <div><label>یا لینک مستقیم عکس استثناء (اختیاری)</label><input type="text" id="new-car-url" class="ltr-input" placeholder="https://example.com/car.png" /></div>
           </div>
           <button class="btn btn-green" onclick="addManualCar()">⚡ ثبت و انتشار آنی</button>
@@ -373,33 +408,14 @@
 
         <div class="panel-box">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-            <h3 style="margin:0;">لیست خودروهای سایت (<span id="cars-count-badge">0</span>)</h3>
+            <h3 style="margin:0;">لیست خودروهای فعلی سایت (<span id="cars-count-badge">0</span>)</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-dark btn-sm" onclick="toggleSelectAll()">☑️ انتخاب همه</button>
               <button class="btn btn-red btn-sm" onclick="deleteSelectedCars()">🗑️ حذف انتخاب‌شده‌ها</button>
               <button class="btn btn-red btn-sm" onclick="clearSamplePosts()">حذف ۳ نمونه اولیه</button>
             </div>
           </div>
-          <p class="panel-sub">
-            💡 هر خودرویی که کلمه کلیدی آن در <b>«بانک عکس خودروها»</b> باشد، خودکار عکس همان ماشین را می‌گیرد. اگر برای یک ماشین خاص عکس جداگانه‌ای دارید، روی دکمه <b>«⭐ عکس استثناء»</b> بزنید تا فقط برای همان ماشین عکس جداگانه قرار گیرد!
-          </p>
           <div id="admin-cars-list">در حال بارگذاری...</div>
-        </div>
-      </div>
-
-      <!-- TAB 2: BULK RECONCILE -->
-      <div id="tab-bulk" style="display:none;">
-        <div class="panel-box">
-          <h3>📥 تطبیق دقیق موجودی کانال (کپی و پیست از تلگرام)</h3>
-          <p class="panel-sub">
-            اگر کانال خصوصی است یا می‌خواهید کل موجودی کانال را یکجا با سایت تطبیق دهید، پست‌های موجود در کانال تلگرام را انتخاب و <b>کپی (Copy)</b> کنید و اینجا <b>پیست (Paste)</b> کنید. هر ماشینی که قبلاً عکس اختصاصی/استثناء داشته، <b>عکسش حفظ می‌شود</b> و ماشین‌های جدید خودکار عکس کلمه کلیدی‌شان را می‌گیرند:
-          </p>
-          <label class="check-row">
-            <input type="checkbox" id="exact-reconcile-check" class="sync-checkbox" checked />
-            <span>🎯 تطبیق دقیق موجودی: خودروهایی که در این لیست نیستند را از سایت حذف کن، ویرایش‌شده‌ها را آپدیت کن و جدیدها را اضافه کن.</span>
-          </label>
-          <textarea id="bulk-paste-box" rows="10" placeholder="متن پست‌های موجود در کانال تلگرام را اینجا پیست کنید..."></textarea>
-          <button class="btn btn-green" onclick="reconcileBulkText()">⚡ اجرای تطبیق دقیق و انتشار آنی</button>
         </div>
       </div>
 
@@ -408,7 +424,7 @@
         <div class="panel-box">
           <h3>🖼️ بانک عکس هوشمند خودروها (تطبیق خودکار با کلمات کلیدی)</h3>
           <p class="panel-sub">
-            هر عکسی اینجا اضافه کنید، هر زمان در متن آگهی یا تلگرام آن کلمات کلیدی وجود داشته باشد، <b>همین عکس خودکار روی تمام آن ماشین‌ها پیاده می‌شود</b> (مگر اینکه برای یک ماشین خاص «عکس استثناء» گذاشته باشید).
+            هر عکسی اینجا اضافه کنید، هر زمان در متن آگهی آن کلمات کلیدی باشد، <b>همین عکس خودکار روی ماشین می‌نشیند</b> (مگر اینکه برای یک ماشین خاص «⭐ عکس استثناء» گذاشته باشید).
           </p>
           <div class="grid-2">
             <div><label>نام خودرو (مثلاً: اطلس سفید مشکی)</label><input type="text" id="lib-name" placeholder="مثلاً: اطلس سفید مشکی" /></div>
@@ -418,7 +434,7 @@
             <div><label>آپلود فایل عکس (PNG شفاف، JPG، WebP، SVG)</label><input type="file" id="lib-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" /></div>
             <div><label>یا لینک مستقیم عکس (اختیاری)</label><input type="text" id="lib-url" class="ltr-input" placeholder="https://example.com/atlas.png" /></div>
           </div>
-          <button class="btn btn-green" onclick="addLibraryImage()">⚡ ذخیره در بانک عکس و اعمال روی ماشین‌ها</button>
+          <button class="btn btn-green" onclick="addLibraryImage()">⚡ ذخیره در بانک عکس و اعمال خودکار</button>
         </div>
 
         <div class="panel-box">
@@ -427,17 +443,17 @@
         </div>
       </div>
 
-      <!-- TAB 4: THEME, COLORS & BACKGROUND STUDIO -->
+      <!-- TAB 4: THEME STUDIO -->
       <div id="tab-theme" style="display:none;">
         <div class="panel-box">
           <h3>🎨 انتخاب سریع تم آماده (یک کلیک)</h3>
           <div class="presets-grid">
-            <div class="preset-card" style="background:#0a0c10;" onclick="applyPreset('obsidian-gold')">
-              <div class="preset-dots"><span style="background:#050608;"></span><span style="background:#d9b45b;"></span><span style="background:#10b981;"></span></div>
-              <strong style="color:#f6dc92;">مشکی و طلایی لوکس</strong>
+            <div class="preset-card" style="background:#0a0d14;" onclick="applyPreset('obsidian-gold')">
+              <div class="preset-dots"><span style="background:#05070a;"></span><span style="background:#dfc070;"></span><span style="background:#10b981;"></span></div>
+              <strong style="color:#f7e3a8;">مشکی و طلایی لوکس</strong>
             </div>
             <div class="preset-card" style="background:#09111f;" onclick="applyPreset('midnight-sapphire')">
-              <div class="preset-dots"><span style="background:#070d19;"></span><span style="background:#60a5fa;"></span><span style="background:#22c55e;"></span></div>
+              <div class="preset-dots"><span style="background:#060c18;"></span><span style="background:#60a5fa;"></span><span style="background:#22c55e;"></span></div>
               <strong style="color:#93c5fd;">سرمه‌ای و آبی مدرن</strong>
             </div>
             <div class="preset-card" style="background:#120b0d;" onclick="applyPreset('carbon-red')">
@@ -456,87 +472,49 @@
 
           <h3>🎛️ تنظیم دستی رنگ‌های سایت</h3>
           <div class="grid-3">
-            <div><label>حالت تم (تیره / روشن)</label>
-              <select id="th-mode" onchange="updateThemePreview()">
-                <option value="dark">تیره (Dark Mode)</option>
-                <option value="light">روشن (Light Mode)</option>
-              </select>
-            </div>
-            <div><label>رنگ پس‌زمینه کل سایت</label><input type="color" id="th-bgBase" value="#050608" oninput="updateThemePreview()" /></div>
-            <div><label>رنگ پس‌زمینه کارت‌ها</label><input type="color" id="th-bgCard" value="#11151d" oninput="updateThemePreview()" /></div>
-            <div><label>رنگ اصلی (طلایی / تاکیدی)</label><input type="color" id="th-accent" value="#d9b45b" oninput="updateThemePreview()" /></div>
-            <div><label>رنگ روشن تاکیدی</label><input type="color" id="th-accentLight" value="#f6dc92" oninput="updateThemePreview()" /></div>
-            <div><label>رنگ دکمه‌های تماس</label><input type="color" id="th-primaryBtn" value="#10b981" oninput="updateThemePreview()" /></div>
-            <div><label>رنگ متن اصلی</label><input type="color" id="th-textColor" value="#f8fafc" oninput="updateThemePreview()" /></div>
+            <div><label>حالت تم</label><select id="th-mode" onchange="updateThemePreview()"><option value="dark">تیره (Dark)</option><option value="light">روشن (Light)</option></select></div>
+            <div><label>پس‌زمینه کل سایت</label><input type="color" id="th-bgBase" value="#05070a" oninput="updateThemePreview()" /></div>
+            <div><label>پس‌زمینه کارت‌ها</label><input type="color" id="th-bgCard" value="#0f141e" oninput="updateThemePreview()" /></div>
+            <div><label>رنگ اصلی (طلایی)</label><input type="color" id="th-accent" value="#dfc070" oninput="updateThemePreview()" /></div>
+            <div><label>رنگ روشن تاکیدی</label><input type="color" id="th-accentLight" value="#f7e3a8" oninput="updateThemePreview()" /></div>
+            <div><label>دکمه‌های تماس</label><input type="color" id="th-primaryBtn" value="#10b981" oninput="updateThemePreview()" /></div>
+            <div><label>متن اصلی</label><input type="color" id="th-textColor" value="#f8fafc" oninput="updateThemePreview()" /></div>
           </div>
         </div>
 
         <div class="panel-box">
-          <h3>🖼️ پس‌زمینه کل سایت (عکس نمایشگاه یا حالت رنگ/گرادینت)</h3>
+          <h3>🖼️ پس‌زمینه کل سایت (عکس دلخواه یا رنگ/گرادینت)</h3>
           <div class="grid-2">
-            <div>
-              <label>نوع پس‌زمینه کل سایت</label>
-              <select id="th-bgMode" onchange="updateThemePreview()">
-                <option value="gradient">رنگ و نورپردازی گرادینت تم</option>
-                <option value="image">عکس دلخواه برای پس‌زمینه کل سایت</option>
-              </select>
-            </div>
-            <div>
-              <label>لینک یا مسیر عکس پس‌زمینه فعلی</label>
-              <input type="text" id="th-bgImage" class="ltr-input" placeholder="خالی یا لینک عکس..." oninput="updateThemePreview()" />
-            </div>
+            <div><label>نوع پس‌زمینه</label><select id="th-bgMode" onchange="updateThemePreview()"><option value="gradient">رنگ و نورپردازی گرادینت</option><option value="image">عکس دلخواه برای کل سایت</option></select></div>
+            <div><label>مسیر یا لینک عکس پس‌زمینه</label><input type="text" id="th-bgImage" class="ltr-input" oninput="updateThemePreview()" /></div>
           </div>
-
           <div class="grid-2">
-            <div>
-              <label>آپلود عکس جدید برای پس‌زمینه کل سایت</label>
-              <input type="file" id="th-bgFile" accept="image/*,.png,.jpg,.jpeg,.webp" onchange="uploadSiteBg(this)" />
-            </div>
-            <div style="display:flex;align-items:flex-end;padding-bottom:12px;">
-              <button class="btn btn-red btn-sm" onclick="clearSiteBg()">حذف عکس پس‌زمینه</button>
-            </div>
+            <div><label>آپلود عکس جدید برای پس‌زمینه</label><input type="file" id="th-bgFile" accept="image/*,.png,.jpg,.jpeg,.webp" onchange="uploadSiteBg(this)" /></div>
+            <div style="display:flex;align-items:flex-end;padding-bottom:12px;"><button class="btn btn-red btn-sm" onclick="clearSiteBg()">حذف عکس پس‌زمینه</button></div>
           </div>
-
           <div class="grid-2">
-            <div>
-              <label>میزان تیرگی روی عکس پس‌زمینه (برای خوانایی متن): <strong id="lbl-overlay">76%</strong></label>
-              <input type="range" id="th-bgOverlay" min="10" max="95" value="76" oninput="updateThemePreview()" />
-            </div>
-            <div>
-              <label>میزان مات‌شدگی (Blur) عکس پس‌زمینه: <strong id="lbl-blur">4px</strong></label>
-              <input type="range" id="th-bgBlur" min="0" max="18" value="4" oninput="updateThemePreview()" />
-            </div>
+            <div><label>تیرگی روی عکس: <strong id="lbl-overlay">76%</strong></label><input type="range" id="th-bgOverlay" min="10" max="95" value="76" oninput="updateThemePreview()" /></div>
+            <div><label>مات‌شدگی (Blur): <strong id="lbl-blur">4px</strong></label><input type="range" id="th-bgBlur" min="0" max="18" value="4" oninput="updateThemePreview()" /></div>
           </div>
-
-          <label>پیش‌نمایش زنده ظاهر و رنگ‌های انتخاب‌شده:</label>
           <div class="theme-preview-box" id="theme-preview-box">
             <div>
               <h4 id="prev-title" style="font-size:18px;font-weight:900;">دفتر فروش خودرو خانم حبیبی</h4>
-              <p id="prev-sub" style="font-size:13px;margin-top:4px;opacity:0.8;">نمونه کارت خودرو با تم و رنگ انتخابی شما</p>
+              <p id="prev-sub" style="font-size:13px;margin-top:4px;opacity:0.85;">پیش‌نمایش زنده ظاهر و رنگ‌های انتخاب‌شده</p>
             </div>
             <button class="btn" id="prev-btn" type="button">📞 تماس جهت استعلام</button>
           </div>
-
           <button class="btn btn-green" onclick="saveThemeSettings()">⚡ ذخیره و اعمال آنی تم روی سایت</button>
         </div>
       </div>
 
-      <!-- TAB 5: ALL SITE INFORMATION -->
+      <!-- TAB 5: ALL SITE SETTINGS -->
       <div id="tab-settings" style="display:none;">
         <div class="panel-box">
-          <h3>✈️ اتصال کانال تلگرام (برای باز شدن دکمه مشاهده آگهی در تلگرام و تطبیق خودکار)</h3>
-          <p class="panel-sub">
-            اگر کانال عمومی است یوزرنیم یا لینک آن (مثلاً <code>https://t.me/channel_id</code>) و اگر کانال خصوصی است <b>لینک دعوت کانال</b> (مثلاً <code>https://t.me/+AbCdEf123</code>) را دقیقاً اینجا وارد کنید:
-          </p>
+          <h3>✈️ اتصال کانال تلگرام</h3>
+          <p class="panel-sub">لینک کانال عمومی (مثل <code>https://t.me/username</code>) یا لینک دعوت کانال خصوصی (مثل <code>https://t.me/+...</code>) را وارد کنید:</p>
           <div class="grid-2">
-            <div>
-              <label>لینک یا یوزرنیم کانال تلگرام</label>
-              <input type="text" id="set-telegramLink" class="ltr-input" placeholder="https://t.me/+... یا https://t.me/username" />
-            </div>
-            <div>
-              <label>تعداد اعضای نمایش‌داده‌شده کانال</label>
-              <input type="text" id="set-telegramMembers" placeholder="+۲,۳۳۰ عضو" />
-            </div>
+            <div><label>لینک یا یوزرنیم کانال تلگرام</label><input type="text" id="set-telegramLink" class="ltr-input" placeholder="https://t.me/+... یا https://t.me/username" /></div>
+            <div><label>تعداد اعضای کانال</label><input type="text" id="set-telegramMembers" placeholder="+۲,۳۳۰ عضو" /></div>
           </div>
           <button class="btn btn-blue btn-sm" type="button" onclick="testTelegramLink()">🔗 تست باز شدن لینک کانال</button>
         </div>
@@ -546,63 +524,57 @@
           <div class="grid-2">
             <div><label>عنوان اصلی سایت</label><input type="text" id="set-siteTitle" /></div>
             <div><label>زیرعنوان بالای سایت</label><input type="text" id="set-siteSubtitle" /></div>
-            <div><label>تیتر اسلایدر بالای صفحه</label><input type="text" id="set-heroHeading" /></div>
+            <div><label>تیتر ویترین بالا</label><input type="text" id="set-heroHeading" /></div>
             <div><label>متن راهنمای ورق زدن</label><input type="text" id="set-swipeHint" /></div>
-            <div><label>متن دکمه اصلی استعلام تماس</label><input type="text" id="set-inquiryBtnText" placeholder="تماس با خانم بیگی جهت استعلام" /></div>
+            <div><label>متن دکمه اصلی تماس</label><input type="text" id="set-inquiryBtnText" /></div>
             <div><label>تیتر بخش لیست خودروها</label><input type="text" id="set-inventoryTitle" /></div>
-            <div><label>تیتر بخش کارشناسان</label><input type="text" id="set-departmentsTitle" /></div>
-            <div><label>نشان رنگی نوار اطلاعیه</label><input type="text" id="set-announcementBadge" /></div>
+            <div><label>تیتر بخش تماس و نشانی</label><input type="text" id="set-departmentsTitle" /></div>
+            <div><label>نشان نوار اطلاعیه</label><input type="text" id="set-announcementBadge" /></div>
           </div>
-          <label class="check-row">
-            <input type="checkbox" id="set-announcementVisible" class="sync-checkbox" checked />
-            <span>نمایش نوار اطلاعیه بالای صفحه</span>
-          </label>
-          <label>متن نوار اطلاعیه بالای صفحه</label>
+          <label class="check-row"><input type="checkbox" id="set-announcementVisible" class="sync-checkbox" checked /><span>نمایش نوار اطلاعیه بالای صفحه</span></label>
+          <label>متن نوار اطلاعیه</label>
           <textarea id="set-announcement" rows="2"></textarea>
         </div>
 
         <div class="panel-box">
-          <h3>👥 اطلاعات کامل کارشناسان و شماره‌های تماس</h3>
+          <h3>👥 اطلاعات کارشناسان و شماره‌های تماس</h3>
           <div class="grid-3">
             <div><label>سمت واحد اول</label><input type="text" id="set-managerRole" /></div>
             <div><label>نام واحد اول</label><input type="text" id="set-managerName" /></div>
-            <div><label>شماره ۱ (مدیریت)</label><input type="text" id="set-mainPhone" class="ltr-input" /></div>
-            <div><label>شماره ۲ (مدیریت)</label><input type="text" id="set-managerPhone2" class="ltr-input" /></div>
+            <div><label>شماره ۱ مدیریت</label><input type="text" id="set-mainPhone" class="ltr-input" /></div>
+            <div><label>شماره ۲ مدیریت</label><input type="text" id="set-managerPhone2" class="ltr-input" /></div>
             <div><label>خط ثابت دفتر</label><input type="text" id="set-landlinePhone" class="ltr-input" /></div>
           </div>
           <hr style="border:none;border-top:1px solid var(--border);margin:10px 0 14px;" />
           <div class="grid-3">
-            <div><label>سمت واحد دوم (فروش)</label><input type="text" id="set-salesRole" /></div>
+            <div><label>سمت واحد فروش</label><input type="text" id="set-salesRole" /></div>
             <div><label>نام کارشناس فروش</label><input type="text" id="set-salesName" /></div>
             <div><label>شماره کارشناس فروش</label><input type="text" id="set-secondaryPhone" class="ltr-input" /></div>
           </div>
           <hr style="border:none;border-top:1px solid var(--border);margin:10px 0 14px;" />
           <div class="grid-3">
-            <div><label>سمت واحد سوم (اسناد)</label><input type="text" id="set-docsRole" /></div>
+            <div><label>سمت واحد اسناد</label><input type="text" id="set-docsRole" /></div>
             <div><label>نام مسئول اسناد</label><input type="text" id="set-docsName" /></div>
             <div><label>شماره مسئول اسناد</label><input type="text" id="set-docsPhone" class="ltr-input" /></div>
           </div>
         </div>
 
         <div class="panel-box">
-          <h3>📍 آدرس، کارشناسی، نقشه و فوتر</h3>
+          <h3>📍 نشانی، کارشناسی و لینک‌های مسیریابی</h3>
           <div class="grid-2">
-            <div><label>عنوان بخش تضمین کارشناسی</label><input type="text" id="set-inspectionTitle" /></div>
-            <div><label>عنوان بخش آدرس و درباره ما</label><input type="text" id="set-aboutTitle" /></div>
+            <div><label>عنوان تضمین کارشناسی</label><input type="text" id="set-inspectionTitle" /></div>
+            <div><label>عنوان کارت آدرس</label><input type="text" id="set-aboutTitle" /></div>
           </div>
-          <label>توضیحات بخش تضمین کارشناسی</label>
-          <textarea id="set-inspectionText" rows="2"></textarea>
-          <label>توضیحات درباره دفتر فروش</label>
-          <textarea id="set-aboutText" rows="2"></textarea>
+          <label>متن تضمین کارشناسی</label><textarea id="set-inspectionText" rows="2"></textarea>
+          <label>توضیحات دفتر فروش</label><textarea id="set-aboutText" rows="2"></textarea>
           <div class="grid-2">
             <div><label>آدرس دقیق دفتر</label><input type="text" id="set-address" /></div>
             <div><label>ساعت کاری</label><input type="text" id="set-workingHours" /></div>
-            <div><label>لینک مسیریابی گوگل مپ</label><input type="text" id="set-googleMapUrl" class="ltr-input" /></div>
-            <div><label>لینک مسیریابی نشان</label><input type="text" id="set-neshanMapUrl" class="ltr-input" /></div>
+            <div><label>لینک گوگل مپ</label><input type="text" id="set-googleMapUrl" class="ltr-input" /></div>
+            <div><label>لینک نشان</label><input type="text" id="set-neshanMapUrl" class="ltr-input" /></div>
+            <div><label>لینک بلد</label><input type="text" id="set-baladMapUrl" class="ltr-input" /></div>
+            <div><label>متن فوتر</label><input type="text" id="set-footerNote" /></div>
           </div>
-          <label>متن پایین صفحه (فوتر)</label>
-          <input type="text" id="set-footerNote" />
-
           <button class="btn btn-green" onclick="saveSettings()">⚡ ذخیره و انتشار آنی همه اطلاعات سایت</button>
         </div>
       </div>
@@ -612,42 +584,26 @@
   <!-- EDIT CAR & EXCEPTION PHOTO MODAL -->
   <div class="modal-bg" id="edit-car-modal" onclick="closeEditModal()">
     <div class="modal-panel" onclick="event.stopPropagation()">
-      <h3 style="color:var(--gold-light);margin-bottom:14px;">✏️ ویرایش آگهی و مدیریت عکس استثناء</h3>
+      <h3 style="color:var(--gold-light);margin-bottom:14px;">✏️ ویرایش آگهی و عکس استثناء</h3>
       <input type="hidden" id="edit-car-id" />
-      <label>عنوان خودرو</label>
-      <input type="text" id="edit-car-title" />
-      <label>مشخصات کوتاه (روی کارت و اسلایدر)</label>
-      <input type="text" id="edit-car-details" />
-      <label>متن کامل آگهی (برای استخراج هوشمند سال، رنگ و آپشن‌ها)</label>
-      <textarea id="edit-car-raw" rows="3"></textarea>
+      <label>عنوان خودرو</label><input type="text" id="edit-car-title" />
+      <label>مشخصات کوتاه</label><input type="text" id="edit-car-details" />
+      <label>متن کامل آگهی (برای تشخیص خودکار سال، رنگ و آپشن‌ها)</label><textarea id="edit-car-raw" rows="3"></textarea>
       <div class="grid-2">
         <div><label>نام کارشناس</label><input type="text" id="edit-car-agent" /></div>
         <div><label>شماره تماس</label><input type="text" id="edit-car-phone" class="ltr-input" /></div>
-        <div><label>ساعت / برچسب زمان</label><input type="text" id="edit-car-time" /></div>
-        <div><label>لینک اختصاصی پست در تلگرام (اختیاری)</label><input type="text" id="edit-car-tg" class="ltr-input" /></div>
+        <div><label>ساعت ثبت</label><input type="text" id="edit-car-time" /></div>
+        <div><label>لینک پست تلگرام</label><input type="text" id="edit-car-tg" class="ltr-input" /></div>
       </div>
-
       <div class="exception-box">
-        <label style="color:var(--gold-light);font-weight:800;margin-bottom:8px;">⭐ تنظیمات عکس استثناء (اختصاصی همین ماشین)</label>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.65;">
-          اگر این بخش خالی باشد، سایت خودکار از عکس کلمه کلیدی در «بانک عکس خودروها» استفاده می‌کند. اگر عکس جداگانه‌ای آپلود کنید یا لینک بدهید، به عنوان <b>استثناء</b> فقط روی همین خودرو نمایش داده می‌شود:
-        </p>
+        <label style="color:var(--gold-light);font-weight:800;margin-bottom:6px;">⭐ عکس استثناء اختصاصی همین خودرو</label>
         <div class="grid-2">
-          <div>
-            <label>آپلود عکس استثناء جدید</label>
-            <input type="file" id="edit-car-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" />
-          </div>
-          <div>
-            <label>مسیر یا لینک عکس استثناء فعلی</label>
-            <input type="text" id="edit-car-custom-img" class="ltr-input" placeholder="خالی = استفاده خودکار از بانک عکس" />
-          </div>
+          <div><label>آپلود عکس استثناء جدید</label><input type="file" id="edit-car-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" /></div>
+          <div><label>لینک/مسیر عکس استثناء فعلی</label><input type="text" id="edit-car-custom-img" class="ltr-input" placeholder="خالی = عکس خودکار بانک" /></div>
         </div>
-        <button type="button" class="btn btn-dark btn-sm" onclick="document.getElementById('edit-car-custom-img').value='';document.getElementById('edit-car-file').value='';showToast('عکس استثناء پاک شد؛ پس از ذخیره از عکس کلمه کلیدی بانک استفاده می‌شود.');">
-          ↩️ حذف استثناء و استفاده از عکس کلمه کلیدی بانک
-        </button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="document.getElementById('edit-car-custom-img').value='';document.getElementById('edit-car-file').value='';showToast('استثناء پاک شد؛ پس از ذخیره از عکس بانک استفاده می‌شود.');">↩️ برگشت به عکس بانک</button>
       </div>
-
-      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px;">
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
         <button class="btn btn-dark" onclick="closeEditModal()">انصراف</button>
         <button class="btn btn-green" onclick="saveEditedCar()">⚡ ذخیره آنی تغییرات</button>
       </div>
@@ -661,13 +617,28 @@
     let state = { _updatedAt: 0, settings: {}, carLibrary: [], posts: [] };
     let dataSha = null;
 
+    // Live Diff State
+    let pendingIncoming = [];
+    let pendingDiffPlan = null;
+    let pendingMaxTgUpdateId = 0;
+    let liveDiffTimer = null;
+
     const THEME_PRESETS = {
-      'obsidian-gold':     { mode: 'dark',  bgBase: '#050608', bgCard: '#11151d', accent: '#d9b45b', accentLight: '#f6dc92', primaryBtn: '#10b981', textColor: '#f8fafc' },
+      'obsidian-gold':     { mode: 'dark',  bgBase: '#05070a', bgCard: '#0f141e', accent: '#dfc070', accentLight: '#f7e3a8', primaryBtn: '#10b981', textColor: '#f8fafc' },
       'midnight-sapphire': { mode: 'dark',  bgBase: '#060c18', bgCard: '#0f1a2e', accent: '#60a5fa', accentLight: '#93c5fd', primaryBtn: '#22c55e', textColor: '#f8fafc' },
       'carbon-red':        { mode: 'dark',  bgBase: '#090607', bgCard: '#171013', accent: '#ef4444', accentLight: '#fca5a5', primaryBtn: '#f59e0b', textColor: '#f8fafc' },
       'emerald-vip':       { mode: 'dark',  bgBase: '#050b09', bgCard: '#0d1b16', accent: '#34d399', accentLight: '#6ee7b7', primaryBtn: '#eab308', textColor: '#f8fafc' },
       'pearl-light':       { mode: 'light', bgBase: '#f1f5f9', bgCard: '#ffffff', accent: '#b48323', accentLight: '#d9a441', primaryBtn: '#059669', textColor: '#0f172a' }
     };
+
+    // Iranian & Market Car Dictionary for Smart Title Extraction
+    const CAR_MODEL_KEYWORDS = [
+      'اطلس', 'دنا پلاس', 'دنا', 'کوییک', 'ساینا', 'شاهین', 'تارا', 'سهند', 'ری را', 'ری‌را',
+      'پژو 207', '207', 'پژو 206', '206', 'پژو پارس', 'پارس', 'رانا پلاس', 'رانا', 'سورن پلاس', 'سورن', 'سمند',
+      'هایما', 'فیدلیتی', 'دیگنیتی', 'لاماری', 'فونیکس', 'تیگو', 'آریزو', 'ام وی ام', 'mvm', 'x22', 'x33', 'x55',
+      'جک', 'کی ام سی', 'kmc', 'چانگان', 'مزدا', 'تویوتا', 'کیا', 'هیوندای', 'نیسان', 'پراید', 'تیبا',
+      'بستیون', 'هونگچی', 'لوکانو', 'اکستریم', 'بک', 'آریسان', 'وانت', 'سانتافه', 'توسان', 'اسپورتیج', 'سوناتا', 'النترا', 'کرولا', 'لوین', 'کمری'
+    ];
 
     function showToast(msg, isErr = false) {
       const t = document.getElementById('toast');
@@ -718,57 +689,30 @@
       return `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/main/${path}`;
     }
 
-    // Smart Visual Resolver for Admin Panel (shows both Exception photos and Keyword-matched Library photos!)
     function resolveAdminCarVisual(car) {
       if (car.customImage) {
-        return {
-          src: resolveAdminImg(car.customImage),
-          type: 'exception',
-          label: '⭐ عکس استثناء (اختصاصی همین ماشین)'
-        };
+        return { src: resolveAdminImg(car.customImage), type: 'exception', label: '⭐ عکس استثناء (اختصاصی)' };
       }
       const hay = normalizeFa((car.title || '') + ' ' + (car.details || '') + ' ' + (car.rawText || ''));
-      let bestItem = null;
-      let bestKw = '';
-      let bestLen = 0;
-
+      let bestItem = null, bestKw = '', bestLen = 0;
       for (const item of state.carLibrary) {
         const kws = (item.keywords || item.name || '').split(/[,،\n]+/);
         for (const rawKw of kws) {
           const kw = normalizeFa(rawKw);
           if (kw.length >= 2 && hay.includes(kw) && kw.length > bestLen) {
-            bestLen = kw.length;
-            bestItem = item;
-            bestKw = rawKw.trim();
+            bestLen = kw.length; bestItem = item; bestKw = rawKw.trim();
           }
         }
       }
-
-      if (bestItem) {
-        return {
-          src: resolveAdminImg(bestItem.imagePath),
-          type: 'keyword',
-          label: `🖼️ خودکار از بانک (کلمه کلیدی: ${bestKw})`
-        };
-      }
-
-      return {
-        src: '',
-        type: 'none',
-        label: 'بدون عکس (کلمه کلیدی در بانک ثبت نشده)'
-      };
+      if (bestItem) return { src: resolveAdminImg(bestItem.imagePath), type: 'keyword', label: `🖼️ بانک عکس (${bestKw})` };
+      return { src: '', type: 'none', label: 'بدون عکس' };
     }
 
-    // Fetch with strict timeout so proxies/APIs NEVER freeze the UI!
     async function fetchWithTimeout(url, options = {}, timeoutMs = 8500) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(url, { ...options, signal: controller.signal });
-        return res;
-      } finally {
-        clearTimeout(timer);
-      }
+      try { return await fetch(url, { ...options, signal: controller.signal }); }
+      finally { clearTimeout(timer); }
     }
 
     async function fetchRepoData() {
@@ -784,7 +728,7 @@
       if (!state.posts) state.posts = [];
       if (!state.carLibrary) state.carLibrary = [];
       if (!state.settings) state.settings = {};
-      if (!state.settings.theme) state.settings.theme = { ...THEME_PRESETS['obsidian-gold'], preset: 'obsidian-gold', bgMode: 'gradient', bgImage: '', bgOverlay: 76, bgBlur: 4 };
+      if (!state.settings.theme) state.settings.theme = { ...THEME_PRESETS['obsidian-gold'], bgMode: 'gradient', bgImage: '', bgOverlay: 76, bgBlur: 4 };
     }
 
     async function saveRepoData(commitMsg = 'Fast showroom update', retry = true) {
@@ -793,11 +737,7 @@
       const contentB64 = utf8ToBase64(JSON.stringify(state, null, 2));
       const res = await fetchWithTimeout(url, {
         method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${cfg.ghToken}`,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Authorization': `Bearer ${cfg.ghToken}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: commitMsg, content: contentB64, sha: dataSha })
       }, 12000);
 
@@ -819,7 +759,7 @@
       }
       const out = await res.json();
       dataSha = out.content.sha;
-      try { localStorage.setItem('habibi_showroom_live_v3', JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem('habibi_showroom_live_v4', JSON.stringify(state)); } catch (e) {}
     }
 
     function processAnyImage(file) {
@@ -887,7 +827,6 @@
       const ghToken = document.getElementById('cfg-gh-token').value.trim();
       const tgToken = document.getElementById('cfg-tg-token').value.trim();
       if (!user || !repo || !ghToken || !tgToken) return showToast('هر ۴ کادر را کامل پر کنید!', true);
-
       const btn = document.getElementById('connect-btn');
       btn.disabled = true; btn.textContent = 'در حال اتصال...';
       try {
@@ -898,11 +837,8 @@
         document.getElementById('dashboard-screen').style.display = 'block';
         renderAll();
         showToast('✅ با موفقیت متصل شد!');
-      } catch (err) {
-        showToast(err.message, true);
-      } finally {
-        btn.disabled = false; btn.textContent = 'اتصال و ورود به پنل مدیریت';
-      }
+      } catch (err) { showToast(err.message, true); }
+      finally { btn.disabled = false; btn.textContent = 'اتصال و ورود به پنل مدیریت'; }
     }
 
     function logout() { localStorage.removeItem('habibi_gh_cfg'); location.reload(); }
@@ -910,139 +846,92 @@
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      ['cars', 'bulk', 'library', 'theme', 'settings'].forEach(t => {
+      ['bulk', 'cars', 'library', 'theme', 'settings'].forEach(t => {
         document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
       });
     }
 
-    function openBulkTab() {
-      switchTab('bulk', document.getElementById('btn-tab-bulk'));
-      document.getElementById('bulk-paste-box').focus();
-    }
-
-    function openSettingsForTg() {
-      switchTab('settings', document.getElementById('btn-tab-settings'));
-      document.getElementById('set-telegramLink').focus();
-    }
-
+    function openBulkTab() { switchTab('bulk', document.getElementById('btn-tab-bulk')); document.getElementById('bulk-paste-box').focus(); }
+    function openSettingsForTg() { switchTab('settings', document.getElementById('btn-tab-settings')); document.getElementById('set-telegramLink').focus(); }
     function testTelegramLink() {
       const link = cleanTelegramLink(document.getElementById('set-telegramLink').value);
-      if (!link) return showToast('ابتدا لینک معتبر کانال تلگرام را وارد کنید!', true);
+      if (!link) return showToast('لینک معتبر کانال تلگرام را وارد کنید!', true);
       window.open(link, '_blank', 'noopener,noreferrer');
     }
 
-    // ==================== THEME STUDIO ====================
-    function fillThemeForm() {
-      const t = state.settings.theme || THEME_PRESETS['obsidian-gold'];
-      document.getElementById('th-mode').value = t.mode || 'dark';
-      document.getElementById('th-bgBase').value = t.bgBase || '#050608';
-      document.getElementById('th-bgCard').value = t.bgCard || '#11151d';
-      document.getElementById('th-accent').value = t.accent || '#d9b45b';
-      document.getElementById('th-accentLight').value = t.accentLight || '#f6dc92';
-      document.getElementById('th-primaryBtn').value = t.primaryBtn || '#10b981';
-      document.getElementById('th-textColor').value = t.textColor || '#f8fafc';
-      document.getElementById('th-bgMode').value = t.bgMode || 'gradient';
-      document.getElementById('th-bgImage').value = t.bgImage || '';
-      document.getElementById('th-bgOverlay').value = t.bgOverlay ?? 76;
-      document.getElementById('th-bgBlur').value = t.bgBlur ?? 4;
-      updateThemePreview();
+    // ==================== NEXT-GEN PERSIAN TELEGRAM PARSER ====================
+    function isNoiseLine(line) {
+      const t = line.trim();
+      if (!t) return true;
+      // Decorative separator lines like ooooooooooooo, -------, =====, *****
+      if (/^[oO0°•·.\-_=~*➖─═\s]{4,}$/.test(t)) return true;
+      // Bare view count numbers (e.g. 45, 36, 7)
+      if (/^\d{1,5}(\.\d)?[kKmM]?$/.test(toEnglishDigits(t))) return true;
+      // Standalone Telegram author/time lines: "Miss. zahr..., 11:39 AM or 12:35 PM
+      if (/^"?[a-zA-Z\s.@_-]+,?\s*\d{1,2}:\d{2}\s*(AM|PM)?$/i.test(t)) return true;
+      if (/^\d{1,2}:\d{2}\s*(AM|PM)?$/i.test(t)) return true;
+      // Bare channel header lines
+      if (/^فروش خودرو\s*["«(].*["»)]$/.test(t)) return true;
+      if (/^Forwarded from/i.test(t) || /^Pinned message/i.test(t)) return true;
+      return false;
     }
 
-    function applyPreset(name) {
-      const p = THEME_PRESETS[name];
-      if (!p) return;
-      document.getElementById('th-mode').value = p.mode;
-      document.getElementById('th-bgBase').value = p.bgBase;
-      document.getElementById('th-bgCard').value = p.bgCard;
-      document.getElementById('th-accent').value = p.accent;
-      document.getElementById('th-accentLight').value = p.accentLight;
-      document.getElementById('th-primaryBtn').value = p.primaryBtn;
-      document.getElementById('th-textColor').value = p.textColor;
-      updateThemePreview();
-      showToast('تم انتخاب شد! برای اعمال روی سایت دکمه سبز ذخیره تم را بزنید.');
-    }
+    function extractSmartTitleAndDetails(mainLine, extraLines) {
+      // Clean leading checkmarks & trailing phones
+      let cleanMain = mainLine
+        .replace(/^[✓✔✅🔹🔸•\-🚘🚗✨]+\s*/, '')
+        .replace(/📞?\s*09\d{9}.*/, '')
+        .replace(/📞?\s*[۰-۹]{11}.*/, '')
+        .trim();
 
-    function updateThemePreview() {
-      const bgBase = document.getElementById('th-bgBase').value;
-      const accent = document.getElementById('th-accent').value;
-      const primaryBtn = document.getElementById('th-primaryBtn').value;
-      const textColor = document.getElementById('th-textColor').value;
-      const bgMode = document.getElementById('th-bgMode').value;
-      const bgImage = document.getElementById('th-bgImage').value.trim();
-      const overlay = document.getElementById('th-bgOverlay').value;
-      const blur = document.getElementById('th-bgBlur').value;
+      // Split on common spec keywords so title stays crisp (e.g. "اطلس g سفید مشکی") and specs go to details!
+      const splitTriggers = /\s+(?=(?:بدون\s*سانروف|با\s*سانروف|با\s*رینگ|رینگ|مانیتور|40[0-9]|140[0-9]|۴۰[۰-۹]|۱۴۰[۰-۹]|برج\s*\d|برج\s*[۰-۹]|پلاک|روز\s*تهران|سند\s*آماده|قابل\s*تحویل|تحویل|کاردکس|کارکرد|بی\s*رنگ|بدون\s*رنگ|قیمت|نقد|اقساط|\|))/;
+      const parts = cleanMain.split(splitTriggers).map(p => p.trim()).filter(Boolean);
 
-      document.getElementById('lbl-overlay').textContent = overlay + '%';
-      document.getElementById('lbl-blur').textContent = blur + 'px';
+      let title = cleanMain;
+      let firstLineSpecs = '';
 
-      const box = document.getElementById('theme-preview-box');
-      if (bgMode === 'image' && bgImage) {
-        const imgSrc = resolveAdminImg(bgImage);
-        box.style.background = `linear-gradient(rgba(5,6,8,${overlay/100}), rgba(5,6,8,${overlay/100})), url('${imgSrc}') center/cover`;
+      if (parts.length >= 2 && parts[0].length >= 4 && parts[0].length <= 42) {
+        title = parts[0];
+        firstLineSpecs = parts.slice(1).join(' • ');
       } else {
-        box.style.background = bgBase;
+        const words = cleanMain.split(/\s+/);
+        if (words.length > 4) {
+          title = words.slice(0, 4).join(' ');
+          firstLineSpecs = words.slice(4).join(' ');
+        }
       }
-      box.style.borderColor = accent;
-      document.getElementById('prev-title').style.color = accent;
-      document.getElementById('prev-sub').style.color = textColor;
-      const btn = document.getElementById('prev-btn');
-      btn.style.background = primaryBtn;
-      btn.style.color = '#fff';
+
+      // Clean pipe characters inside details
+      const allDetails = [firstLineSpecs, ...extraLines]
+        .join(' • ')
+        .replace(/\s*\|\s*/g, ' • ')
+        .replace(/(?:\s*•\s*){2,}/g, ' • ')
+        .replace(/^•\s*|\s*•$/g, '')
+        .trim();
+
+      return { title: title || 'خودرو جدید', details: allDetails };
     }
 
-    async function uploadSiteBg(input) {
-      if (!input.files || !input.files[0]) return;
-      try {
-        showToast('در حال آپلود عکس پس‌زمینه کل سایت...');
-        const path = await uploadImageToGitHub(input.files[0], 'sitebg');
-        document.getElementById('th-bgImage').value = path;
-        document.getElementById('th-bgMode').value = 'image';
-        input.value = '';
-        updateThemePreview();
-        showToast('✅ عکس آپلود شد! حالا دکمه ذخیره تم را بزنید.');
-      } catch (e) {
-        showToast(e.message, true);
-      }
-    }
-
-    function clearSiteBg() {
-      document.getElementById('th-bgImage').value = '';
-      document.getElementById('th-bgMode').value = 'gradient';
-      updateThemePreview();
-    }
-
-    async function saveThemeSettings() {
-      try {
-        state.settings.theme = {
-          mode: document.getElementById('th-mode').value,
-          bgBase: document.getElementById('th-bgBase').value,
-          bgCard: document.getElementById('th-bgCard').value,
-          accent: document.getElementById('th-accent').value,
-          accentLight: document.getElementById('th-accentLight').value,
-          primaryBtn: document.getElementById('th-primaryBtn').value,
-          textColor: document.getElementById('th-textColor').value,
-          bgMode: document.getElementById('th-bgMode').value,
-          bgImage: document.getElementById('th-bgImage').value.trim(),
-          bgOverlay: Number(document.getElementById('th-bgOverlay').value),
-          bgBlur: Number(document.getElementById('th-bgBlur').value)
-        };
-        await saveRepoData('Update site theme & background');
-        showToast('⚡ تم و پس‌زمینه جدید فوراً روی سایت اعمال شد!');
-      } catch (e) {
-        showToast(e.message, true);
-      }
-    }
-
-    // ==================== PARSING & 4-TIER EXACT SYNC (PRESERVES PHOTOS ON EDIT!) ====================
-    function parseRawCarText(raw, customId = null, telegramPostUrl = '', timeLabel = 'امروز') {
+    function parseSingleCarBlock(raw, customId = null, telegramPostUrl = '', timeLabel = 'امروز') {
       if (!raw) return null;
-      const cleaned = raw.trim();
+      const rawLines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => !isNoiseLine(l));
+      if (!rawLines.length) return null;
+
+      const cleaned = rawLines.join('\n').trim();
       if (cleaned.length < 4) return null;
       if (/کلیه خودرو\s*های این مجموعه به شرط کارشناسی/.test(cleaned)) return null;
+      if (/مدیریت و امور مالی\s*:/.test(cleaned) && /اسناد و مدارک\s*:/.test(cleaned)) return null;
 
       const shouldDelete = /(^|\s)#?(حذف|پاک\s*شد)(\s|$)/.test(cleaned);
       const normalizedDigits = toEnglishDigits(cleaned);
-      const lines = cleaned.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+      // Extract time if present in raw header
+      let detectedTime = timeLabel;
+      const timeHit = raw.match(/(\d{1,2}:\d{2})\s*(AM|PM)?/i);
+      if (timeHit && timeLabel === 'امروز') {
+        detectedTime = timeHit[1];
+      }
 
       const phoneMatch = normalizedDigits.match(/09\d{9}/);
       const phone = phoneMatch ? phoneMatch[0] : (state.settings.secondaryPhone || '09961061800');
@@ -1054,32 +943,103 @@
       else if (phone === state.settings.docsPhone) agentName = state.settings.docsName || 'خانم رزاقی';
 
       const sold = /فروخته\s*شد/.test(cleaned);
-      const contentLines = lines.filter(line => {
+
+      const contentLines = rawLines.filter(line => {
         const enLine = toEnglishDigits(line);
-        if (phone && enLine.includes(phone) && line.length < 38) return false;
+        if (phone && enLine.includes(phone) && line.length < 42) return false;
         if (/^فروخته\s*شد$/.test(line)) return false;
         return true;
       });
 
-      let mainLine = (contentLines[0] || lines[0] || 'خودرو جدید').replace(/^[✓✔✅🔹🔸•\-]+\s*/, '').trim();
-      mainLine = mainLine.replace(/📞?\s*09\d{9}.*/, '').replace(/📞?\s*[۰-۹]{11}.*/, '').trim();
-      if (!mainLine && !shouldDelete) return null;
-
-      const words = mainLine.split(/\s+/);
-      let title = mainLine;
-      let details = contentLines.slice(1).join(' • ');
-      if (words.length > 4) {
-        title = words.slice(0, 4).join(' ');
-        details = [words.slice(4).join(' '), ...contentLines.slice(1)].filter(Boolean).join(' • ');
-      }
+      if (!contentLines.length && !shouldDelete) return null;
+      const { title, details } = extractSmartTitleAndDetails(contentLines[0] || rawLines[0], contentLines.slice(1));
 
       return {
         id: customId || (Date.now() + Math.floor(Math.random() * 100000)),
         tgMsgId: customId ? Number(customId) : null,
-        title, details, rawText: cleaned, agentName, phone, sold, shouldDelete, telegramPostUrl, timeLabel
+        title,
+        details,
+        rawText: cleaned,
+        agentName,
+        phone,
+        sold,
+        shouldDelete,
+        telegramPostUrl,
+        timeLabel: detectedTime
       };
     }
 
+    function smartSplitTelegramDump(text) {
+      if (!text || !text.trim()) return [];
+      const lines = text.split(/\r?\n/);
+      const blocks = [];
+      let current = [];
+
+      const flush = () => {
+        if (current.length) {
+          const joined = current.join('\n').trim();
+          if (joined) blocks.push(joined);
+          current = [];
+        }
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const rawLine = lines[i];
+        const t = rawLine.trim();
+
+        // 1. Explicit separator lines (ooooooooo, -----, =====)
+        if (/^[oO0°•·.\-_=~*➖─═\s]{4,}$/.test(t)) {
+          flush();
+          continue;
+        }
+
+        // 2. Telegram Desktop copy header: فروش خودرو"(خانم حبیبی)", [12/15/2026 11:48 AM]
+        if (/\[.*?\d{1,2}:\d{2}.*\]/.test(t) || /^فروش خودرو\s*["«(]/.test(t)) {
+          flush();
+          continue;
+        }
+
+        // 3. Blank line when current block already has a phone number or >= 2 content lines
+        if (!t) {
+          const currentJoined = toEnglishDigits(current.join(' '));
+          if (/09\d{9}/.test(currentJoined) || current.length >= 2) {
+            flush();
+          }
+          continue;
+        }
+
+        // 4. New checkmark car entry while current already has content
+        if (/^[✓✔✅🚘🚗]/.test(t) && current.length > 0) {
+          flush();
+        }
+
+        if (!isNoiseLine(t)) {
+          current.push(t);
+          // 5. Line ends with a phone number (usually end of a post in this channel!)
+          if (/09\d{9}/.test(toEnglishDigits(t)) && current.length >= 2) {
+            flush();
+          }
+        }
+      }
+      flush();
+
+      // Deduplicate identical blocks inside the same paste
+      const seen = new Set();
+      const parsed = [];
+      blocks.forEach((b, idx) => {
+        const item = parseSingleCarBlock(b, null, '', 'امروز');
+        if (!item) return;
+        const key = normalizeFa(item.rawText);
+        if (!seen.has(key)) {
+          seen.add(key);
+          item.id = Date.now() + idx;
+          parsed.push(item);
+        }
+      });
+      return parsed;
+    }
+
+    // ==================== 4-TIER DIFF PLANNER (NON-DESTRUCTIVE PREVIEW!) ====================
     function tokenizePersian(str) {
       const stop = new Set(['با', 'بدون', 'و', 'در', 'به', 'از', 'مدل', 'برج', 'پلاک', 'تهران', 'قابل', 'تحویل', 'سند', 'آماده', 'روز', 'صفر', 'فوری', 'خانم', 'آقای']);
       return normalizeFa(str)
@@ -1098,11 +1058,15 @@
       return overlap / Math.max(aTokens.length, bTokens.length);
     }
 
-    function applyThreeWaySync(incomingItems, deleteMissingMode = true) {
-      let addedCount = 0, editedCount = 0, deletedCount = 0;
+    function buildDiffPlan(incomingItems, mode = 'reconcile') {
       const oldPosts = [...state.posts];
       const matchedOldIndices = new Set();
-      const finalPosts = [];
+
+      const added = [];
+      const edited = [];
+      const unchanged = [];
+      const deleted = [];
+
       const incomingTgIds = incomingItems.filter(i => i.tgMsgId).map(i => i.tgMsgId);
       const minIncomingTgId = incomingTgIds.length ? Math.min(...incomingTgIds) : 0;
 
@@ -1110,37 +1074,30 @@
         if (item.shouldDelete) {
           if (item.tgMsgId) {
             const idx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && (p.tgMsgId === item.tgMsgId || p.id === item.tgMsgId));
-            if (idx !== -1) { matchedOldIndices.add(idx); deletedCount++; }
+            if (idx !== -1) { matchedOldIndices.add(idx); deleted.push({ oldCar: oldPosts[idx], checked: true }); }
           }
           continue;
         }
 
-        // Tier 1: Exact Telegram Message ID
         let matchIdx = -1;
         if (item.tgMsgId) {
           matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && (p.tgMsgId === item.tgMsgId || p.id === item.tgMsgId));
         }
-
-        // Tier 2: Exact Normalized Raw Text
         if (matchIdx === -1) {
           const normNew = normalizeFa(item.rawText);
           matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && normalizeFa(p.rawText) === normNew);
         }
-
-        // Tier 3: Normalized Title + Phone
         if (matchIdx === -1) {
           const normTitle = normalizeFa(item.title);
           matchIdx = oldPosts.findIndex((p, i) => !matchedOldIndices.has(i) && normalizeFa(p.title) === normTitle && p.phone === item.phone);
         }
-
-        // Tier 4: Smart Token Similarity (catches edited titles/specs & preserves customImage!)
         if (matchIdx === -1) {
           let bestScore = 0;
           oldPosts.forEach((p, i) => {
             if (matchedOldIndices.has(i)) return;
             const score = computeSimilarity(p.title + ' ' + p.details, item.title + ' ' + item.details);
-            const bonus = (p.phone === item.phone) ? 0.12 : 0;
-            if (score + bonus >= 0.62 && score + bonus > bestScore) {
+            const bonus = (p.phone === item.phone) ? 0.14 : 0;
+            if (score + bonus >= 0.58 && score + bonus > bestScore) {
               bestScore = score + bonus;
               matchIdx = i;
             }
@@ -1153,8 +1110,13 @@
         if (matchIdx !== -1) {
           matchedOldIndices.add(matchIdx);
           const existing = oldPosts[matchIdx];
-          const changed = normalizeFa(existing.rawText) !== normalizeFa(cleanItem.rawText) || existing.sold !== cleanItem.sold;
-          finalPosts.push({
+          const changed =
+            normalizeFa(existing.title) !== normalizeFa(cleanItem.title) ||
+            normalizeFa(existing.details) !== normalizeFa(cleanItem.details) ||
+            existing.phone !== cleanItem.phone ||
+            existing.sold !== cleanItem.sold;
+
+          const mergedCar = {
             ...existing,
             title: cleanItem.title,
             details: cleanItem.details,
@@ -1162,34 +1124,208 @@
             agentName: cleanItem.agentName,
             phone: cleanItem.phone,
             sold: cleanItem.sold,
-            // ALWAYS preserve existing customImage (exception photo) when edited!
             customImage: existing.customImage || '',
             tgMsgId: cleanItem.tgMsgId || existing.tgMsgId || null,
             telegramPostUrl: cleanItem.telegramPostUrl || existing.telegramPostUrl || '',
             timeLabel: cleanItem.timeLabel || existing.timeLabel
-          });
-          if (changed) editedCount++;
+          };
+
+          if (changed) edited.push({ oldCar: existing, newCar: mergedCar, checked: true });
+          else unchanged.push({ car: mergedCar });
         } else {
           cleanItem.customImage = '';
-          finalPosts.push(cleanItem);
-          addedCount++;
+          added.push({ newCar: cleanItem, checked: true });
         }
       }
 
+      // Unmatched old cars currently on site
       oldPosts.forEach((oldCar, idx) => {
         if (matchedOldIndices.has(idx)) return;
-        if (deleteMissingMode) {
-          if (minIncomingTgId > 0 && oldCar.tgMsgId && oldCar.tgMsgId < minIncomingTgId) finalPosts.push(oldCar);
-          else deletedCount++;
+        const isOutsideTgWindow = minIncomingTgId > 0 && oldCar.tgMsgId && oldCar.tgMsgId < minIncomingTgId;
+        if (mode === 'reconcile' && !isOutsideTgWindow) {
+          deleted.push({ oldCar, checked: true });
         } else {
-          finalPosts.push(oldCar);
+          unchanged.push({ car: oldCar });
         }
       });
 
-      state.posts = finalPosts.slice(0, 80);
-      return { addedCount, editedCount, deletedCount };
+      return { added, edited, deleted, unchanged, mode };
     }
 
+    function getSelectedSyncMode() {
+      const checked = document.querySelector('input[name="sync-mode"]:checked');
+      return checked ? checked.value : 'reconcile';
+    }
+
+    function scheduleLiveDiff() {
+      if (liveDiffTimer) clearTimeout(liveDiffTimer);
+      liveDiffTimer = setTimeout(() => recomputeLiveDiff(false), 300);
+    }
+
+    function recomputeLiveDiff(showEmptyAlert = false) {
+      const text = document.getElementById('bulk-paste-box').value.trim();
+      if (!text) {
+        if (showEmptyAlert) showToast('ابتدا متن پست‌های کانال را داخل کادر پیست کنید!', true);
+        hideDiffStudio();
+        return;
+      }
+      pendingMaxTgUpdateId = 0;
+      pendingIncoming = smartSplitTelegramDump(text);
+      if (!pendingIncoming.length) {
+        if (showEmptyAlert) showToast('هیچ خودروی معتبری در متن پیست‌شده تشخیص داده نشد.', true);
+        hideDiffStudio();
+        return;
+      }
+      openDiffPreview(pendingIncoming, getSelectedSyncMode(), '📊 نتیجه تشخیص خودکار متن پیست‌شده و مقایسه با سایت');
+    }
+
+    function openDiffPreview(incomingItems, mode, headingTitle) {
+      pendingIncoming = incomingItems;
+      pendingDiffPlan = buildDiffPlan(incomingItems, mode);
+      document.getElementById('diff-studio-title').textContent = headingTitle;
+      renderDiffStudio();
+      document.getElementById('diff-studio').classList.add('visible');
+    }
+
+    function hideDiffStudio() {
+      document.getElementById('diff-studio').classList.remove('visible');
+      pendingDiffPlan = null;
+    }
+
+    function renderDiffStudio() {
+      if (!pendingDiffPlan) return;
+      const { added, edited, deleted, unchanged } = pendingDiffPlan;
+
+      document.getElementById('cnt-add').textContent = added.length;
+      document.getElementById('cnt-edit').textContent = edited.length;
+      document.getElementById('cnt-del').textContent = deleted.length;
+      document.getElementById('cnt-same').textContent = unchanged.length;
+
+      let html = '';
+
+      if (added.length) {
+        html += `<div class="diff-group-title" style="color:#34d399;">🟢 خودروهای جدید (${added.length} مورد - به سایت اضافه می‌شوند)</div>`;
+        html += added.map((entry, idx) => {
+          const vis = resolveAdminCarVisual(entry.newCar);
+          return `
+            <div class="diff-row is-add">
+              <div style="display:flex;gap:10px;align-items:flex-start;flex:1;">
+                <input type="checkbox" class="car-checkbox" ${entry.checked ? 'checked' : ''} onchange="pendingDiffPlan.added[${idx}].checked = this.checked" />
+                ${vis.src ? `<img src="${vis.src}" class="item-thumb" style="width:68px;height:48px;" />` : `<div class="item-thumb" style="width:68px;height:48px;display:flex;align-items:center;justify-content:center;">🚘</div>`}
+                <div>
+                  <strong>${entry.newCar.title}</strong>
+                  <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">${entry.newCar.details || ''}</div>
+                  <div style="font-size:11.5px;color:#10b981;margin-top:2px;">${entry.newCar.agentName} • ${entry.newCar.phone}</div>
+                  <span class="img-source-badge ${vis.type === 'keyword' ? 'badge-keyword' : 'badge-none'}">${vis.label}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (edited.length) {
+        html += `<div class="diff-group-title" style="color:#fbbf24;">🟡 خودروهای ویرایش‌شده (${edited.length} مورد - آپدیت متن با حفظ کامل عکس)</div>`;
+        html += edited.map((entry, idx) => {
+          const vis = resolveAdminCarVisual(entry.newCar);
+          return `
+            <div class="diff-row is-edit">
+              <div style="display:flex;gap:10px;align-items:flex-start;flex:1;">
+                <input type="checkbox" class="car-checkbox" ${entry.checked ? 'checked' : ''} onchange="pendingDiffPlan.edited[${idx}].checked = this.checked" />
+                ${vis.src ? `<img src="${vis.src}" class="item-thumb" style="width:68px;height:48px;" />` : `<div class="item-thumb" style="width:68px;height:48px;display:flex;align-items:center;justify-content:center;">🚘</div>`}
+                <div>
+                  <strong>${entry.newCar.title}</strong>
+                  <div class="diff-old-text">قبلی: ${entry.oldCar.title} — ${entry.oldCar.details || ''}</div>
+                  <div class="diff-new-text">جدید: ${entry.newCar.title} — ${entry.newCar.details || ''}</div>
+                  <span class="img-source-badge badge-exception">📷 عکس قبلی این خودرو حفظ می‌شود</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (deleted.length) {
+        html += `<div class="diff-group-title" style="color:#fb7185;">🔴 خودروهایی که در لیست جدید نیستند (${deleted.length} مورد - تیک‌دارها از سایت حذف می‌شوند)</div>`;
+        html += deleted.map((entry, idx) => `
+          <div class="diff-row is-del">
+            <div style="display:flex;gap:10px;align-items:center;flex:1;">
+              <input type="checkbox" class="car-checkbox" ${entry.checked ? 'checked' : ''} onchange="pendingDiffPlan.deleted[${idx}].checked = this.checked" />
+              <div>
+                <strong>${entry.oldCar.title}</strong>
+                <div style="font-size:12px;color:#94a3b8;">${entry.oldCar.details || ''} • ${entry.oldCar.agentName || ''}</div>
+              </div>
+            </div>
+            <span style="font-size:11.5px;color:#fb7185;font-weight:700;">حذف از سایت</span>
+          </div>
+        `).join('');
+      }
+
+      if (unchanged.length) {
+        html += `<div class="diff-group-title" style="color:#94a3b8;">⚪ بدون تغییر (${unchanged.length} مورد - در سایت ثابت می‌مانند)</div>`;
+        html += unchanged.slice(0, 8).map(entry => `
+          <div class="diff-row is-same">
+            <div><strong>${entry.car.title}</strong> <span style="font-size:12px;color:#94a3b8;">— ${entry.car.details || ''}</span></div>
+            <span style="font-size:11.5px;">ثابت</span>
+          </div>
+        `).join('');
+        if (unchanged.length > 8) {
+          html += `<p style="font-size:12px;color:#94a3b8;text-align:center;">+ ${unchanged.length - 8} خودروی بدون تغییر دیگر</p>`;
+        }
+      }
+
+      document.getElementById('diff-lists-container').innerHTML = html || '<p style="color:#94a3b8;">تغییری برای اعمال وجود ندارد.</p>';
+    }
+
+    async function commitPendingDiff() {
+      if (!pendingDiffPlan) return;
+      const { added, edited, deleted, unchanged } = pendingDiffPlan;
+
+      const finalPosts = [];
+      let aCnt = 0, eCnt = 0, dCnt = 0;
+
+      // 1. Add checked new cars at top
+      added.forEach(entry => {
+        if (entry.checked) { finalPosts.push(entry.newCar); aCnt++; }
+      });
+
+      // 2. Apply checked edits (or keep old if unchecked)
+      edited.forEach(entry => {
+        if (entry.checked) { finalPosts.push(entry.newCar); eCnt++; }
+        else { finalPosts.push(entry.oldCar); }
+      });
+
+      // 3. Keep unchanged
+      unchanged.forEach(entry => finalPosts.push(entry.car));
+
+      // 4. Keep unchecked deletions (count checked deletions)
+      deleted.forEach(entry => {
+        if (entry.checked) dCnt++;
+        else finalPosts.push(entry.oldCar);
+      });
+
+      const btn = document.getElementById('apply-diff-btn');
+      btn.disabled = true; btn.textContent = '⏳ در حال انتشار آنی...';
+
+      try {
+        state.posts = finalPosts.slice(0, 80);
+        await saveRepoData(`Smart Sync: +${aCnt}, ~${eCnt}, -${dCnt}`);
+        if (pendingMaxTgUpdateId > 0) {
+          fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?offset=${pendingMaxTgUpdateId + 1}`, {}, 5000).catch(() => {});
+          pendingMaxTgUpdateId = 0;
+        }
+        document.getElementById('bulk-paste-box').value = '';
+        hideDiffStudio();
+        renderAll();
+        showToast(`⚡ عالی! تطبیق دقیق انجام و منتشر شد: (+${aCnt} جدید | ${eCnt} ویرایش با حفظ عکس | ${dCnt} حذف‌شده)`);
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = '⚡ تایید و اعمال دقیق این تغییرات روی سایت';
+      }
+    }
+
+    // ==================== TELEGRAM LIVE SYNC & DIAGNOSTIC ====================
     function extractChannelUsername(link) {
       if (!link) return null;
       const clean = link.trim().replace(/^@/, '');
@@ -1199,7 +1335,6 @@
       return null;
     }
 
-    // Resilient Multi-Proxy Public Channel Fetcher with 8s timeout per proxy
     async function fetchPublicChannelWebPosts(username) {
       const targetUrl = `https://t.me/s/${username}`;
       const attempts = [
@@ -1207,23 +1342,13 @@
         { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, jsonWrap: false },
         { url: `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`, jsonWrap: false }
       ];
-
       let html = null;
       for (const att of attempts) {
         try {
-          const res = await fetchWithTimeout(att.url, { cache: 'no-store' }, 8500);
+          const res = await fetchWithTimeout(att.url, { cache: 'no-store' }, 8000);
           if (!res.ok) continue;
-          let text = '';
-          if (att.jsonWrap) {
-            const j = await res.json();
-            text = j && j.contents ? j.contents : '';
-          } else {
-            text = await res.text();
-          }
-          if (text && text.includes('tgme_widget_message')) {
-            html = text;
-            break;
-          }
+          const text = att.jsonWrap ? ((await res.json())?.contents || '') : (await res.text());
+          if (text && text.includes('tgme_widget_message')) { html = text; break; }
         } catch (e) {}
       }
       if (!html) return null;
@@ -1247,7 +1372,7 @@
         if (timeEl) {
           try { timeLabel = new Date(timeEl.getAttribute('datetime')).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }); } catch (e) {}
         }
-        const parsed = parseRawCarText(rawText, msgId, `https://t.me/${username}/${msgId}`, timeLabel);
+        const parsed = parseSingleCarBlock(rawText, msgId, `https://t.me/${username}/${msgId}`, timeLabel);
         if (parsed) parsedList.push(parsed);
       }
       return parsedList.reverse();
@@ -1265,52 +1390,84 @@
       if (unixDate) {
         try { timeLabel = new Date(unixDate * 1000).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }); } catch (e) {}
       }
-      return parseRawCarText(raw, postId, telegramPostUrl, timeLabel);
+      return parseSingleCarBlock(raw, postId, telegramPostUrl, timeLabel);
+    }
+
+    async function runTelegramDiagnostic() {
+      const box = document.getElementById('diag-box');
+      const btn = document.getElementById('diag-btn');
+      box.style.display = 'block';
+      box.innerHTML = '⏳ در حال بررسی اتصال به تلگرام و وضعیت ربات...';
+      btn.disabled = true;
+
+      try {
+        const meRes = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getMe`, {}, 7500);
+        const me = await meRes.json();
+        if (!me.ok) {
+          box.innerHTML = '❌ <b>توکن ربات تلگرام اشتباه است!</b> روی دکمه خروج بزنید و توکن صحیح BotFather را وارد کنید.';
+          return;
+        }
+        const whRes = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getWebhookInfo`, {}, 7000);
+        const wh = await whRes.json();
+        if (wh.ok && wh.result && wh.result.url) {
+          await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`, {}, 7000);
+        }
+        const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post', 'message']));
+        const updRes = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?allowed_updates=${allowed}`, {}, 7500);
+        const upd = await updRes.json();
+        const count = (upd.ok && upd.result) ? upd.result.length : 0;
+        const username = extractChannelUsername(state.settings.telegramLink);
+
+        box.innerHTML = `
+          ✅ <b>اتصال به تلگرام سالم است!</b> (ربات: <code>@${me.result.username}</code>)<br/>
+          📬 تعداد پیام‌های آماده دریافت در صف ربات: <b>${count} پیام</b><br/>
+          📢 نوع کانال ثبت‌شده در تنظیمات: <b>${username ? `عمومی (@${username})` : 'خصوصی یا بدون یوزرنیم عمومی'}</b><br/>
+          💡 <b>راهنما:</b> ${
+            count > 0
+              ? 'همین الان دکمه آبی «🔄 تطبیق مستقیم از تلگرام» را بزنید تا این پیام‌ها با پیش‌نمایش دقیق وارد سایت شوند!'
+              : (username
+                ? 'چون کانال عمومی است، دکمه آبی مستقیماً کل پست‌های فعلی کانال را می‌خواند و با سایت تطبیق می‌دهد.'
+                : 'چون کانال خصوصی است، برای تطبیق کل آرشیو و حذف موارد پاک‌شده، پست‌های کانال را انتخاب و در کادر «🎯 استودیوی تطبیق هوشمند» پیست کنید (یا پست‌ها را به ربات Forward کنید).')
+          }
+        `;
+      } catch (e) {
+        box.innerHTML = '❌ <b>تلگرام پاسخ نداد!</b> مطمئن شوید فیلترشکن دستگاهتان روشن و متصل است، سپس دوباره تست بزنید (یا از کادر کپی‌پیست پایین که نیاز به اتصال تلگرام ندارد استفاده کنید).';
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     async function smartSyncTelegram() {
       const btn = document.getElementById('sync-tg-btn');
       btn.disabled = true;
-      btn.textContent = '⏳ در حال اتصال به تلگرام...';
+      btn.textContent = '⏳ در حال خواندن تلگرام...';
 
       try {
         const username = extractChannelUsername(state.settings.telegramLink);
 
-        // 1. Try Public Channel Web Sync (fast, full 3-way diff)
+        // 1. Try Public Channel Full Live Inventory
         if (username) {
-          btn.textContent = '⏳ در حال خواندن کانال...';
           const webPosts = await fetchPublicChannelWebPosts(username);
           if (webPosts && webPosts.length > 0) {
-            const { addedCount, editedCount, deletedCount } = applyThreeWaySync(webPosts, true);
-            await saveRepoData(`Exact channel sync: +${addedCount}, ~${editedCount}, -${deletedCount}`);
-            renderAll();
-            showToast(`⚡ تطبیق دقیق انجام شد! (+${addedCount} جدید | ${editedCount} ویرایش با حفظ عکس | ${deletedCount} حذف‌شده)`);
+            pendingMaxTgUpdateId = 0;
+            switchTab('bulk', document.getElementById('btn-tab-bulk'));
+            openDiffPreview(webPosts, 'reconcile', `🎯 پیش‌نمایش تطبیق کامل با کانال عمومی (@${username})`);
+            showToast(`✅ ${webPosts.length} پست زنده از کانال خوانده شد! پیش‌نمایش را چک کنید و دکمه سبز تایید را بزنید.`);
             return;
           }
         }
 
-        // 2. Try Bot API getUpdates (with strict 8s timeout so it never hangs)
-        btn.textContent = '⏳ بررسی پیام‌های ربات...';
+        // 2. Bot API getUpdates
         await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`, {}, 7000).catch(() => {});
         const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post', 'message']));
         const res = await fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?allowed_updates=${allowed}`, {}, 8500);
         const tgData = await res.json();
-
-        if (!tgData.ok) {
-          throw new Error('توکن ربات تلگرام نامعتبر است یا اتصال برقرار نشد.');
-        }
+        if (!tgData.ok) throw new Error('توکن ربات تلگرام نامعتبر است.');
 
         const updates = tgData.result || [];
         if (!updates.length) {
-          // Helpful guidance for private channels instead of a dead-end error
-          const isPrivate = !username;
-          showToast(
-            isPrivate
-              ? 'کانال شما خصوصی است و پیام جدیدی در صف ربات نبود. برای تطبیق کل موجودی کانال خصوصی، از تب «📥 تطبیق موجودی کانال» (کپی‌پیست) استفاده کنید یا پست‌های کانال را به ربات Forward کنید.'
-              : 'پست جدیدی یافت نشد و همه خودروهای فعلی به‌روز هستند!',
-            isPrivate
-          );
-          if (isPrivate) openBulkTab();
+          showToast('پیام جدیدی در صف ربات نبود. برای تطبیق دقیق کانال خصوصی، پست‌های موجود کانال را در کادر پایین پیست کنید (یا به ربات Forward کنید).', true);
+          openBulkTab();
           return;
         }
 
@@ -1330,88 +1487,48 @@
         }
 
         const botItems = Array.from(botItemsMap.values()).reverse();
-        const deleteMissing = hasForwardedBatch && botItems.length >= 2;
-        const { addedCount, editedCount, deletedCount } = applyThreeWaySync(botItems, deleteMissing);
-        await saveRepoData(`Bot sync: +${addedCount}, ~${editedCount}, -${deletedCount}`);
-        if (maxUpdateId > 0) {
-          fetchWithTimeout(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?offset=${maxUpdateId + 1}`, {}, 5000).catch(() => {});
+        if (!botItems.length) {
+          showToast('در پیام‌های دریافتی، آگهی خودروی معتبری یافت نشد.', true);
+          return;
         }
-        renderAll();
-        showToast(`⚡ تطبیق انجام شد! (+${addedCount} جدید | ${editedCount} ویرایش با حفظ عکس | ${deletedCount} حذف‌شده)`);
+
+        pendingMaxTgUpdateId = maxUpdateId;
+        const mode = (hasForwardedBatch && botItems.length >= 2) ? 'reconcile' : 'merge';
+        switchTab('bulk', document.getElementById('btn-tab-bulk'));
+        openDiffPreview(botItems, mode, `✈️ پیش‌نمایش تطبیق ${botItems.length} پست دریافت‌شده از ربات تلگرام`);
+        showToast(`✅ ${botItems.length} پست از ربات دریافت شد! پیش‌نمایش را ببینید و دکمه سبز تایید را بزنید.`);
       } catch (err) {
         const isAbort = err && err.name === 'AbortError';
-        showToast(
-          isAbort
-            ? '⏱️ زمان اتصال به تلگرام تمام شد (فیلترشکن را چک کنید) یا از تب «📥 تطبیق موجودی کانال» استفاده کنید.'
-            : (err.message || 'خطا در اتصال به تلگرام'),
-          true
-        );
+        showToast(isAbort ? '⏱️ تلگرام پاسخ نداد (فیلترشکن را چک کنید) یا از کادر کپی‌پیست پایین استفاده کنید.' : (err.message || 'خطا در اتصال به تلگرام'), true);
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔄 تطبیق دقیق با تلگرام';
+        btn.textContent = '🔄 تطبیق مستقیم از تلگرام';
       }
     }
 
-    async function reconcileBulkText() {
-      const text = document.getElementById('bulk-paste-box').value.trim();
-      if (!text) return showToast('ابتدا متن پست‌های موجود در کانال را پیست کنید!', true);
-      const deleteMissing = document.getElementById('exact-reconcile-check').checked;
-
-      const cleanedText = text.replace(/^.*\[.*?\d{1,2}:\d{2}.*\].*$/gm, '---SPLIT---');
-      let chunks = cleanedText.split('---SPLIT---').map(c => c.trim()).filter(Boolean);
-      if (chunks.length <= 1) {
-        const lines = text.split(/\r?\n/);
-        chunks = [];
-        let currentBlock = [];
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (!trimmed || /^فروش خودرو/.test(trimmed)) continue;
-          currentBlock.push(trimmed);
-          if (/09\d{9}/.test(toEnglishDigits(trimmed))) { chunks.push(currentBlock.join('\n')); currentBlock = []; }
-        }
-        if (currentBlock.length) chunks.push(currentBlock.join('\n'));
-      }
-
-      const parsedItems = chunks.map((c, idx) => parseRawCarText(c, Date.now() + idx)).filter(Boolean);
-      if (!parsedItems.length) return showToast('هیچ آگهی معتبری تشخیص داده نشد.', true);
-
-      try {
-        const { addedCount, editedCount, deletedCount } = applyThreeWaySync(parsedItems, deleteMissing);
-        await saveRepoData(`Bulk reconcile: +${addedCount}, ~${editedCount}, -${deletedCount}`);
-        document.getElementById('bulk-paste-box').value = '';
-        renderAll();
-        switchTab('cars', document.getElementById('btn-tab-cars'));
-        showToast(`⚡ تطبیق کامل شد! (+${addedCount} جدید | ${editedCount} ویرایش با حفظ عکس | ${deletedCount} حذف‌شده)`);
-      } catch (e) { showToast(e.message, true); }
-    }
-
-    // ==================== CARS CRUD + EXCEPTION PHOTO ====================
+    // ==================== CARS, LIBRARY, THEME & SETTINGS ====================
     function renderAll() {
       renderCarsList();
       renderLibraryList();
       fillThemeForm();
       fillSettingsForm();
-      const missingTg = !cleanTelegramLink(state.settings.telegramLink);
-      document.getElementById('tg-missing-alert').style.display = missingTg ? 'flex' : 'none';
+      document.getElementById('tg-missing-alert').style.display = !cleanTelegramLink(state.settings.telegramLink) ? 'flex' : 'none';
     }
 
     function renderCarsList() {
       const el = document.getElementById('admin-cars-list');
       document.getElementById('cars-count-badge').textContent = state.posts.length;
+      document.getElementById('tab-cars-count').textContent = state.posts.length;
       if (!state.posts.length) { el.innerHTML = '<p style="color:var(--muted);">هیچ خودرویی ثبت نشده است.</p>'; return; }
 
       el.innerHTML = state.posts.map(car => {
         const vis = resolveAdminCarVisual(car);
         const badgeClass = vis.type === 'exception' ? 'badge-exception' : (vis.type === 'keyword' ? 'badge-keyword' : 'badge-none');
-
         return `
           <div class="item-row">
             <div class="item-left">
               <input type="checkbox" class="car-checkbox" value="${car.id}" />
-              ${vis.src
-                ? `<img src="${vis.src}" class="item-thumb" />`
-                : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🚘</div>`
-              }
+              ${vis.src ? `<img src="${vis.src}" class="item-thumb" />` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🚘</div>`}
               <div>
                 <strong>${car.title}</strong> ${car.sold ? '<span style="color:#f43f5e;font-size:12px;">(فروخته شد)</span>' : ''}
                 <div style="font-size:12px;color:#94a3b8;margin-top:3px;">${car.details || ''}</div>
@@ -1421,13 +1538,11 @@
             </div>
             <div class="item-actions">
               <button class="btn btn-dark btn-sm" onclick="openEditCar(${car.id})">✏️ ویرایش</button>
-              <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;" title="قرار دادن عکس جداگانه فقط برای همین ماشین">
+              <label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;">
                 ⭐ عکس استثناء
                 <input type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" style="display:none;" onchange="changeCarPhoto(${car.id}, this)" />
               </label>
-              ${car.customImage ? `
-                <button class="btn btn-dark btn-sm" onclick="revertCarToLibraryPhoto(${car.id})" title="حذف عکس استثناء و استفاده خودکار از عکس بانک">↩️ عکس بانک</button>
-              ` : ''}
+              ${car.customImage ? `<button class="btn btn-dark btn-sm" onclick="revertCarToLibraryPhoto(${car.id})">↩️ عکس بانک</button>` : ''}
               <button class="btn btn-sm ${car.sold ? 'btn-green' : 'btn-dark'}" onclick="toggleSold(${car.id})">${car.sold ? 'موجود شد' : 'فروخته شد'}</button>
               <button class="btn btn-red btn-sm" onclick="deleteCar(${car.id})">حذف</button>
             </div>
@@ -1458,7 +1573,6 @@
       const id = Number(document.getElementById('edit-car-id').value);
       const car = state.posts.find(p => p.id === id);
       if (!car) return;
-
       car.title = document.getElementById('edit-car-title').value.trim();
       car.details = document.getElementById('edit-car-details').value.trim();
       car.rawText = document.getElementById('edit-car-raw').value.trim() || (car.title + '\n' + car.details);
@@ -1469,7 +1583,6 @@
 
       const fileInput = document.getElementById('edit-car-file');
       const customUrl = document.getElementById('edit-car-custom-img').value.trim();
-
       try {
         if (fileInput.files && fileInput.files[0]) {
           showToast('در حال آپلود عکس استثناء...');
@@ -1495,7 +1608,7 @@
       try {
         let customImage = urlInput || '';
         if (fileInput.files && fileInput.files[0]) {
-          showToast('در حال آپلود عکس استثناء...');
+          showToast('در حال آپلود عکس...');
           customImage = await uploadImageToGitHub(fileInput.files[0], 'car');
         }
         state.posts.unshift({
@@ -1517,15 +1630,10 @@
     async function changeCarPhoto(id, input) {
       if (!input.files || !input.files[0]) return;
       try {
-        showToast('در حال آپلود عکس استثناء اختصاصی...');
+        showToast('در حال آپلود عکس استثناء...');
         const path = await uploadImageToGitHub(input.files[0], 'car');
         const car = state.posts.find(p => p.id === id);
-        if (car) {
-          car.customImage = path;
-          await saveRepoData(`Set exception photo ${id}`);
-          renderAll();
-          showToast('⭐ عکس استثناء روی این خودرو ثبت شد!');
-        }
+        if (car) { car.customImage = path; await saveRepoData(`Exception photo ${id}`); renderAll(); showToast('⭐ عکس استثناء ثبت شد!'); }
       } catch (e) { showToast(e.message, true); }
     }
 
@@ -1534,10 +1642,8 @@
       if (!car) return;
       car.customImage = '';
       renderCarsList();
-      try {
-        await saveRepoData(`Revert car ${id} to keyword photo`);
-        showToast('↩️ عکس استثناء حذف شد و به عکس کلمه کلیدی بانک برگشت!');
-      } catch (e) { showToast(e.message, true); }
+      try { await saveRepoData(`Revert photo ${id}`); showToast('↩️ به عکس کلمه کلیدی بانک برگشت!'); }
+      catch (e) { showToast(e.message, true); }
     }
 
     async function toggleSold(id) {
@@ -1591,7 +1697,6 @@
           const hay = normalizeFa((p.title || '') + ' ' + (p.details || '') + ' ' + (p.rawText || ''));
           return kws.some(kw => hay.includes(kw));
         }).length;
-
         return `
           <div class="item-row">
             <div class="item-left">
@@ -1627,7 +1732,7 @@
         document.getElementById('lib-url').value = '';
         fileInput.value = '';
         renderAll();
-        showToast('⚡ عکس به بانک هوشمند اضافه شد و روی همه خودروهای مرتبط اعمال شد!');
+        showToast('⚡ عکس به بانک هوشمند اضافه شد و خودکار روی ماشین‌های هم‌نام اعمال شد!');
       } catch (e) { showToast(e.message, true); }
     }
 
@@ -1639,31 +1744,110 @@
       catch (e) { showToast(e.message, true); }
     }
 
-    // ==================== ALL SITE SETTINGS ====================
+    function fillThemeForm() {
+      const t = state.settings.theme || THEME_PRESETS['obsidian-gold'];
+      document.getElementById('th-mode').value = t.mode || 'dark';
+      document.getElementById('th-bgBase').value = t.bgBase || '#05070a';
+      document.getElementById('th-bgCard').value = t.bgCard || '#0f141e';
+      document.getElementById('th-accent').value = t.accent || '#dfc070';
+      document.getElementById('th-accentLight').value = t.accentLight || '#f7e3a8';
+      document.getElementById('th-primaryBtn').value = t.primaryBtn || '#10b981';
+      document.getElementById('th-textColor').value = t.textColor || '#f8fafc';
+      document.getElementById('th-bgMode').value = t.bgMode || 'gradient';
+      document.getElementById('th-bgImage').value = t.bgImage || '';
+      document.getElementById('th-bgOverlay').value = t.bgOverlay ?? 76;
+      document.getElementById('th-bgBlur').value = t.bgBlur ?? 4;
+      updateThemePreview();
+    }
+
+    function applyPreset(name) {
+      const p = THEME_PRESETS[name];
+      if (!p) return;
+      document.getElementById('th-mode').value = p.mode;
+      document.getElementById('th-bgBase').value = p.bgBase;
+      document.getElementById('th-bgCard').value = p.bgCard;
+      document.getElementById('th-accent').value = p.accent;
+      document.getElementById('th-accentLight').value = p.accentLight;
+      document.getElementById('th-primaryBtn').value = p.primaryBtn;
+      document.getElementById('th-textColor').value = p.textColor;
+      updateThemePreview();
+      showToast('تم انتخاب شد! دکمه سبز ذخیره تم را بزنید.');
+    }
+
+    function updateThemePreview() {
+      const bgBase = document.getElementById('th-bgBase').value;
+      const accent = document.getElementById('th-accent').value;
+      const primaryBtn = document.getElementById('th-primaryBtn').value;
+      const textColor = document.getElementById('th-textColor').value;
+      const bgMode = document.getElementById('th-bgMode').value;
+      const bgImage = document.getElementById('th-bgImage').value.trim();
+      const overlay = document.getElementById('th-bgOverlay').value;
+      const blur = document.getElementById('th-bgBlur').value;
+      document.getElementById('lbl-overlay').textContent = overlay + '%';
+      document.getElementById('lbl-blur').textContent = blur + 'px';
+      const box = document.getElementById('theme-preview-box');
+      if (bgMode === 'image' && bgImage) box.style.background = `linear-gradient(rgba(5,7,10,${overlay/100}), rgba(5,7,10,${overlay/100})), url('${resolveAdminImg(bgImage)}') center/cover`;
+      else box.style.background = bgBase;
+      box.style.borderColor = accent;
+      document.getElementById('prev-title').style.color = accent;
+      document.getElementById('prev-sub').style.color = textColor;
+      const btn = document.getElementById('prev-btn');
+      btn.style.background = primaryBtn; btn.style.color = '#fff';
+    }
+
+    async function uploadSiteBg(input) {
+      if (!input.files || !input.files[0]) return;
+      try {
+        showToast('در حال آپلود عکس پس‌زمینه...');
+        const path = await uploadImageToGitHub(input.files[0], 'sitebg');
+        document.getElementById('th-bgImage').value = path;
+        document.getElementById('th-bgMode').value = 'image';
+        input.value = '';
+        updateThemePreview();
+        showToast('✅ آپلود شد! حالا دکمه ذخیره تم را بزنید.');
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    function clearSiteBg() { document.getElementById('th-bgImage').value = ''; document.getElementById('th-bgMode').value = 'gradient'; updateThemePreview(); }
+
+    async function saveThemeSettings() {
+      try {
+        state.settings.theme = {
+          mode: document.getElementById('th-mode').value,
+          bgBase: document.getElementById('th-bgBase').value,
+          bgCard: document.getElementById('th-bgCard').value,
+          accent: document.getElementById('th-accent').value,
+          accentLight: document.getElementById('th-accentLight').value,
+          primaryBtn: document.getElementById('th-primaryBtn').value,
+          textColor: document.getElementById('th-textColor').value,
+          bgMode: document.getElementById('th-bgMode').value,
+          bgImage: document.getElementById('th-bgImage').value.trim(),
+          bgOverlay: Number(document.getElementById('th-bgOverlay').value),
+          bgBlur: Number(document.getElementById('th-bgBlur').value)
+        };
+        await saveRepoData('Update site theme');
+        showToast('⚡ تم و پس‌زمینه فوراً روی سایت اعمال شد!');
+      } catch (e) { showToast(e.message, true); }
+    }
+
     const SETTING_TEXT_FIELDS = [
       'telegramLink', 'telegramMembers', 'siteTitle', 'siteSubtitle', 'heroHeading', 'swipeHint',
       'inquiryBtnText', 'inventoryTitle', 'departmentsTitle', 'announcementBadge', 'announcement',
       'managerRole', 'managerName', 'mainPhone', 'managerPhone2', 'landlinePhone',
       'salesRole', 'salesName', 'secondaryPhone', 'docsRole', 'docsName', 'docsPhone',
       'inspectionTitle', 'inspectionText', 'aboutTitle', 'aboutText',
-      'address', 'workingHours', 'googleMapUrl', 'neshanMapUrl', 'footerNote'
+      'address', 'workingHours', 'googleMapUrl', 'neshanMapUrl', 'baladMapUrl', 'footerNote'
     ];
 
     function fillSettingsForm() {
       const s = state.settings || {};
-      SETTING_TEXT_FIELDS.forEach(f => {
-        const el = document.getElementById('set-' + f);
-        if (el) el.value = s[f] || '';
-      });
+      SETTING_TEXT_FIELDS.forEach(f => { const el = document.getElementById('set-' + f); if (el) el.value = s[f] || ''; });
       document.getElementById('set-announcementVisible').checked = s.announcementVisible !== false;
     }
 
     async function saveSettings() {
       try {
-        SETTING_TEXT_FIELDS.forEach(f => {
-          const el = document.getElementById('set-' + f);
-          if (el) state.settings[f] = el.value.trim();
-        });
+        SETTING_TEXT_FIELDS.forEach(f => { const el = document.getElementById('set-' + f); if (el) state.settings[f] = el.value.trim(); });
         state.settings.telegramLink = cleanTelegramLink(state.settings.telegramLink);
         state.settings.announcementVisible = document.getElementById('set-announcementVisible').checked;
         await saveRepoData('Update all site settings');
