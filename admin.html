@@ -96,7 +96,7 @@
       gap: 14px;
     }
     .sync-banner h3 { color: #7dd3fc; font-size: 16px; margin-bottom: 4px; }
-    .sync-banner p { color: #d1d5db; font-size: 13px; }
+    .sync-banner p { color: #d1d5db; font-size: 13px; line-height: 1.65; }
 
     .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
     .tab-btn {
@@ -121,7 +121,7 @@
       padding: 22px;
       margin-bottom: 20px;
     }
-    .panel-box h3 { color: var(--gold); margin-bottom: 14px; font-size: 16px; }
+    .panel-box h3 { color: var(--gold); margin-bottom: 12px; font-size: 16px; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
@@ -165,7 +165,7 @@
       <p>فیلترشکن را روشن کنید و اطلاعات اتصال را یک بار وارد کنید (روی دستگاه شما ذخیره می‌شود).</p>
 
       <label>نام کاربری گیت‌هاب (GitHub Username)</label>
-      <input type="text" id="cfg-gh-user" class="ltr-input" placeholder="مثلاً: mahanhabibi" />
+      <input type="text" id="cfg-gh-user" class="ltr-input" placeholder="مثلاً: mahanusa667-ai" />
 
       <label>نام مخزن گیت‌هاب (Repository Name)</label>
       <input type="text" id="cfg-gh-repo" class="ltr-input" placeholder="مثلاً: habibi-auto" />
@@ -189,17 +189,20 @@
         </div>
       </div>
 
-      <!-- ONE-CLICK TELEGRAM SYNC -->
+      <!-- ONE-CLICK TELEGRAM SYNC (NEW + FORWARDED) -->
       <div class="sync-banner">
-        <div>
-          <h3>✈️ همگام‌سازی مستقیم با کانال تلگرام</h3>
-          <p>مطمئن شوید فیلترشکن روشن است، سپس دکمه روبه‌رو را بزنید تا پست‌های جدید کانال خودکار روی سایت ثبت شوند.</p>
+        <div style="max-width:680px;">
+          <h3>✈️ دریافت خودکار از تلگرام (پست‌های جدید کانال + پست‌های فوروارد شده به ربات)</h3>
+          <p>
+            برای آوردن <b>پست‌های قبلی کانال</b>، کافیست در تلگرام پست‌های قبلی را انتخاب و برای خودِ ربات <b>Forward</b> کنید، سپس دکمه آبی را بزنید!
+          </p>
         </div>
-        <button class="btn btn-blue" id="sync-tg-btn" onclick="syncFromTelegram()">🔄 دریافت پست‌های جدید از تلگرام</button>
+        <button class="btn btn-blue" id="sync-tg-btn" onclick="syncFromTelegram()">🔄 دریافت پست‌ها از تلگرام</button>
       </div>
 
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('cars', this)">📋 مدیریت آگهی‌های خودرو</button>
+        <button class="tab-btn" onclick="switchTab('bulk', this)">📥 ورود دسته‌جمعی (کپی‌پیست از تلگرام)</button>
         <button class="tab-btn" onclick="switchTab('library', this)">🖼️ بانک عکس خودروها (هوشمند)</button>
         <button class="tab-btn" onclick="switchTab('settings', this)">⚙️ تغییر بخش‌های سایت</button>
       </div>
@@ -234,17 +237,32 @@
         </div>
 
         <div class="panel-box">
-          <h3>لیست خودروهای فعلی سایت</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h3 style="margin:0;">لیست خودروهای فعلی سایت</h3>
+            <button class="btn btn-red btn-sm" onclick="clearSamplePosts()">🗑️ حذف ۳ آگهی نمونه اولیه</button>
+          </div>
           <div id="admin-cars-list">در حال بارگذاری...</div>
         </div>
       </div>
 
-      <!-- TAB 2: PHOTO LIBRARY -->
+      <!-- TAB 2: BULK PASTE FROM TELEGRAM -->
+      <div id="tab-bulk" style="display:none;">
+        <div class="panel-box">
+          <h3>📥 ورود یکجای پست‌های قبلی کانال (کپی و پیست)</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.7;">
+            در تلگرام دسکتاپ یا گوشی، هر تعداد پست قدیمی کانال را که می‌خواهید انتخاب و <b>کپی (Copy)</b> کنید، اینجا <b>پیست (Paste)</b> کنید و دکمه سبز را بزنید تا همه یکجا وارد سایت شوند:
+          </p>
+          <textarea id="bulk-paste-box" rows="10" placeholder="متن پست‌های کپی‌شده از کانال تلگرام را اینجا پیست کنید..."></textarea>
+          <button class="btn btn-green" onclick="importBulkText()">🚀 تبدیل خودکار و انتشار همه در سایت</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: PHOTO LIBRARY -->
       <div id="tab-library" style="display:none;">
         <div class="panel-box">
           <h3>🖼️ افزودن عکس به بانک هوشمند خودروها</h3>
           <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
-            هر عکسی اینجا اضافه کنید، هر زمان از تلگرام پست جدیدی با آن کلمات کلیدی دریافت شود، عکسش خودکار روی سایت نمایش داده می‌شود!
+            هر عکسی اینجا اضافه کنید، هر زمان از تلگرام پستی با آن کلمات کلیدی دریافت شود، عکسش خودکار روی سایت نمایش داده می‌شود!
           </p>
           <div class="grid-2">
             <div>
@@ -269,7 +287,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: SETTINGS -->
+      <!-- TAB 4: SETTINGS -->
       <div id="tab-settings" style="display:none;">
         <div class="panel-box">
           <h3>⚙️ ویرایش بخش‌های مختلف سایت</h3>
@@ -342,7 +360,7 @@
       t.textContent = msg;
       t.style.background = isErr ? '#ef4444' : '#10b981';
       t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 3600);
+      setTimeout(() => t.style.display = 'none', 4000);
     }
 
     function utf8ToBase64(str) {
@@ -495,39 +513,42 @@
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('tab-cars').style.display = name === 'cars' ? 'block' : 'none';
-      document.getElementById('tab-library').style.display = name === 'library' ? 'block' : 'none';
-      document.getElementById('tab-settings').style.display = name === 'settings' ? 'block' : 'none';
+      ['cars', 'bulk', 'library', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+      });
     }
 
-    function parseTelegramPost(msg) {
-      const raw = (msg.text || msg.caption || '').trim();
+    function parseRawCarText(raw, customId = null, telegramPostUrl = '', timeLabel = 'امروز') {
       if (!raw) return null;
+      const cleaned = raw.trim();
+      if (cleaned.length < 4) return null;
 
-      const normalizedDigits = toEnglishDigits(raw);
-      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const normalizedDigits = toEnglishDigits(cleaned);
+      const lines = cleaned.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
 
       const phoneMatch = normalizedDigits.match(/09\d{9}/);
       const phone = phoneMatch ? phoneMatch[0] : (state.settings.mainPhone || '09121461271');
 
       let agentName = 'خانم حبیبی';
-      const agentMatch = raw.match(/(خانم|آقای)\s+[\u0600-\u06FF]+/);
+      const agentMatch = cleaned.match(/(خانم|آقای)\s+[\u0600-\u06FF]+/);
       if (agentMatch) {
         agentName = agentMatch[0].trim();
       } else if (phone === '09961061800') {
         agentName = 'خانم بیگی';
       }
 
-      const sold = /فروخته\s*شد/.test(raw);
+      const sold = /فروخته\s*شد/.test(cleaned);
 
       const contentLines = lines.filter(line => {
         const enLine = toEnglishDigits(line);
-        if (phone && enLine.includes(phone) && line.length < 35) return false;
+        if (phone && enLine.includes(phone) && line.length < 38) return false;
+        if (/^فروخته\s*شد$/.test(line)) return false;
         return true;
       });
 
       let mainLine = (contentLines[0] || lines[0] || 'خودرو جدید').replace(/^[✓✔✅🔹🔸•\-]+\s*/, '').trim();
       mainLine = mainLine.replace(/📞?\s*09\d{9}.*/, '').replace(/📞?\s*[۰-۹]{11}.*/, '').trim();
+      if (!mainLine) return null;
 
       const words = mainLine.split(/\s+/);
       let title = mainLine;
@@ -539,26 +560,11 @@
         details = [restFirstLine, ...contentLines.slice(1)].filter(Boolean).join(' • ');
       }
 
-      let telegramPostUrl = '';
-      if (msg.chat && msg.chat.username) {
-        telegramPostUrl = `https://t.me/${msg.chat.username}/${msg.message_id}`;
-      } else if (msg.chat && msg.chat.id) {
-        const cleanChatId = String(msg.chat.id).replace('-100', '');
-        telegramPostUrl = `https://t.me/c/${cleanChatId}/${msg.message_id}`;
-      }
-
-      let timeLabel = 'امروز';
-      if (msg.date) {
-        try {
-          timeLabel = new Date(msg.date * 1000).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
-        } catch (e) {}
-      }
-
       return {
-        id: msg.message_id,
+        id: customId || (Date.now() + Math.floor(Math.random() * 100000)),
         title,
         details,
-        rawText: raw,
+        rawText: cleaned,
         agentName,
         phone,
         sold,
@@ -567,16 +573,42 @@
       };
     }
 
+    function parseTelegramMsg(msg) {
+      const raw = (msg.text || msg.caption || '').trim();
+      if (!raw || raw.startsWith('/')) return null;
+
+      // Determine original post ID (if forwarded from channel, use forward_from_message_id!)
+      const postId = msg.forward_from_message_id || msg.message_id;
+
+      let telegramPostUrl = '';
+      const sourceChat = msg.forward_from_chat || msg.chat;
+      if (sourceChat && sourceChat.username) {
+        telegramPostUrl = `https://t.me/${sourceChat.username}/${postId}`;
+      } else if (sourceChat && sourceChat.id) {
+        const cleanChatId = String(sourceChat.id).replace('-100', '');
+        telegramPostUrl = `https://t.me/c/${cleanChatId}/${postId}`;
+      }
+
+      const unixDate = msg.forward_date || msg.date;
+      let timeLabel = 'امروز';
+      if (unixDate) {
+        try {
+          timeLabel = new Date(unixDate * 1000).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {}
+      }
+
+      return parseRawCarText(raw, postId, telegramPostUrl, timeLabel);
+    }
+
     async function syncFromTelegram() {
       const btn = document.getElementById('sync-tg-btn');
       btn.disabled = true;
       btn.textContent = '⏳ در حال اتصال به تلگرام...';
 
       try {
-        // Ensure no webhook blocks getUpdates
         await fetch(`https://api.telegram.org/bot${cfg.tgToken}/deleteWebhook`);
 
-        const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post']));
+        const allowed = encodeURIComponent(JSON.stringify(['channel_post', 'edited_channel_post', 'message']));
         const res = await fetch(`https://api.telegram.org/bot${cfg.tgToken}/getUpdates?allowed_updates=${allowed}`);
         const tgData = await res.json();
 
@@ -586,7 +618,7 @@
 
         const updates = tgData.result || [];
         if (!updates.length) {
-          showToast('پست جدیدی در صف تلگرام نبود (مطمئن شوید ربات در کانال ادمین است).');
+          showToast('پیامی در صف ربات نبود! برای پست‌های قبلی، آن‌ها را در تلگرام به ربات Forward کنید.', true);
           return;
         }
 
@@ -596,14 +628,15 @@
 
         for (const upd of updates) {
           if (upd.update_id > maxUpdateId) maxUpdateId = upd.update_id;
-          const msg = upd.channel_post || upd.edited_channel_post;
+          const msg = upd.channel_post || upd.edited_channel_post || upd.message;
           if (!msg) continue;
 
-          if (msg.chat && msg.chat.username && state.settings.telegramLink === 'https://t.me/') {
-            state.settings.telegramLink = `https://t.me/${msg.chat.username}`;
+          const sourceChat = msg.forward_from_chat || msg.chat;
+          if (sourceChat && sourceChat.username && state.settings.telegramLink === 'https://t.me/') {
+            state.settings.telegramLink = `https://t.me/${sourceChat.username}`;
           }
 
-          const parsed = parseTelegramPost(msg);
+          const parsed = parseTelegramMsg(msg);
           if (!parsed) continue;
 
           const existingIdx = state.posts.findIndex(p => p.id === parsed.id);
@@ -617,7 +650,7 @@
           }
         }
 
-        state.posts = state.posts.slice(0, 60);
+        state.posts = state.posts.slice(0, 80);
         await saveRepoData(`Sync ${addedCount} posts from Telegram`);
 
         if (maxUpdateId > 0) {
@@ -625,12 +658,74 @@
         }
 
         renderAll();
-        showToast(`✅ عالی! ${addedCount} پست جدید دریافت و روی سایت منتشر شد (۳۰ ثانیه بعد روی سایت اصلی دیده می‌شود).`);
+        showToast(`✅ عالی! ${addedCount} پست دریافت و روی سایت منتشر شد (۳۰ ثانیه بعد روی سایت دیده می‌شود).`);
       } catch (err) {
         showToast(err.message || 'خطا در اتصال به تلگرام (فیلترشکن را چک کنید)', true);
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔄 دریافت پست‌های جدید از تلگرام';
+        btn.textContent = '🔄 دریافت پست‌ها از تلگرام';
+      }
+    }
+
+    async function importBulkText() {
+      const text = document.getElementById('bulk-paste-box').value.trim();
+      if (!text) return showToast('ابتدا متن پست‌های کانال را اینجا پیست کنید!', true);
+
+      // Remove Telegram Desktop export headers like: فروش خودرو"(خانم حبیبی)", [12/15/2026 11:48 AM]
+      const cleanedText = text.replace(/^.*\[.*?\d{1,2}:\d{2}.*\].*$/gm, '---SPLIT---');
+      let chunks = cleanedText.split('---SPLIT---').map(c => c.trim()).filter(Boolean);
+
+      // If no desktop headers existed, split after lines containing phone numbers (09xxxxxxxxx)
+      if (chunks.length <= 1) {
+        const lines = text.split(/\r?\n/);
+        chunks = [];
+        let currentBlock = [];
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+          // Skip bare channel title lines
+          if (/^فروش خودرو/.test(trimmed)) continue;
+          currentBlock.push(trimmed);
+          if (/09\d{9}/.test(toEnglishDigits(trimmed))) {
+            chunks.push(currentBlock.join('\n'));
+            currentBlock = [];
+          }
+        }
+        if (currentBlock.length) chunks.push(currentBlock.join('\n'));
+      }
+
+      const parsedItems = chunks.map((c, idx) => parseRawCarText(c, Date.now() + idx)).filter(Boolean);
+      if (!parsedItems.length) {
+        return showToast('هیچ آگهی معتبری در متن پیست‌شده تشخیص داده نشد.', true);
+      }
+
+      try {
+        await fetchRepoData();
+        // Add in reverse so top item stays first
+        for (let i = parsedItems.length - 1; i >= 0; i--) {
+          parsedItems[i].customImage = '';
+          state.posts.unshift(parsedItems[i]);
+        }
+        state.posts = state.posts.slice(0, 80);
+        await saveRepoData(`Bulk import ${parsedItems.length} cars`);
+        document.getElementById('bulk-paste-box').value = '';
+        renderAll();
+        showToast(`✅ ${parsedItems.length} خودرو از متن پیست‌شده استخراج و منتشر شد!`);
+      } catch (e) {
+        showToast(e.message, true);
+      }
+    }
+
+    async function clearSamplePosts() {
+      if (!confirm('آیا ۳ آگهی نمونه اولیه (اطلس، دنا، کوییک پیش‌فرض) حذف شوند؟')) return;
+      try {
+        await fetchRepoData();
+        state.posts = state.posts.filter(p => ![1001, 1002, 1003].includes(p.id));
+        await saveRepoData('Remove initial sample posts');
+        renderAll();
+        showToast('آگهی‌های نمونه حذف شدند.');
+      } catch (e) {
+        showToast(e.message, true);
       }
     }
 
@@ -852,7 +947,6 @@
       }
     }
 
-    // Auto-login if already configured on this browser
     if (cfg && cfg.user && cfg.repo && cfg.ghToken) {
       fetchRepoData().then(() => {
         document.getElementById('login-screen').style.display = 'none';
