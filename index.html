@@ -399,6 +399,15 @@
     }
     .status-pill.sold { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: var(--red); }
 
+    .badge-dark-glass, .badge-gold-glass, .meta-pill, .status-pill {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      direction: rtl;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.25;
+    }
     .meta-pill {
       font-size: 11.5px;
       font-weight: 700;
@@ -817,24 +826,36 @@
     }
     .detail-backdrop.open .detail-window { transform: translateY(0) scale(1); }
 
-    /* Clean Floating Overlay Bar (ZERO float:left bug!) */
+    /* Native App Top Header Bar inside Car Detail Window (ZERO collision on desktop & mobile!) */
     .detail-floating-bar {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      left: 14px;
-      z-index: 40;
+      position: sticky;
+      top: 0;
+      z-index: 45;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      pointer-events: none;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--glass-heavy);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--stroke);
     }
 
     .detail-bar-group {
       display: flex;
       align-items: center;
       gap: 8px;
-      pointer-events: auto;
+    }
+
+    .detail-bar-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
     }
 
     .detail-icon-btn {
@@ -867,7 +888,7 @@
       background:
         radial-gradient(circle at 50% 45%, var(--gold-soft), transparent 68%),
         linear-gradient(160deg, var(--bg-2), var(--bg-0));
-      padding: 64px 26px 26px;
+      padding: 28px 26px 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1058,27 +1079,41 @@
       .brand-copy h1 { font-size: 14.5px; }
       .ribbon-wrap, .hero-section, .trust-strip-wrap, .container { padding: 0 12px; }
 
-      .stage-slide { grid-template-columns: 1fr; padding: 34px 16px 20px; gap: 16px; }
-      .studio-pedestal { order: -1; min-height: 210px; }
-      .pedestal-img { max-height: 228px; }
-      .pedestal-empty { height: 200px; }
-      .editorial-card { padding: 18px; border-radius: 20px; }
-      .ed-title { font-size: 21px; }
-      .stage-arrow { top: 132px; width: 36px; height: 36px; border-radius: 12px; font-size: 15px; }
-      .stage-arrow.prev { right: 10px; }
-      .stage-arrow.next { left: 10px; }
-      .stage-dock { padding: 12px 14px 14px; }
-      .thumb-item { min-width: 185px; }
-      .inv-grid { grid-template-columns: 1fr; }
+      .hero-meta-bar { gap: 8px; margin-bottom: 10px; }
+      .hero-kicker { font-size: 13px; }
+      .pill-control { font-size: 10.5px; padding: 5px 10px; }
+
+      .stage-slide { grid-template-columns: 1fr; padding: 30px 14px 16px; gap: 14px; }
+      .studio-pedestal { order: -1; min-height: 195px; }
+      .pedestal-img { max-height: 215px; }
+      .pedestal-empty { height: 185px; }
+      .editorial-card { padding: 16px; border-radius: 20px; }
+      .ed-top-row { flex-wrap: nowrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+      .status-pill { font-size: 11px; padding: 4px 10px; max-width: 68%; overflow: hidden; text-overflow: ellipsis; }
+      .meta-pill { font-size: 11px; padding: 4px 9px; flex-shrink: 0; }
+      .ed-title { font-size: 19.5px; margin-bottom: 12px; }
+      .hero-mini-specs { gap: 6px; margin-bottom: 12px; }
+      .hms-item { padding: 7px 6px; border-radius: 11px; }
+      .hms-item small { font-size: 9.5px; }
+      .hms-item strong { font-size: 11.5px; }
+      .stage-arrow { top: 126px; width: 34px; height: 34px; border-radius: 11px; font-size: 14px; }
+      .stage-arrow.prev { right: 8px; }
+      .stage-arrow.next { left: 8px; }
+      .stage-dock { padding: 10px 12px 12px; }
+      .thumb-item { min-width: 175px; padding: 7px 9px; }
+      .inv-grid { grid-template-columns: 1fr; gap: 14px; }
+      .card-visual { height: 188px; }
+      .card-float-badges { top: 10px; right: 10px; left: 10px; gap: 6px; }
+      .badge-dark-glass, .badge-gold-glass { font-size: 10.5px; padding: 4px 9px; }
       .vip-numbers { width: 100%; }
 
-      /* Native Full-App Mobile Car Detail Sheet */
+      /* Native Full-App Mobile Car Detail Sheet (ZERO Overlap, Clean Sticky Top & Bottom Bars) */
       .detail-backdrop { padding: 0; align-items: flex-end; }
       .detail-window {
         max-width: 100%;
-        height: 94vh;
-        max-height: 94vh;
-        border-radius: 26px 26px 0 0;
+        height: 93vh;
+        max-height: 93vh;
+        border-radius: 24px 24px 0 0;
         border-left: none;
         border-right: none;
         border-bottom: none;
@@ -1086,10 +1121,13 @@
       }
       .detail-backdrop.open .detail-window { transform: translateY(0); }
       .detail-floating-bar {
-        position: fixed;
-        top: calc(6vh + 12px);
-        right: 14px;
-        left: 14px;
+        padding: 10px 14px;
+      }
+      .detail-icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        font-size: 14px;
       }
       .detail-split {
         grid-template-columns: 1fr;
@@ -1098,54 +1136,47 @@
       .detail-media {
         border-left: none;
         border-bottom: 1px solid var(--stroke);
-        padding: 0;
-        min-height: 255px;
+        padding: 14px 14px 16px;
+        min-height: auto;
         background:
           radial-gradient(circle at 50% 45%, var(--gold-soft), transparent 72%),
           linear-gradient(180deg, #131926 0%, var(--bg-1) 100%);
       }
       .detail-img-wrap {
         width: 100%;
-        height: 255px;
-        padding: 16px 16px 46px;
-        background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, transparent 32%, rgba(10,13,20,0.92) 100%);
+        height: 220px;
+        padding: 0;
       }
       .detail-img-wrap img {
-        max-height: 100%;
+        max-height: 220px;
         width: 100%;
         object-fit: contain;
         border-radius: 16px;
       }
       .detail-media .pedestal-empty {
-        height: 190px;
+        height: 180px;
         border-radius: 18px;
       }
       .detail-media .sold-ribbon {
-        top: auto;
-        bottom: 52px;
-        left: 14px;
-        font-size: 12.5px;
-        padding: 5px 12px;
+        top: 12px;
+        left: 12px;
+        font-size: 12px;
+        padding: 5px 11px;
         transform: none;
       }
       .detail-media-badges {
-        position: absolute;
-        bottom: 12px;
-        right: 14px;
-        left: 14px;
-        margin-top: 0;
-        justify-content: space-between;
+        display: none;
       }
       .detail-info {
-        padding: 18px 16px 24px;
-        gap: 13px;
+        padding: 16px 14px 22px;
+        gap: 12px;
       }
-      .detail-heading { font-size: 21px; }
+      .detail-heading { font-size: 20px; }
       .spec-grid-6 { gap: 8px; }
-      .spec-box { padding: 9px 10px; gap: 8px; border-radius: 13px; }
+      .spec-box { padding: 9px 10px; gap: 8px; border-radius: 12px; }
       .spec-ico { width: 30px; height: 30px; font-size: 14px; border-radius: 9px; }
       .spec-box small { font-size: 10px; }
-      .spec-box strong { font-size: 12px; }
+      .spec-box strong { font-size: 11.5px; }
       .detail-cta-group { display: none; }
 
       /* Sticky Bottom App Call Bar on Mobile */
@@ -1479,6 +1510,7 @@
 
     const GH = detectGitHubRepo();
     const CACHE_KEY = 'habibi_showroom_live_v5';
+    const DEFAULT_TELEGRAM = 'https://t.me/Gallerykhodro_HaBiBi';
     const DEFAULT_NESHAN = 'https://nshn.ir/Qbv8pQIxud9q';
     const DEFAULT_BALAD = 'https://balad.ir/location?latitude=35.675784&longitude=51.446885&zoom=16.500000';
 
@@ -1574,12 +1606,10 @@
     }
 
     function resolveBestTelegramUrl(postUrl) {
-      const channelUrl = cleanTelegramLink(siteSettings.telegramLink);
+      const channelUrl = cleanTelegramLink(siteSettings.telegramLink) || DEFAULT_TELEGRAM;
       const cleanPost = cleanTelegramLink(postUrl);
       if (cleanPost && !cleanPost.includes('/c/')) return cleanPost;
-      if (channelUrl) return channelUrl;
-      if (cleanPost) return cleanPost;
-      return '';
+      return channelUrl;
     }
 
     function openTelegramUrl(postUrl) {
@@ -2140,11 +2170,15 @@
       document.getElementById('car-detail-window').innerHTML = `
         <div class="detail-floating-bar">
           <div class="detail-bar-group">
-            ${imgUrl ? `<button class="detail-icon-btn" onclick="openLightbox('${imgUrl}')" title="بزرگ‌نمایی عکس">🔎</button>` : ''}
-            <button class="detail-icon-btn" onclick="shareCarLink(${car.id}, '${safeTitle}')" title="اشتراک‌گذاری لینک خودرو">🔗</button>
+            <button class="detail-icon-btn close-btn" onclick="closeCarDetail()" aria-label="بستن">✕</button>
+          </div>
+          <div class="detail-bar-center">
+            <span class="status-pill ${car.sold ? 'sold' : ''}">${car.sold ? '🔴 فروخته شد' : '✅ موجود'}</span>
+            <span class="meta-pill">🕒 ${car.timeLabel || 'امروز'}</span>
           </div>
           <div class="detail-bar-group">
-            <button class="detail-icon-btn close-btn" onclick="closeCarDetail()" aria-label="بستن">✕</button>
+            ${imgUrl ? `<button class="detail-icon-btn" onclick="openLightbox('${imgUrl}')" title="بزرگ‌نمایی عکس">🔎</button>` : ''}
+            <button class="detail-icon-btn" onclick="shareCarLink(${car.id}, '${safeTitle}')" title="اشتراک‌گذاری">🔗</button>
           </div>
         </div>
 
