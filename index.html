@@ -719,37 +719,151 @@
     .card-open-pill { background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--gold); padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; transition: 0.2s; }
     .car-card:hover .card-open-pill { background: var(--gold); color: #05070a; }
 
-    /* ==================== VIP CONCIERGE & SHOWROOM LOCATION HUB ==================== */
-    .hub-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: stretch; }
-    .concierge-stack { display: flex; flex-direction: column; gap: 14px; }
+    /* ==================== ULTRA-LUXURY VIP CONCIERGE & LOCATION HUB ==================== */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.92fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .concierge-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .concierge-top-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
 
     .vip-contact-card {
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--stroke);
-      border-right: 3px solid var(--gold);
-      border-radius: 22px;
-      padding: 20px 22px;
+      position: relative;
+      background: linear-gradient(155deg, rgba(19, 25, 37, 0.92) 0%, rgba(10, 14, 21, 0.96) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-out), border-color 0.25s, box-shadow 0.3s;
+    }
+
+    body[data-theme-mode="light"] .vip-contact-card {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .vip-contact-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 20px;
+      left: 20px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.65;
+    }
+
+    .vip-contact-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-3px);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.48);
+    }
+
+    .vip-contact-card.highlight-sales {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.14), transparent 55%),
+        linear-gradient(155deg, rgba(16, 26, 34, 0.95) 0%, rgba(10, 14, 21, 0.98) 100%);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .vip-contact-card.highlight-sales::before {
+      background: linear-gradient(90deg, transparent, var(--emerald), transparent);
+      opacity: 0.9;
+    }
+
+    .vip-contact-card.highlight-manager {
+      background:
+        radial-gradient(circle at 90% 10%, rgba(223, 192, 112, 0.15), transparent 58%),
+        linear-gradient(155deg, rgba(22, 24, 34, 0.95) 0%, rgba(10, 14, 21, 0.98) 100%);
+      border-color: rgba(223, 192, 112, 0.38);
+    }
+
+    .vip-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      transition: 0.25s var(--ease-out);
+      gap: 12px;
     }
-    .vip-contact-card:hover { border-color: var(--gold-border); transform: translateX(-3px); }
-    .vip-contact-card.highlight-sales { border-right-color: var(--emerald); background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), var(--glass)); }
 
-    .vip-person { display: flex; align-items: center; gap: 14px; }
-    .vip-avatar { width: 50px; height: 50px; border-radius: 16px; background: var(--gold-soft); border: 1px solid var(--gold-border); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-    .vip-contact-card.highlight-sales .vip-avatar { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); }
+    .vip-person { display: flex; align-items: center; gap: 13px; min-width: 0; }
 
-    .vip-person small { display: block; font-size: 12px; font-weight: 800; color: var(--gold); }
-    .vip-contact-card.highlight-sales .vip-person small { color: var(--emerald); }
-    .vip-person h3 { font-size: 18px; font-weight: 900; color: var(--text-1); }
+    .vip-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(223, 192, 112, 0.2), rgba(223, 192, 112, 0.04));
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
 
-    .vip-numbers { display: flex; flex-direction: column; gap: 8px; min-width: 220px; }
-    .num-action-row { display: flex; align-items: center; gap: 6px; }
+    .vip-contact-card.highlight-sales .vip-avatar {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.24), rgba(16, 185, 129, 0.05));
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #34d399;
+    }
+
+    .vip-person small {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 1px;
+    }
+    .vip-contact-card.highlight-sales .vip-person small { color: #34d399; }
+    .vip-person h3 { font-size: 18px; font-weight: 900; color: var(--text-1); line-height: 1.25; }
+
+    .vip-role-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      white-space: nowrap;
+    }
+
+    .vip-numbers {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+    }
+
+    .vip-numbers.dual-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .num-action-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+    }
 
     .num-call-pill {
       flex: 1;
@@ -757,155 +871,314 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: rgba(128, 128, 128, 0.09);
-      border: 1px solid var(--stroke-light);
-      font-size: 14.5px;
-      font-weight: 900;
-      color: var(--emerald);
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-1);
       direction: ltr;
+      transition: all 0.22s var(--ease-out);
+    }
+
+    .num-call-pill .call-ico-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
       transition: 0.2s;
     }
-    .num-call-pill:hover { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .num-call-pill strong {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--text-1);
+      letter-spacing: 0.4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-call-pill:hover {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+    }
+    .num-call-pill:hover strong { color: #fff; }
+    .num-call-pill:hover .call-ico-badge { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
     .num-copy-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: rgba(128, 128, 128, 0.1);
-      border: 1px solid var(--stroke);
-      color: var(--text-2);
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-3);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      transition: 0.2s;
+      transition: all 0.2s var(--ease-out);
       flex-shrink: 0;
     }
-    .num-copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .num-copy-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+    }
 
+    /* Signature Golden Office Landline Strip */
     .landline-banner {
-      background: linear-gradient(135deg, var(--gold-soft), var(--glass));
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Location Architectural Card — Neshan & Balad ONLY (No Google Maps) */
-    .location-card {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--gold-border);
-      border-radius: 26px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .map-art-header {
       position: relative;
-      height: 185px;
       background:
-        radial-gradient(circle at 50% 50%, var(--gold-soft), transparent 60%),
-        linear-gradient(rgba(223, 192, 112, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(223, 192, 112, 0.08) 1px, transparent 1px),
-        var(--bg-2);
-      background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%;
+        radial-gradient(circle at 12% 50%, rgba(223, 192, 112, 0.18), transparent 55%),
+        linear-gradient(135deg, rgba(24, 21, 16, 0.94) 0%, rgba(12, 15, 22, 0.96) 100%);
+      border: 1px solid rgba(223, 192, 112, 0.45);
+      border-radius: 22px;
+      padding: 18px 22px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--stroke);
-      padding: 16px;
-      text-align: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36);
     }
 
-    .map-pin-radar {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
+    body[data-theme-mode="light"] .landline-banner {
+      background: linear-gradient(135deg, rgba(223, 192, 112, 0.16), #fff);
+    }
+
+    .landline-info { display: flex; align-items: center; gap: 14px; }
+    .landline-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #05070a;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(223, 192, 112, 0.32);
+    }
+
+    .landline-banner .num-call-pill {
+      border-color: rgba(223, 192, 112, 0.45);
+      background: rgba(223, 192, 112, 0.1);
+    }
+    .landline-banner .num-call-pill .call-ico-badge {
+      background: rgba(223, 192, 112, 0.22);
+      color: var(--gold-bright);
+    }
+    .landline-banner .num-call-pill strong { color: var(--gold-bright); }
+    .landline-banner .num-call-pill:hover {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-color: var(--gold-bright);
+    }
+    .landline-banner .num-call-pill:hover strong,
+    .landline-banner .num-call-pill:hover .call-ico-badge { color: #05070a; background: rgba(0, 0, 0, 0.12); }
+
+    /* Architectural Showroom Location Card */
+    .location-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(16, 21, 32, 0.94) 0%, rgba(9, 12, 19, 0.98) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(223, 192, 112, 0.44);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    body[data-theme-mode="light"] .location-card {
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .map-art-header {
+      position: relative;
+      height: 210px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(223, 192, 112, 0.22) 0%, transparent 56%),
+        radial-gradient(circle at 50% 48%, transparent 32%, rgba(223, 192, 112, 0.08) 33%, transparent 34%),
+        radial-gradient(circle at 50% 48%, transparent 54%, rgba(223, 192, 112, 0.06) 55%, transparent 56%),
+        linear-gradient(rgba(223, 192, 112, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(223, 192, 112, 0.07) 1px, transparent 1px),
+        #0b1019;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(223, 192, 112, 0.24);
+      padding: 18px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .map-coords-chip {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      direction: ltr;
+      color: var(--gold-bright);
+      background: rgba(5, 7, 10, 0.72);
+      border: 1px solid rgba(223, 192, 112, 0.32);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-city-chip {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 4px 11px;
+      border-radius: 99px;
+    }
+
+    .map-pin-radar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--gold-bright), var(--gold));
+      color: #05070a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       animation: radarPulse 2.6s ease-in-out infinite;
     }
     @keyframes radarPulse {
-      0%, 100% { box-shadow: 0 0 0 10px rgba(223, 192, 112, 0.16), 0 0 0 22px rgba(223, 192, 112, 0.05); }
-      50% { box-shadow: 0 0 0 16px rgba(223, 192, 112, 0.22), 0 0 0 32px rgba(223, 192, 112, 0.02); }
+      0%, 100% { box-shadow: 0 0 0 10px rgba(223, 192, 112, 0.2), 0 0 0 24px rgba(223, 192, 112, 0.06); }
+      50% { box-shadow: 0 0 0 18px rgba(223, 192, 112, 0.25), 0 0 0 36px rgba(223, 192, 112, 0.02); }
     }
 
-    .location-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-    .location-body h3 { font-size: 18px; font-weight: 900; color: var(--gold); }
+    .location-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      flex: 1;
+    }
+
+    .location-body h3 {
+      font-size: 18.5px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
 
     .address-box-copy {
-      background: rgba(128, 128, 128, 0.08);
-      border: 1px solid var(--stroke-light);
-      border-radius: 14px;
-      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(223, 192, 112, 0.28);
+      border-radius: 16px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .address-text-wrap {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .address-box-copy strong { font-size: 14px; color: var(--text-1); line-height: 1.6; }
+
+    .address-box-copy strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-1);
+      line-height: 1.65;
+    }
 
     .guarantee-box-mini {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 14px;
-      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(16, 185, 129, 0.04));
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 16px;
+      padding: 13px 15px;
       font-size: 12.5px;
       color: var(--text-2);
-      line-height: 1.75;
+      line-height: 1.8;
     }
-    .guarantee-box-mini b { color: var(--emerald); display: block; margin-bottom: 3px; }
+    .guarantee-box-mini b {
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
 
-    /* Dedicated Luxury Neshan & Balad Navigation Buttons */
+    /* Branded Neshan & Balad Navigation Cards */
     .nav-apps-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 11px;
       margin-top: auto;
     }
 
     .nav-brand-btn {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 14px;
-      border-radius: 14px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 16px;
       font-size: 13.5px;
       font-weight: 900;
       transition: transform 0.25s var(--ease-out), filter 0.2s, box-shadow 0.25s;
     }
-    .nav-brand-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .nav-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-brand-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .nav-brand-btn:hover { transform: translateY(-3px); }
 
     .nav-neshan {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(59, 130, 246, 0.1));
-      border: 1px solid rgba(59, 130, 246, 0.55);
-      color: #93c5fd;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(37, 99, 235, 0.1));
+      border: 1px solid rgba(96, 165, 250, 0.52);
+      color: #bfdbfe;
     }
-    .nav-neshan:hover { background: #2563eb; color: #fff; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35); }
+    .nav-neshan:hover {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.38);
+    }
 
     .nav-balad {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(5, 150, 105, 0.1));
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      color: #6ee7b7;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(5, 150, 105, 0.1));
+      border: 1px solid rgba(52, 211, 153, 0.52);
+      color: #a7f3d0;
     }
-    .nav-balad:hover { background: #059669; color: #fff; box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35); }
+    .nav-balad:hover {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.38);
+    }
 
     /* ==================== SPLIT-SCREEN / NATIVE MOBILE CAR DETAIL SHEET ==================== */
     .detail-backdrop {
@@ -1259,7 +1532,9 @@
       .card-visual { height: 188px; }
       .card-float-badges { top: 10px; right: 10px; left: 10px; gap: 6px; }
       .badge-dark-glass, .badge-gold-glass { font-size: 10.5px; padding: 4px 9px; }
+      .concierge-top-row, .vip-numbers.dual-cols { grid-template-columns: 1fr; }
       .vip-numbers { width: 100%; }
+      .nav-apps-2col { grid-template-columns: 1fr; }
 
       /* Native Full-App Mobile Car Detail Sheet (ZERO Overlap, Clean Sticky Top & Bottom Bars) */
       .detail-backdrop { padding: 0; align-items: flex-end; }
@@ -1517,106 +1792,165 @@
     </div>
 
     <div class="hub-grid">
-      <!-- RIGHT: CONCIERGE TEAM -->
+      <!-- RIGHT: VIP CONCIERGE DIRECTORY -->
       <div class="concierge-stack">
-        <!-- Sales Specialist Highlighted -->
-        <div class="vip-contact-card highlight-sales">
-          <div class="vip-person">
-            <div class="vip-avatar">🚘</div>
-            <div>
-              <small id="ui-dept2-role">کارشناس فروش • پاسخگویی سریع استعلام</small>
-              <h3 id="ui-dept2-name">خانم بیگی</h3>
+        <!-- Management & Finance (Featured Full-Width Card with 2 Numbers Side-by-Side) -->
+        <div class="vip-contact-card highlight-manager">
+          <div class="vip-card-head">
+            <div class="vip-person">
+              <div class="vip-avatar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 18h20L19 7l-5 5-2-6-2 6-5-5-3 11z"/></svg>
+              </div>
+              <div>
+                <small id="ui-dept1-role">مدیریت و امور مالی</small>
+                <h3 id="ui-dept1-name">خانم حبیبی</h3>
+              </div>
             </div>
+            <span class="vip-role-badge" style="background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold-bright);">مدیریت مجموعه</span>
           </div>
-          <div class="vip-numbers">
+          <div class="vip-numbers dual-cols">
             <div class="num-action-row">
-              <a id="ui-dept2-p1" href="tel:09961061800" class="num-call-pill"><span>📞</span><strong>09961061800</strong></a>
-              <button class="num-copy-btn" onclick="copyText(siteSettings.secondaryPhone || '09961061800', 'شماره خانم بیگی کپی شد!')" title="کپی شماره">📋</button>
+              <a id="ui-dept1-p1" href="tel:09121461271" class="num-call-pill">
+                <span class="call-ico-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <strong>09121461271</strong>
+              </a>
+              <button class="num-copy-btn" onclick="copyText(siteSettings.mainPhone || '09121461271', 'شماره اول خانم حبیبی کپی شد!')" title="کپی شماره"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            </div>
+            <div class="num-action-row">
+              <a id="ui-dept1-p2" href="tel:09352581355" class="num-call-pill">
+                <span class="call-ico-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <strong>09352581355</strong>
+              </a>
+              <button class="num-copy-btn" onclick="copyText(siteSettings.managerPhone2 || '09352581355', 'شماره دوم خانم حبیبی کپی شد!')" title="کپی شماره"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
             </div>
           </div>
         </div>
 
-        <!-- Management & Finance -->
-        <div class="vip-contact-card">
-          <div class="vip-person">
-            <div class="vip-avatar">👑</div>
-            <div>
-              <small id="ui-dept1-role">مدیریت و امور مالی</small>
-              <h3 id="ui-dept1-name">خانم حبیبی</h3>
+        <!-- Sales + Documents Side-by-Side -->
+        <div class="concierge-top-row">
+          <!-- Sales Specialist -->
+          <div class="vip-contact-card highlight-sales">
+            <div class="vip-card-head">
+              <div class="vip-person">
+                <div class="vip-avatar">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 17h14M6 17l1.5-6h9L18 17M7.5 11l1-3h7l1 3"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+                </div>
+                <div>
+                  <small id="ui-dept2-role">کارشناس فروش</small>
+                  <h3 id="ui-dept2-name">خانم بیگی</h3>
+                </div>
+              </div>
+              <span class="vip-role-badge">پاسخگویی فوری</span>
+            </div>
+            <div class="vip-numbers">
+              <div class="num-action-row">
+                <a id="ui-dept2-p1" href="tel:09961061800" class="num-call-pill">
+                  <span class="call-ico-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                  <strong>09961061800</strong>
+                </a>
+                <button class="num-copy-btn" onclick="copyText(siteSettings.secondaryPhone || '09961061800', 'شماره خانم بیگی کپی شد!')" title="کپی شماره"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+              </div>
             </div>
           </div>
-          <div class="vip-numbers">
-            <div class="num-action-row">
-              <a id="ui-dept1-p1" href="tel:09121461271" class="num-call-pill"><span>📲</span><strong>09121461271</strong></a>
-              <button class="num-copy-btn" onclick="copyText(siteSettings.mainPhone || '09121461271', 'شماره اول خانم حبیبی کپی شد!')" title="کپی شماره">📋</button>
+
+          <!-- Documents & Legal -->
+          <div class="vip-contact-card">
+            <div class="vip-card-head">
+              <div class="vip-person">
+                <div class="vip-avatar">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <div>
+                  <small id="ui-dept3-role">اسناد و مدارک</small>
+                  <h3 id="ui-dept3-name">خانم رزاقی</h3>
+                </div>
+              </div>
             </div>
-            <div class="num-action-row">
-              <a id="ui-dept1-p2" href="tel:09352581355" class="num-call-pill"><span>📲</span><strong>09352581355</strong></a>
-              <button class="num-copy-btn" onclick="copyText(siteSettings.managerPhone2 || '09352581355', 'شماره دوم خانم حبیبی کپی شد!')" title="کپی شماره">📋</button>
+            <div class="vip-numbers">
+              <div class="num-action-row">
+                <a id="ui-dept3-p1" href="tel:09962203006" class="num-call-pill">
+                  <span class="call-ico-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                  <strong>09962203006</strong>
+                </a>
+                <button class="num-copy-btn" onclick="copyText(siteSettings.docsPhone || '09962203006', 'شماره خانم رزاقی کپی شد!')" title="کپی شماره"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Documents & Legal -->
-        <div class="vip-contact-card">
-          <div class="vip-person">
-            <div class="vip-avatar">📑</div>
-            <div>
-              <small id="ui-dept3-role">اسناد و مدارک</small>
-              <h3 id="ui-dept3-name">خانم رزاقی</h3>
-            </div>
-          </div>
-          <div class="vip-numbers">
-            <div class="num-action-row">
-              <a id="ui-dept3-p1" href="tel:09962203006" class="num-call-pill"><span>📱</span><strong>09962203006</strong></a>
-              <button class="num-copy-btn" onclick="copyText(siteSettings.docsPhone || '09962203006', 'شماره خانم رزاقی کپی شد!')" title="کپی شماره">📋</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Office Landline Strip -->
+        <!-- Signature Office Landline Strip -->
         <div class="landline-banner">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <span style="font-size:24px;">☎️</span>
+          <div class="landline-info">
+            <div class="landline-ico">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
             <div>
-              <strong style="display:block;font-size:15px;color:var(--gold-bright);">خط ثابت دفتر فروش خودرو</strong>
+              <strong style="display:block;font-size:15.5px;font-weight:900;color:var(--gold-bright);">خط ثابت دفتر فروش خودرو</strong>
               <small style="font-size:12px;color:var(--text-3);" id="ui-hours-text">همه‌روزه از ساعت ۹ صبح تا ۸ شب</small>
             </div>
           </div>
-          <div class="num-action-row" style="min-width:205px;">
-            <a id="ui-landline-main" href="tel:02133314601" class="num-call-pill" style="color:var(--gold-bright);border-color:var(--gold-border);"><span>☎️</span><strong>021-33314601</strong></a>
-            <button class="num-copy-btn" onclick="copyText(siteSettings.landlinePhone || '02133314601', 'شماره ثابت دفتر کپی شد!')" title="کپی شماره">📋</button>
+          <div class="num-action-row" style="max-width:255px;">
+            <a id="ui-landline-main" href="tel:02133314601" class="num-call-pill">
+              <span class="call-ico-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+              <strong>021-33314601</strong>
+            </a>
+            <button class="num-copy-btn" onclick="copyText(siteSettings.landlinePhone || '02133314601', 'شماره ثابت دفتر کپی شد!')" title="کپی شماره"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
           </div>
         </div>
       </div>
 
-      <!-- LEFT: SHOWROOM LOCATION CARD (EXACT NESHAN & BALAD ONLY — NO GOOGLE MAP) -->
+      <!-- LEFT: ARCHITECTURAL SHOWROOM LOCATION CARD -->
       <div class="location-card">
         <div class="map-art-header">
-          <div class="map-pin-radar">📍</div>
+          <span class="map-city-chip">تهران • پل آهنگ</span>
+          <span class="map-coords-chip">35.6758° N • 51.4469° E</span>
+          <div class="map-pin-radar">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
           <span class="ribbon-chip">مسیریابی مستقیم تا درب دفتر فروش</span>
         </div>
+
         <div class="location-body">
           <h3 id="ui-about-title">نشانی دفتر فروش خودرو خانم حبیبی</h3>
+
           <div class="address-box-copy">
-            <strong id="ui-address-full">تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</strong>
-            <button class="num-copy-btn" onclick="copyText(siteSettings.address || 'تهران، پل آهنگ، کوچه سید علیا، پلاک ۶', 'آدرس دقیق دفتر کپی شد!')" title="کپی آدرس">📋</button>
+            <div class="address-text-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold);flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <strong id="ui-address-full">تهران، پل آهنگ، کوچه سید علیا، پلاک ۶</strong>
+            </div>
+            <button class="num-copy-btn" onclick="copyText(siteSettings.address || 'تهران، پل آهنگ، کوچه سید علیا، پلاک ۶', 'آدرس دقیق دفتر کپی شد!')" title="کپی آدرس"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
           </div>
-          <p id="ui-about-text" style="font-size:13px;color:var(--text-2);line-height:1.8;">فروش انواع خودرو صفر و کارکرده با سند آماده انتقال و تحویل فوری.</p>
+
+          <p id="ui-about-text" style="font-size:13px;color:var(--text-2);line-height:1.85;">فروش انواع خودرو صفر و کارکرده با سند آماده انتقال و تحویل فوری.</p>
 
           <div class="guarantee-box-mini">
-            <b id="ui-inspection-title">🛡️ تضمین کارشناسی رنگ و فنی</b>
+            <b id="ui-inspection-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              تضمین کارشناسی رنگ و فنی
+            </b>
             <span id="ui-inspection-text">تمامی خودروهای صفر و کارکرده مجموعه با تضمین اصالت مدارک، سلامت فنی و به شرط کارشناسی رنگ و آبرنگ تحویل خریداران گرامی می‌گردد.</span>
           </div>
 
           <div class="nav-apps-2col">
             <a id="ui-neshan-map" href="https://nshn.ir/Qbv8pQIxud9q" target="_blank" rel="noopener noreferrer" class="nav-brand-btn nav-neshan">
-              <span>🧭</span>
-              <span>مسیریاب نشان</span>
+              <div class="nav-brand-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <div>
+                  <span>مسیریاب نشان</span>
+                  <small>باز کردن مسیر</small>
+                </div>
+              </div>
+              <span>←</span>
             </a>
             <a id="ui-balad-map" href="https://balad.ir/location?latitude=35.675784&longitude=51.446885&zoom=16.500000" target="_blank" rel="noopener noreferrer" class="nav-brand-btn nav-balad">
-              <span>📍</span>
-              <span>مسیریاب بلد</span>
+              <div class="nav-brand-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>
+                <div>
+                  <span>مسیریاب بلد</span>
+                  <small>باز کردن مسیر</small>
+                </div>
+              </div>
+              <span>←</span>
             </a>
           </div>
         </div>
@@ -1977,7 +2311,9 @@
       document.getElementById('ui-landline-main').href = 'tel:' + landline;
       document.getElementById('ui-landline-main').querySelector('strong').textContent = landline;
 
-      if (s.inspectionTitle) document.getElementById('ui-inspection-title').textContent = '🛡️ ' + sanitizeNoParking(s.inspectionTitle);
+      if (s.inspectionTitle) {
+        document.getElementById('ui-inspection-title').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> ' + sanitizeNoParking(s.inspectionTitle);
+      }
       if (s.inspectionText) document.getElementById('ui-inspection-text').textContent = sanitizeNoParking(s.inspectionText);
       if (s.aboutTitle) document.getElementById('ui-about-title').textContent = s.aboutTitle;
       if (s.aboutText) document.getElementById('ui-about-text').textContent = sanitizeNoParking(s.aboutText);
@@ -2004,10 +2340,27 @@
       const sortedAll = getSortedByNewest(allPosts);
       const slides = sortedAll.slice(0, 8);
       totalSlides = slides.length;
+      const stageDock = document.querySelector('.stage-dock');
+      const stageArrows = document.querySelectorAll('.stage-arrow');
       if (!totalSlides) {
-        track.innerHTML = '<div style="min-width:100%;padding:60px 20px;text-align:center;color:var(--text-3);">در حال بارگذاری ویترین خودروها...</div>';
+        track.style.transform = 'translate3d(0, 0, 0)';
+        track.innerHTML = `
+          <div style="min-width:100%;padding:64px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
+            <div style="width:58px;height:58px;border-radius:18px;background:var(--gold-soft);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-size:26px;">🚘</div>
+            <strong style="font-size:16px;color:var(--text-1);">در حال حاضر خودرویی در ویترین ثبت نشده است</strong>
+            <small style="font-size:12.5px;color:var(--text-3);">برای استعلام موجودی لحظه‌ای با دفتر فروش تماس بگیرید یا به کانال تلگرام سر بزنید.</small>
+          </div>
+        `;
+        bars.innerHTML = '';
+        thumbs.innerHTML = '';
+        document.getElementById('slide-counter').textContent = '0 / 0';
+        if (stageDock) stageDock.style.display = 'none';
+        stageArrows.forEach(a => a.style.display = 'none');
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
         return;
       }
+      if (stageDock) stageDock.style.display = 'flex';
+      stageArrows.forEach(a => a.style.display = totalSlides > 1 ? 'flex' : 'none');
 
       if (currentSlide >= totalSlides) currentSlide = 0;
       const salesPhone = siteSettings.secondaryPhone || '09961061800';
@@ -2481,7 +2834,12 @@
       if (currentUpdatedAt && incomingTs && incomingTs < currentUpdatedAt) return;
       if (incomingTs) currentUpdatedAt = incomingTs;
 
-      allPosts = data.posts || [];
+      const nonCarRe = /(?:channel\s*created|channel\s*photo|لینک\s*کانال|لینک\s*واتساپ|لینک\s*ایتا|rubika\.ir|eitaa\.com|chat\.whatsapp\.com|باسلام\s*خدمت|با\s*سلام\s*خدمت|لازم\s*به\s*ذکر\s*است|نکات\s*قابل\s*توجه|کلیه\s*معاملات\s*این\s*مجموعه|ارادتمند\s*حبیبی|قدردان\s*حضورتان|تعهد\s*و\s*مسئولیتی\s*ندارد|کارشناس\s*فروش\s*مجموعه\s*:)/i;
+      allPosts = (data.posts || []).filter(p => {
+        if (p && p.manual) return true;
+        const blob = normalizeFa((p.title || '') + ' ' + (p.details || '') + ' ' + (p.rawText || ''));
+        return !nonCarRe.test(blob);
+      });
       carLibrary = data.carLibrary || [];
       siteSettings = data.settings || {};
 

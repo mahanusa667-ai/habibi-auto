@@ -258,6 +258,109 @@
     .modal-panel { background: var(--card); border: 1px solid var(--gold); border-radius: 20px; max-width: 640px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 24px; }
     .exception-box { background: rgba(223, 192, 112, 0.07); border: 1px dashed rgba(223, 192, 112, 0.45); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
 
+    /* ==================== MANUAL CAR CREATOR STUDIO ==================== */
+    .creator-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .quick-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .q-chip {
+      background: #0b101a;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .q-chip:hover, .q-chip.active {
+      background: rgba(223, 192, 112, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .opt-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .opt-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0a0e16;
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      margin: 0;
+    }
+    .opt-toggle:has(input:checked) {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+    .opt-toggle input { width: 16px; height: 16px; accent-color: var(--green); margin: 0; }
+
+    /* Live Card Preview inside Manual Creator */
+    .live-preview-sticky {
+      position: sticky;
+      top: 18px;
+      background: #0a0e17;
+      border: 1px solid rgba(223, 192, 112, 0.38);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .preview-card-shell {
+      background: linear-gradient(160deg, #131926, #0a0e15);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .preview-media {
+      height: 175px;
+      background: radial-gradient(circle at 50% 60%, rgba(223, 192, 112, 0.16), transparent 70%), #0e131e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .preview-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    .preview-body { padding: 15px; }
+    .preview-body h4 { font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 5px; }
+    .preview-body p { font-size: 12px; color: #94a3b8; line-height: 1.7; min-height: 22px; }
+    .preview-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .preview-tag { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: rgba(223, 192, 112, 0.14); color: var(--gold-light); border: 1px solid rgba(223, 192, 112, 0.35); }
+    .preview-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; }
+
+    @media (max-width: 920px) {
+      .creator-layout { grid-template-columns: 1fr; }
+      .live-preview-sticky { position: static; }
+    }
+
     .toast { position: fixed; bottom: 20px; left: 20px; background: var(--green); color: #fff; padding: 13px 22px; border-radius: 12px; font-weight: 700; display: none; z-index: 999; max-width: 90vw; line-height: 1.6; box-shadow: 0 12px 28px rgba(0,0,0,0.6); }
 
     @media (max-width: 820px) {
@@ -307,7 +410,8 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-blue" id="sync-tg-btn" onclick="smartSyncTelegram()">🔄 تطبیق مستقیم از ربات و تلگرام</button>
-          <button class="btn btn-green btn-sm" onclick="openBulkTab()">📥 تطبیق هوشمند با کپی‌پیست</button>
+          <button class="btn btn-green btn-sm" onclick="openAddCarTab()">➕ افزودن دستی خودرو</button>
+          <button class="btn btn-dark btn-sm" onclick="openBulkTab()">📥 کپی‌پیست</button>
           <button class="btn btn-dark btn-sm" id="diag-btn" onclick="runTelegramDiagnostic()">🩺 تست ربات</button>
         </div>
       </div>
@@ -316,6 +420,7 @@
 
       <div class="tabs">
         <button class="tab-btn active" id="btn-tab-bulk" onclick="switchTab('bulk', this)">🎯 استودیوی تطبیق پیشرفته</button>
+        <button class="tab-btn" id="btn-tab-add" onclick="switchTab('add', this)" style="border-color:rgba(16,185,129,0.45);color:#6ee7b7;">➕ افزودن دستی خودرو</button>
         <button class="tab-btn" id="btn-tab-cars" onclick="switchTab('cars', this)">📋 مدیریت خودروها (<span id="tab-cars-count">0</span>)</button>
         <button class="tab-btn" id="btn-tab-library" onclick="switchTab('library', this)">🖼️ بانک عکس (کلمات کلیدی)</button>
         <button class="tab-btn" id="btn-tab-theme" onclick="switchTab('theme', this)">🎨 تم، رنگ‌ها و پس‌زمینه</button>
@@ -373,30 +478,213 @@
         </div>
       </div>
 
+      <!-- TAB: DEDICATED LUXURY MANUAL CAR CREATOR STUDIO -->
+      <div id="tab-add" style="display:none;">
+        <div class="panel-box">
+          <h3>➕ استودیوی ثبت دستی خودرو (انتشار آنی + محافظت در برابر حذف خودکار)</h3>
+          <p class="panel-sub">
+            ماشین‌هایی که اینجا دستی ثبت می‌کنید با برچسب <b>«ثبت دستی»</b> ذخیره می‌شوند، همون لحظه روی سایت منتشر می‌شوند و در تطبیق خودکار ۱۰ دقیقه‌ای تلگرام هم به هیچ وجه پاک نمی‌شوند!
+          </p>
+
+          <div class="creator-layout">
+            <!-- FORM SIDE -->
+            <div>
+              <label>انتخاب سریع نام خودرو (یا تایپ دستی پایین)</label>
+              <div class="quick-chips-row">
+                <button type="button" class="q-chip" onclick="pickQuickModel('اطلس G')">اطلس G</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('دنا پلاس ۶ سرعته')">دنا پلاس</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('سورن پلاس')">سورن پلاس</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('رسپکت')">رسپکت</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('پژو ۲۰۷ پانوراما')">پژو ۲۰۷</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('تارا اتوماتیک V4')">تارا V4</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('شاهین پلاس')">شاهین</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('سهند اتومات')">سهند</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('ریرا')">ریرا</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('کوییک S')">کوییک S</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('رانا پلاس')">رانا پلاس</button>
+                <button type="button" class="q-chip" onclick="pickQuickModel('فیدلیتی')">فیدلیتی</button>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label>نام و تیپ خودرو *</label>
+                  <input type="text" id="mc-title" placeholder="مثلاً: اطلس G سفید مشکی" oninput="updateManualPreview()" />
+                </div>
+                <div>
+                  <label>رنگ بدنه</label>
+                  <input type="text" id="mc-color" placeholder="مثلاً: سفید مشکی" oninput="updateManualPreview()" />
+                </div>
+              </div>
+
+              <div class="quick-chips-row" style="margin-top:-6px;">
+                <button type="button" class="q-chip" onclick="setMcField('mc-color','سفید')">سفید</button>
+                <button type="button" class="q-chip" onclick="setMcField('mc-color','مشکی')">مشکی</button>
+                <button type="button" class="q-chip" onclick="setMcField('mc-color','سفید مشکی')">سفید مشکی</button>
+                <button type="button" class="q-chip" onclick="setMcField('mc-color','تیتانیوم')">تیتانیوم</button>
+                <button type="button" class="q-chip" onclick="setMcField('mc-color','خاکستری')">خاکستری</button>
+                <button type="button" class="q-chip" onclick="setMcField('mc-color','نوک مدادی')">نوک مدادی</button>
+              </div>
+
+              <div class="grid-3">
+                <div>
+                  <label>سال ساخت</label>
+                  <select id="mc-year" onchange="updateManualPreview()">
+                    <option value="1405">۱۴۰۵</option>
+                    <option value="1404">۱۴۰۴</option>
+                    <option value="1403">۱۴۰۳</option>
+                    <option value="1402">۱۴۰۲</option>
+                    <option value="1401">۱۴۰۱</option>
+                    <option value="1400">۱۴۰۰</option>
+                    <option value="">نامشخص</option>
+                  </select>
+                </div>
+                <div>
+                  <label>برج (ماه)</label>
+                  <select id="mc-month" onchange="updateManualPreview()">
+                    <option value="">بدون برج</option>
+                    <option value="برج 12">برج ۱۲</option>
+                    <option value="برج 11">برج ۱۱</option>
+                    <option value="برج 10">برج ۱۰</option>
+                    <option value="برج 9" selected>برج ۹</option>
+                    <option value="برج 8">برج ۸</option>
+                    <option value="برج 7">برج ۷</option>
+                    <option value="برج 6">برج ۶</option>
+                    <option value="برج 5">برج ۵</option>
+                    <option value="برج 4">برج ۴</option>
+                    <option value="برج 3">برج ۳</option>
+                    <option value="برج 2">برج ۲</option>
+                    <option value="برج 1">برج ۱</option>
+                  </select>
+                </div>
+                <div>
+                  <label>گیربکس</label>
+                  <select id="mc-gearbox" onchange="updateManualPreview()">
+                    <option value="">پیش‌فرض خودرو</option>
+                    <option value="اتوماتیک">اتوماتیک</option>
+                    <option value="۶ سرعته دنده‌ای">۶ سرعته دنده‌ای</option>
+                    <option value="دنده‌ای">دنده‌ای</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div>
+                  <label>وضعیت پلاک</label>
+                  <select id="mc-plate" onchange="updateManualPreview()">
+                    <option value="پلاک تهران">پلاک تهران</option>
+                    <option value="روز تهران">روز تهران</option>
+                    <option value="پلاک شهرستان">پلاک شهرستان</option>
+                    <option value="کاردکس">کاردکس</option>
+                    <option value="">ذکر نشود</option>
+                  </select>
+                </div>
+                <div>
+                  <label>وضعیت تحویل</label>
+                  <select id="mc-delivery" onchange="updateManualPreview()">
+                    <option value="قابل تحویل">قابل تحویل</option>
+                    <option value="تحویل فوری">تحویل فوری</option>
+                    <option value="تحویل فردایی">تحویل فردایی</option>
+                    <option value="تحویل عصر">تحویل عصر</option>
+                    <option value="سند آماده">سند آماده</option>
+                  </select>
+                </div>
+                <div>
+                  <label>قیمت (اختیاری)</label>
+                  <input type="text" id="mc-price" placeholder="خالی = استعلام روز" oninput="updateManualPreview()" />
+                </div>
+              </div>
+
+              <label>آپشن‌ها و ویژگی‌ها (تیک بزنید)</label>
+              <div class="opt-check-grid" id="mc-options-grid">
+                <label class="opt-toggle"><input type="checkbox" value="بدون سانروف" onchange="updateManualPreview()"> بدون سانروف</label>
+                <label class="opt-toggle"><input type="checkbox" value="با سانروف" onchange="updateManualPreview()"> با سانروف</label>
+                <label class="opt-toggle"><input type="checkbox" value="سقف پانوراما" onchange="updateManualPreview()"> سقف پانوراما</label>
+                <label class="opt-toggle"><input type="checkbox" value="رینگ شرکتی" onchange="updateManualPreview()"> رینگ شرکتی</label>
+                <label class="opt-toggle"><input type="checkbox" value="مانیتور فابریک" onchange="updateManualPreview()"> مانیتور</label>
+                <label class="opt-toggle"><input type="checkbox" value="با ضبط" onchange="updateManualPreview()"> دارای ضبط</label>
+                <label class="opt-toggle"><input type="checkbox" value="استاندارد ۸۵ گانه" onchange="updateManualPreview()"> ۸۵ گانه</label>
+                <label class="opt-toggle"><input type="checkbox" value="به شرط کارشناسی رنگ" checked onchange="updateManualPreview()"> به شرط کارشناسی</label>
+              </div>
+
+              <label>توضیحات تکمیلی (اختیاری)</label>
+              <input type="text" id="mc-extra" placeholder="مثلاً: صفر خشک، گارانتی فعال، سند آزاد..." oninput="updateManualPreview()" />
+
+              <div class="grid-3">
+                <div>
+                  <label>انتخاب کارشناس</label>
+                  <select id="mc-agent-preset" onchange="applyAgentPreset()">
+                    <option value="sales">خانم بیگی (فروش)</option>
+                    <option value="manager">خانم حبیبی (مدیریت)</option>
+                    <option value="docs">خانم رزاقی (اسناد)</option>
+                  </select>
+                </div>
+                <div>
+                  <label>نام کارشناس</label>
+                  <input type="text" id="mc-agent" value="خانم بیگی" oninput="updateManualPreview()" />
+                </div>
+                <div>
+                  <label>شماره تماس</label>
+                  <input type="text" id="mc-phone" class="ltr-input" value="09961061800" oninput="updateManualPreview()" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div>
+                  <label>⭐ آپلود عکس اختصاصی (خالی = خودکار از بانک عکس)</label>
+                  <input type="file" id="mc-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" onchange="previewManualFile(this)" />
+                </div>
+                <div>
+                  <label>یا لینک مستقیم عکس (اختیاری)</label>
+                  <input type="text" id="mc-url" class="ltr-input" placeholder="https://..." oninput="updateManualPreview()" />
+                </div>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="mc-sold" class="sync-checkbox" onchange="updateManualPreview()" />
+                <span>🔴 ثبت به عنوان «فروخته شد / تمام برکت»</span>
+              </label>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-green" id="mc-submit-btn" onclick="submitManualCarStudio()" style="flex:1;padding:13px 20px;font-size:14.5px;">⚡ ثبت و انتشار فوری خودرو روی سایت</button>
+                <button class="btn btn-dark" type="button" onclick="resetManualCreator()">پاک کردن فرم</button>
+              </div>
+            </div>
+
+            <!-- LIVE PREVIEW SIDE -->
+            <div class="live-preview-sticky">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <strong style="color:var(--gold-light);font-size:13.5px;">👁️ پیش‌نمایش زنده کارت در سایت</strong>
+                <span class="img-source-badge badge-keyword" id="mc-prev-img-badge" style="margin:0;">خودکار از بانک</span>
+              </div>
+              <div class="preview-card-shell">
+                <div class="preview-media" id="mc-prev-media">
+                  <span style="font-size:46px;opacity:0.75;">🚘</span>
+                </div>
+                <div class="preview-body">
+                  <h4 id="mc-prev-title">نام خودرو اینجا نمایش داده می‌شود</h4>
+                  <p id="mc-prev-details">۱۴۰۵ • برج ۹ • پلاک تهران • قابل تحویل</p>
+                  <div class="preview-tags" id="mc-prev-tags"></div>
+                  <div class="preview-foot">
+                    <span id="mc-prev-agent" style="color:#cbd5e1;font-weight:700;">خانم بیگی</span>
+                    <strong id="mc-prev-phone" style="color:#10b981;direction:ltr;">09961061800</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- TAB 2: CARS MANAGEMENT -->
       <div id="tab-cars" style="display:none;">
-        <div class="panel-box">
-          <h3>➕ ثبت دستی خودروی جدید</h3>
-          <div class="grid-2">
-            <div><label>نام و مدل خودرو</label><input type="text" id="new-car-title" placeholder="رسپکت سفید" /></div>
-            <div><label>توضیحات و مشخصات (سال، برج، آپشن‌ها...)</label><input type="text" id="new-car-details" placeholder="405 • برج 9 • فردایی" /></div>
-            <div><label>نام کارشناس</label><input type="text" id="new-car-agent" value="خانم بیگی" /></div>
-            <div><label>شماره تماس</label><input type="text" id="new-car-phone" value="09961061800" /></div>
-          </div>
-          <div class="grid-2">
-            <div><label>⭐ عکس استثناء اختصاصی (اختیاری - خالی = عکس بانک کلمات کلیدی)</label><input type="file" id="new-car-file" accept="image/*,.png,.jpg,.jpeg,.webp,.svg,.gif,.avif" /></div>
-            <div><label>یا لینک مستقیم عکس استثناء (اختیاری)</label><input type="text" id="new-car-url" class="ltr-input" placeholder="https://example.com/car.png" /></div>
-          </div>
-          <button class="btn btn-green" onclick="addManualCar()">⚡ ثبت و انتشار آنی</button>
-        </div>
-
         <div class="panel-box">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
             <h3 style="margin:0;">لیست خودروهای فعلی سایت (<span id="cars-count-badge">0</span>)</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-green btn-sm" onclick="openAddCarTab()">➕ افزودن دستی خودرو</button>
+              <button class="btn btn-amber btn-sm" onclick="cleanNonCarJunkPosts()">🧹 پاکسازی متن‌های غیرماشینی</button>
               <button class="btn btn-dark btn-sm" onclick="toggleSelectAll()">☑️ انتخاب همه</button>
               <button class="btn btn-red btn-sm" onclick="deleteSelectedCars()">🗑️ حذف انتخاب‌شده‌ها</button>
-              <button class="btn btn-red btn-sm" onclick="clearSamplePosts()">حذف ۳ نمونه اولیه</button>
             </div>
           </div>
           <div id="admin-cars-list">در حال بارگذاری...</div>
@@ -828,17 +1116,36 @@
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      ['bulk', 'cars', 'library', 'theme', 'settings'].forEach(t => {
+      ['bulk', 'add', 'cars', 'library', 'theme', 'settings'].forEach(t => {
         document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
       });
     }
 
     function openBulkTab() { switchTab('bulk', document.getElementById('btn-tab-bulk')); document.getElementById('bulk-paste-box').focus(); }
+    function openAddCarTab() { switchTab('add', document.getElementById('btn-tab-add')); updateManualPreview(); document.getElementById('mc-title').focus(); }
     function openSettingsForTg() { switchTab('settings', document.getElementById('btn-tab-settings')); document.getElementById('set-telegramLink').focus(); }
     function testTelegramLink() {
       const link = cleanTelegramLink(document.getElementById('set-telegramLink').value);
       if (!link) return showToast('لینک معتبر کانال تلگرام را وارد کنید!', true);
       window.open(link, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==================== STRICT CAR-ONLY WHITELIST & NON-CAR BLACKLIST ====================
+    const CAR_MODELS_RE = /(?:اطلس|دنا|کوییک|کوئیک|ساینا|شاهین|تارا|سهند|ریرا|ری\s*را|سورن|پارس|پژو|207|206|405|رانا|سمند|تیبا|پراید|آریسان|اریسان|نیسان|وانت|رسپکت|هایما|فیدلیتی|دیگنیتی|لاماری|فونیکس|تیگو|آریزو|اریزو|ام\s*وی\s*ام|mvm|x22|x33|x55|جک|کی\s*ام\s*سی|kmc|چانگان|مزدا|تویوتا|کیا|هیوندای|بستیون|هونگچی|لوکانو|اکستریم|بک|کرولا|لوین|کمری|سانتافه|توسان|اسپورتیج|سوناتا|النترا|اکسنت|سراتو|اپتیما|چری|فردا|sx5|t5|swm|لیفان|برلیانس|ال\s*90|تندر|ساندرو|مگان|کولیوس|تالیسمان|داستر|جتا|هوندا|سوزوکی|میتسوبیشی|بی\s*ام\s*و|بنز|پورشه|لکسوس|مرسدس|آئودی|فولکس|جیلی|هاوال|گک|امپو|امکو|آریا|کادنزا|کونا|یاریس|راوفور|لندکروز|پرادو|پیکاپ|کلوت|فوتون|کاپرا|آمیکو|زامیاد|پادرا|کارا|دیما|fx|207i|slx|tu5|tu3|ef7|xu7|ix35|ix45|تاراو|هیوندا)/i;
+
+    const NON_CAR_BLACKLIST_RE = /(?:channel\s*created|channel\s*photo|channel\s*name|لینک\s*کانال|لینک\s*واتساپ|لینک\s*ایتا|لینک\s*روبیکا|rubika\.ir|eitaa\.com|chat\.whatsapp\.com|باسلام\s*خدمت|با\s*سلام\s*خدمت|همکاران\s*و\s*مشتریان|لازم\s*به\s*ذکر\s*است|نکات\s*قابل\s*توجه|کلیه\s*معاملات\s*این\s*مجموعه|عواقب\s*آن\s*بر\s*عهده|مورد\s*تایید\s*اینجانب|ارادتمند\s*حبیبی|قدردان\s*حضورتان|تعهد\s*و\s*مسئولیتی\s*ندارد|قبل\s*از\s*خروج\s*از\s*پارکینگ|کارشناس\s*فروش\s*مجموعه\s*:|مدیریت\s*و\s*امور\s*مالی\s*:|اسناد\s*و\s*مدارک\s*:|کلیه\s*خودرو\s*های\s*این\s*مجموعه\s*به\s*شرط|بروزرسانی\s*سایت|سایت\s*در\s*حال\s*اپدیت|عید\s*مبارک|تسلیت|سال\s*نو\s*مبارک|تعطیل\s*می\s*باشد|تعطیل\s*است)/i;
+
+    function isRealCarListing(text) {
+      if (!text) return false;
+      const n = normalizeFa(text).replace(/\u200c/g, ' ');
+      if (n.length < 5) return false;
+      if (NON_CAR_BLACKLIST_RE.test(n)) return false;
+      const urlMatches = n.match(/https?:\/\//g);
+      if (urlMatches && urlMatches.length >= 2) return false;
+      if (!CAR_MODELS_RE.test(n)) return false;
+      const checkCount = (text.match(/[✓✔✅]/g) || []).length;
+      if (n.length > 420 && checkCount < 2) return false;
+      return true;
     }
 
     // ==================== SOLD ("تمام برکت" / "تمام") + CLOCK + MULTI-CAR ENGINE ====================
@@ -989,9 +1296,8 @@
         }
       }
 
-      // If the entire short block is JUST "تمام برکت قزوین" with no car info, skip creating a fake car
-      const hasCarDigitsOrSpecs = /(?:40[0-9]|140[0-9]|برج|سفید|مشکی|رینگ|دنا|اطلس|کوییک|سورن|رسپکت|پژو|207|206|پارس|تارا|شاهین|ساینا|رانا|هایما|فیدلیتی|تیگو|جک|کی\s*ام\s*سی|چانگان)/.test(normalizeFa(cleaned));
-      if (isSoldPhrase(cleaned) && !hasCarDigitsOrSpecs) {
+      // Strict Car-Only Filter: reject announcements, social links, Channel created, etc.!
+      if (!isRealCarListing(cleaned)) {
         return { cars: [], soldSignals: [] };
       }
 
@@ -1569,6 +1875,7 @@
         let newCountOnPage = 0;
 
         for (const el of msgEls) {
+          if (el.classList.contains('service_message')) continue;
           const dataPost = el.getAttribute('data-post') || '';
           const msgId = dataPost.split('/')[1] ? Number(dataPost.split('/')[1]) : null;
           if (!msgId) continue;
@@ -1774,6 +2081,7 @@
       renderLibraryList();
       fillThemeForm();
       fillSettingsForm();
+      updateManualPreview();
       document.getElementById('tg-missing-alert').style.display = !cleanTelegramLink(state.settings.telegramLink) ? 'flex' : 'none';
     }
 
@@ -1792,7 +2100,7 @@
               <input type="checkbox" class="car-checkbox" value="${car.id}" />
               ${vis.src ? `<img src="${vis.src}" class="item-thumb" />` : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:24px;">🚘</div>`}
               <div>
-                <strong>${car.title}</strong> ${car.sold ? `<span style="color:#fb923c;font-size:12px;">(فروخته شد${car.soldNote ? ' • ' + car.soldNote : ''})</span>` : ''}
+                <strong>${car.title}</strong> ${car.manual ? '<span style="background:rgba(16,185,129,0.16);color:#34d399;font-size:10.5px;padding:2px 7px;border-radius:99px;margin-right:4px;">ثبت دستی</span>' : ''} ${car.sold ? `<span style="color:#fb923c;font-size:12px;">(فروخته شد${car.soldNote ? ' • ' + car.soldNote : ''})</span>` : ''}
                 <div style="font-size:12px;color:#94a3b8;margin-top:3px;">${car.details || ''}</div>
                 <div style="font-size:12px;color:#10b981;margin-top:2px;">🕒 ${car.timeLabel || 'امروز'} • ${car.agentName || ''} - ${car.phone || ''}</div>
                 <span class="img-source-badge ${badgeClass}">${vis.label}</span>
@@ -1860,35 +2168,202 @@
       } catch (e) { showToast(e.message, true); }
     }
 
-    async function addManualCar() {
-      const title = document.getElementById('new-car-title').value.trim();
-      if (!title) return showToast('نام خودرو را بنویسید!', true);
-      const details = document.getElementById('new-car-details').value.trim();
-      const agentName = document.getElementById('new-car-agent').value.trim();
-      const phone = document.getElementById('new-car-phone').value.trim();
-      const fileInput = document.getElementById('new-car-file');
-      const urlInput = document.getElementById('new-car-url').value.trim();
+    // ==================== LUXURY MANUAL CAR CREATOR STUDIO LOGIC ====================
+    let mcLocalPhotoPreview = '';
+
+    function pickQuickModel(name) {
+      document.getElementById('mc-title').value = name;
+      updateManualPreview();
+    }
+
+    function setMcField(id, val) {
+      document.getElementById(id).value = val;
+      updateManualPreview();
+    }
+
+    function applyAgentPreset() {
+      const val = document.getElementById('mc-agent-preset').value;
+      const s = state.settings || {};
+      if (val === 'sales') {
+        document.getElementById('mc-agent').value = s.salesName || 'خانم بیگی';
+        document.getElementById('mc-phone').value = s.secondaryPhone || '09961061800';
+      } else if (val === 'manager') {
+        document.getElementById('mc-agent').value = s.managerName || 'خانم حبیبی';
+        document.getElementById('mc-phone').value = s.mainPhone || '09121461271';
+      } else if (val === 'docs') {
+        document.getElementById('mc-agent').value = s.docsName || 'خانم رزاقی';
+        document.getElementById('mc-phone').value = s.docsPhone || '09962203006';
+      }
+      updateManualPreview();
+    }
+
+    function previewManualFile(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => { mcLocalPhotoPreview = e.target.result; updateManualPreview(); };
+        reader.readAsDataURL(input.files[0]);
+      } else {
+        mcLocalPhotoPreview = '';
+        updateManualPreview();
+      }
+    }
+
+    function buildManualCarDraft() {
+      const baseTitle = document.getElementById('mc-title').value.trim();
+      const color = document.getElementById('mc-color').value.trim();
+      const year = document.getElementById('mc-year').value;
+      const month = document.getElementById('mc-month').value;
+      const gearbox = document.getElementById('mc-gearbox').value;
+      const plate = document.getElementById('mc-plate').value;
+      const delivery = document.getElementById('mc-delivery').value;
+      const price = document.getElementById('mc-price').value.trim();
+      const extra = document.getElementById('mc-extra').value.trim();
+      const agentName = document.getElementById('mc-agent').value.trim() || state.settings.salesName || 'خانم بیگی';
+      const phone = document.getElementById('mc-phone').value.trim() || state.settings.secondaryPhone || '09961061800';
+      const sold = document.getElementById('mc-sold').checked;
+      const urlInput = document.getElementById('mc-url').value.trim();
+
+      const checkedOpts = Array.from(document.querySelectorAll('#mc-options-grid input:checked')).map(c => c.value);
+
+      // Build clean title (append color if not already in title)
+      let title = baseTitle || 'خودرو جدید';
+      if (color && !normalizeFa(title).includes(normalizeFa(color))) {
+        title = `${title} ${color}`;
+      }
+
+      const detailParts = [];
+      if (year) detailParts.push(`مدل ${toPersianDigits(year)}`);
+      if (month) detailParts.push(toPersianDigits(month));
+      if (gearbox) detailParts.push(gearbox);
+      if (plate) detailParts.push(plate);
+      if (delivery) detailParts.push(delivery);
+      checkedOpts.forEach(o => detailParts.push(o));
+      if (price) detailParts.push(`قیمت: ${price}`);
+      if (extra) detailParts.push(extra);
+
+      const details = detailParts.join(' • ');
+      const rawText = `✓ ${title}\n${details}\n${agentName} ${phone}`;
+
+      return { title, details, rawText, agentName, phone, sold, urlInput, checkedOpts, color, year, month, delivery };
+    }
+
+    function updateManualPreview() {
+      if (!document.getElementById('mc-title')) return;
+      const d = buildManualCarDraft();
+      document.getElementById('mc-prev-title').textContent = d.title;
+      document.getElementById('mc-prev-details').textContent = d.details || 'مشخصات خودرو را از فرم سمت راست انتخاب کنید';
+      document.getElementById('mc-prev-agent').textContent = d.agentName;
+      document.getElementById('mc-prev-phone').textContent = d.phone;
+
+      const tags = [d.year ? `📅 ${toPersianDigits(d.year)}` : '', d.color ? `🎨 ${d.color}` : '', d.delivery ? `📄 ${d.delivery}` : '', ...d.checkedOpts.slice(0, 3)].filter(Boolean);
+      document.getElementById('mc-prev-tags').innerHTML = tags.map(t => `<span class="preview-tag">${t}</span>`).join('');
+
+      const mediaEl = document.getElementById('mc-prev-media');
+      const badgeEl = document.getElementById('mc-prev-img-badge');
+      let imgSrc = '';
+
+      if (mcLocalPhotoPreview) {
+        imgSrc = mcLocalPhotoPreview;
+        badgeEl.className = 'img-source-badge badge-exception';
+        badgeEl.textContent = '⭐ عکس استثناء آپلودی';
+      } else if (d.urlInput) {
+        imgSrc = d.urlInput;
+        badgeEl.className = 'img-source-badge badge-exception';
+        badgeEl.textContent = '⭐ لینک عکس اختصاصی';
+      } else {
+        const vis = resolveAdminCarVisual({ title: d.title, details: d.details, rawText: d.rawText, customImage: '' });
+        if (vis.src) {
+          imgSrc = vis.src;
+          badgeEl.className = 'img-source-badge badge-keyword';
+          badgeEl.textContent = vis.label;
+        } else {
+          badgeEl.className = 'img-source-badge badge-none';
+          badgeEl.textContent = 'بدون عکس (بانک کلمه کلیدی نیافت)';
+        }
+      }
+
+      mediaEl.innerHTML =
+        (imgSrc ? `<img src="${imgSrc}" alt="پیش‌نمایش" />` : `<span style="font-size:48px;opacity:0.75;">🚘</span>`) +
+        (d.sold ? `<div style="position:absolute;inset:0;background:rgba(159,18,57,0.78);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px;">فروخته شد</div>` : '');
+    }
+
+    function resetManualCreator() {
+      document.getElementById('mc-title').value = '';
+      document.getElementById('mc-color').value = '';
+      document.getElementById('mc-price').value = '';
+      document.getElementById('mc-extra').value = '';
+      document.getElementById('mc-url').value = '';
+      document.getElementById('mc-file').value = '';
+      document.getElementById('mc-sold').checked = false;
+      mcLocalPhotoPreview = '';
+      document.querySelectorAll('#mc-options-grid input').forEach(c => { c.checked = (c.value === 'به شرط کارشناسی رنگ'); });
+      updateManualPreview();
+    }
+
+    async function submitManualCarStudio() {
+      const baseTitle = document.getElementById('mc-title').value.trim();
+      if (!baseTitle) return showToast('لطفاً نام و تیپ خودرو را وارد کنید!', true);
+
+      const d = buildManualCarDraft();
+      const fileInput = document.getElementById('mc-file');
+      const btn = document.getElementById('mc-submit-btn');
       const clock = parseClockInfo('', null);
+
+      btn.disabled = true;
+      btn.textContent = '⏳ در حال ثبت و انتشار...';
+
       try {
-        let customImage = urlInput || '';
+        let customImage = d.urlInput || '';
         if (fileInput.files && fileInput.files[0]) {
-          showToast('در حال آپلود عکس...');
+          showToast('در حال آپلود عکس اختصاصی خودرو...');
           customImage = await uploadImageToGitHub(fileInput.files[0], 'car');
         }
+
         state.posts.unshift({
-          id: Date.now(), title, details, rawText: title + '\n' + details,
-          agentName: agentName || state.settings.salesName || 'خانم بیگی',
-          phone: phone || state.settings.secondaryPhone || '09961061800',
-          customImage, sold: false, soldNote: '', telegramPostUrl: '',
-          timeLabel: clock.timeLabel, timestamp: clock.timestamp
+          id: Date.now(),
+          manual: true,
+          title: d.title,
+          details: d.details,
+          rawText: d.rawText,
+          agentName: d.agentName,
+          phone: d.phone,
+          customImage,
+          sold: d.sold,
+          soldNote: d.sold ? 'تمام برکت' : '',
+          telegramPostUrl: state.settings.telegramLink || DEFAULT_CHANNEL_URL,
+          timeLabel: clock.timeLabel,
+          timestamp: clock.timestamp
         });
-        await saveRepoData(`Add car: ${title}`);
-        document.getElementById('new-car-title').value = '';
-        document.getElementById('new-car-details').value = '';
-        document.getElementById('new-car-url').value = '';
-        fileInput.value = '';
+
+        await saveRepoData(`Manual add car: ${d.title}`);
+        resetManualCreator();
         renderAll();
-        showToast('⚡ خودرو فوراً روی سایت منتشر شد!');
+        showToast(`⚡ عالی! «${d.title}» با موفقیت ثبت و فوراً روی سایت منتشر شد!`);
+      } catch (e) {
+        showToast(e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ ثبت و انتشار فوری خودرو روی سایت';
+      }
+    }
+
+    async function cleanNonCarJunkPosts() {
+      const beforeCount = state.posts.length;
+      const kept = state.posts.filter(p => {
+        if (p.manual) return true;
+        const blob = `${p.title || ''} ${p.details || ''} ${p.rawText || ''}`;
+        return isRealCarListing(blob);
+      });
+      const removedCount = beforeCount - kept.length;
+      if (removedCount === 0) {
+        return showToast('✅ هیچ متن غیرماشینی در لیست خودروها وجود ندارد!');
+      }
+      if (!confirm(`تعداد ${removedCount} مورد متن غیرماشینی (مثل Channel created، لینک شبکه‌های اجتماعی یا اطلاعیه‌ها) پیدا شد. همه حذف شوند؟`)) return;
+      state.posts = kept;
+      renderCarsList();
+      try {
+        await saveRepoData(`Clean ${removedCount} non-car posts`);
+        showToast(`🧹 عالی! ${removedCount} متن غیرماشینی برای همیشه از سایت پاک شد!`);
       } catch (e) { showToast(e.message, true); }
     }
 
