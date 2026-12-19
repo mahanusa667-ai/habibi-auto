@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1797708121579,
+  "_updatedAt": 1797719272580,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -180,7 +180,8 @@
       "soldNote": "تمام برکت (خط‌خورده)",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129404",
       "timeLabel": "۱۵:۵۷",
-      "timestamp": 1797683248000
+      "timestamp": 1797683248000,
+      "customImages": []
     },
     {
       "id": 129402,
