@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1798017156518,
+  "_updatedAt": 1798044239186,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -64,22 +64,6 @@
     }
   ],
   "posts": [
-    {
-      "id": 129514,
-      "tgMsgId": 129514,
-      "parentTgMsgId": 129514,
-      "title": "207فلز برقی سفید",
-      "details": "روز فردا کفی",
-      "rawText": "✓207فلز برقی سفید روز فردا کفی\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129514",
-      "timeLabel": "۱۲:۲۸",
-      "timestamp": 1798016282000
-    },
     {
       "id": 129508,
       "tgMsgId": 129508,
