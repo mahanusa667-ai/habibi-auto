@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1798309708849,
+  "_updatedAt": 1798323615621,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -146,7 +146,8 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129611",
       "timeLabel": "۱۶:۵۳",
-      "timestamp": 1798291433000
+      "timestamp": 1798291433000,
+      "customImages": []
     },
     {
       "id": 129609,
