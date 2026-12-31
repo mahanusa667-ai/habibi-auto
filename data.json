@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1798740114190,
+  "_updatedAt": 1798759749363,
   "settings": {
     "siteTitle": "دفتر فروش خودرو خانم حبیبی",
     "siteSubtitle": "فروش انواع خودرو صفر و کارکرده",
@@ -78,7 +78,8 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129818",
       "timeLabel": "۱۹:۰۲",
-      "timestamp": 1798731166000
+      "timestamp": 1798731166000,
+      "customImages": []
     },
     {
       "id": 129817,
@@ -94,7 +95,8 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129817",
       "timeLabel": "۱۸:۵۹",
-      "timestamp": 1798730959000
+      "timestamp": 1798730959000,
+      "customImages": []
     },
     {
       "id": 129812,
@@ -127,23 +129,7 @@
       "soldNote": "",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129811",
       "timeLabel": "۱۶:۳۰",
-      "timestamp": 1798722053000
-    },
-    {
-      "id": 129810,
-      "tgMsgId": 129810,
-      "parentTgMsgId": 129810,
-      "title": "۲۰۷ هیدرولیک مشکی",
-      "details": "405 • روز • آپکویی قابل تحویل",
-      "rawText": "✓۲۰۷ هیدرولیک مشکی 405 روز\nآپکویی قابل تحویل\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129810",
-      "timeLabel": "۱۳:۵۰",
-      "timestamp": 1798712455000,
+      "timestamp": 1798722053000,
       "customImages": []
     },
     {
@@ -181,34 +167,17 @@
       "customImages": []
     },
     {
-      "id": 129806,
-      "tgMsgId": 129806,
-      "parentTgMsgId": 129806,
-      "title": "۲۰۷ اتومات پانا سفید",
-      "details": "405 • روز آپکویی",
-      "rawText": "✓ ۲۰۷ اتومات پانا سفید 405 روز آپکویی\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129806",
-      "timeLabel": "۱۳:۴۳",
-      "timestamp": 1798712014000,
-      "customImages": []
-    },
-    {
       "id": 129805,
       "tgMsgId": 129805,
       "parentTgMsgId": 129805,
-      "title": "لاماری ایما مشکی",
-      "details": "405 • روز • قابل تحویل",
-      "rawText": "✓لاماری ایما مشکی 405 روز قابل تحویل   09121461271📞 خانم حبیبی   °°°°°°°°°°°°°°°°°°°°°°°\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
+      "title": "❌تمام تهران پارس برکت",
+      "details": "🤝❌",
+      "rawText": "❌تمام تهران پارس برکت 🤝❌\nخانم بیگی 09961061800",
+      "agentName": "خانم بیگی",
+      "phone": "09961061800",
       "customImage": "",
-      "sold": false,
-      "soldNote": "",
+      "sold": true,
+      "soldNote": "تمام تهران پارس برکت",
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129805",
       "timeLabel": "۱۲:۴۸",
       "timestamp": 1798708709000,
@@ -232,23 +201,6 @@
       "customImages": []
     },
     {
-      "id": 129801,
-      "tgMsgId": 129801,
-      "parentTgMsgId": 129801,
-      "title": "ساینا اس سفید باضبط",
-      "details": "405 • روز • قابل تحویل",
-      "rawText": "✓ساینا اس سفید باضبط 405 روز  قابل تحویل\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129801",
-      "timeLabel": "۱۱:۳۶",
-      "timestamp": 1798704375000,
-      "customImages": []
-    },
-    {
       "id": 129796,
       "tgMsgId": 129796,
       "parentTgMsgId": 129796,
@@ -263,57 +215,6 @@
       "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129796",
       "timeLabel": "۱۱:۲۳",
       "timestamp": 1798703591000,
-      "customImages": []
-    },
-    {
-      "id": 129795,
-      "tgMsgId": 129795,
-      "parentTgMsgId": 129795,
-      "title": "تارا اتومات توربو سفید",
-      "details": "405 • روز • فردا با کفی",
-      "rawText": "✓تارا اتومات توربو سفید 405 روز\nفردا با کفی\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129795",
-      "timeLabel": "۱۱:۲۱",
-      "timestamp": 1798703510000,
-      "customImages": []
-    },
-    {
-      "id": 129787,
-      "tgMsgId": 129787,
-      "parentTgMsgId": 129787,
-      "title": "لاماری ایما مشکی",
-      "details": "405 • روز • قابل تحویل",
-      "rawText": "✓لاماری ایما مشکی 405 روز قابل تحویل\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": true,
-      "soldNote": "تمام برکت (خط‌خورده)",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129787",
-      "timeLabel": "۱۰:۵۱",
-      "timestamp": 1798701695000,
-      "customImages": []
-    },
-    {
-      "id": 129784,
-      "tgMsgId": 129784,
-      "parentTgMsgId": 129784,
-      "title": "دنا اپشنال تیتانیوم",
-      "details": "405/7قابل تحویل",
-      "rawText": "✓دنا اپشنال تیتانیوم  405/7قابل تحویل\nخانم حبیبی 09121461271",
-      "agentName": "خانم حبیبی",
-      "phone": "09121461271",
-      "customImage": "",
-      "sold": false,
-      "soldNote": "",
-      "telegramPostUrl": "https://t.me/Gallerykhodro_HaBiBi/129784",
-      "timeLabel": "۱۰:۴۸",
-      "timestamp": 1798701523000,
       "customImages": []
     },
     {
